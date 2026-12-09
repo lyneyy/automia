@@ -1,0 +1,770 @@
+[
+ {
+  "id": "q17-00",
+  "text": "Tolong buatkanlah draf email yang akan digunakan untuk mengirim ke pengguna berikut dengan tujuan yang sudah dijelaskan di file di atas",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-01",
+  "text": "tolong siapkan draf email kepada nama@example.com dengan subjek ContohSubjek yang akan dikirim pada tanggal xx/xx/xx jam xx:xx",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-02",
+  "text": "Bantu buatkan draft email untuk keperluan operasional XXXX kirimkan ke XXXX dengan isi pesan XXXXXXX",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-03",
+  "text": "Tolong siapkan draft emailnya",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-04",
+  "text": "buatkan pesan mengenai (x) kepada (a)",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-05",
+  "text": "buatkan draft email untuk dikirimkan ke pak john selaku supervisor terkait penerimaan barang",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-07",
+  "text": "buat draf email buat minta izin ke dosen karena ngga bisa masuk kelas karena sakit, pake bahasa formal",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-08",
+  "text": "Buatkan draf email kepada HRD dengan nada sopan bahwa ada pergantian jadwal",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-09",
+  "text": "Bantu saya siapkan draft email tentang undangan kerjasama yang akan dikirim ke nama@example.com. Bantu buatkan subjek yang cocok dan isi yang jelas.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-10",
+  "text": "Buatkan draf email untuk sponsor dalam kegiatan lomba. Pastikan isinya menyampaikan tujuan dari mengirimkan email tersebut dengan bahasa yang sopan, terstruktur, dan mudah dipahami.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-11",
+  "text": "Tolong buatkan draft email kepada dosen untuk meminta izin tidak masuk kuliah, dengan subjek “Izin Tidak Masuk Kuliah” dan bahasa yang sopan.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-13",
+  "text": "kirimlah email ke (alamat email)",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-14",
+  "text": "Buatkan email untuk dosen",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-15",
+  "text": "Tolong buatkan draf email profesional untuk mengundang klien ke rapat peninjauan proyek pada hari Kamis, 26 November 2026 pukul 10.00 WIB melalui Google Meet. Sertakan poin-poin agenda utama berikut: pembaruan progres pengembangan aplikasi, diskusi umpan balik desain UI/UX, dan penentuan jadwal uji coba sistem. Gunakan nada bahasa yang sopan, jelas, dan ringkas.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-16",
+  "text": "transformer, tolong buatkan draf email yang bisa dapakai untuk ngereach out kamu dengan topik [topik & detail]",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-17",
+  "text": "Buatkan draft email untuk mengirim CV.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-18",
+  "text": "Automia tolong siapan draf email saya",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-19",
+  "text": "Automia, tolong buatkan draf email ke Bapak Andi Pratama (nama@example.com) dengan subjek \"Pengajuan Izin Rapat\". Isinya meminta izin untuk mengadakan rapat koordinasi tim pada hari Senin",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-20",
+  "text": "Pesan: Bersamaan dengan email ini, saya bermaksud untuk mengajukan surat lamaran kerja pada posisi administrasi serta berkas-berkas pelengkap sebagai bahan pertimbangan di perusahaan yang Bapak/ Ibu pimpin\nSubjek: Surat lamaran_Administrasi\nPenerima: nama@example.com",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-21",
+  "text": "Siapkan email untuk membalas konfirmasi penawaran magangnya, bikin formal",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-22",
+  "text": "Automia, buatin draf email :)",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-23",
+  "text": "Balas email ini dengan bahasa formal dan sopan",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-24",
+  "text": "Buatkan draf email kepada Alok, dengan subjek hayyukk",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-25",
+  "text": "Kirim email untuk memberi pemberitahuan ke ...",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-27",
+  "text": "Tolong buatkan saya draf email tentang… konteks perintah.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-28",
+  "text": "Dapatkah anda membuat agenda/mensinkronkan data secara automatis berdasarkan undangan/schedule yang masuk melalui pesan gmail",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-32",
+  "text": "Tolong bantu kami menyiapkan draf gmail",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-33",
+  "text": "Buat draf kepada XX",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-34",
+  "text": "Tolong buatkan sebuah draft email untuk Penerima A mengenai undangan untuk meeting akhir tahun, informasikan bahwa saya bisa datang di jadwal meeting tersebut",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-35",
+  "text": "buatkan draft email yang bertujuan untuk mengumpulkan dokumen modul kepada dosen",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-36",
+  "text": "Kirimkan informasi yang telah disiapkan kepada [seseorang], dengan [tujuan], dan pastikan sesuai dengan template informasi yang sudah terdapat pada pengaturan akun.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-37",
+  "text": "Tolong siapkan kalimat dan tabel yang berisi info detail mengenai project X untuk dikirimkan ke X. Lalu tolong CC ke ABCD. Subjeknya X.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-38",
+  "text": "Buatkan draft email mengenai _ dengan subjek _ dan penerima rekan adalah _",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-39",
+  "text": "tolong buatin draf email buat ke … dengan isi",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-40",
+  "text": "Siapkan draf email undangan meeting jam 10:00 ke semua tim 2 jam sebelum meeting dimulai dengan  subject email berikut",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-41",
+  "text": "Automia, buatkan draft email formal kepada pembicara untuk mengundang menjadi narasumber dalam kegiatan LDK Aktivis HIMTI. Sertakan tujuan acara, tanggal kegiatan, dan ucapan terima kasih.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-42",
+  "text": "Profesionalkan bahasa saya",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-43",
+  "text": "buatkan drfat email untuk brand opening",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-44",
+  "text": "Buatkan draf email formal kepada atasan saya dengan subjek laporan pekerjaan dan isi yang singkat serta jelas",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-45",
+  "text": "Automia, tolong buatkan draf email kepada Bapak X selaku Dosen Artificial Intelligence terkait tindak lanjut setelah rapat koordinasi kemarin.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-46",
+  "text": "Siapkan draf email dengan sambutan dari [...] sebagai pengirim dan ditutup dengan email footer logo [.....] dan alamat [....] beserta subjek untuk perjanjian kerja sama [.....]",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-47",
+  "text": "email data jumlah penduduk",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-48",
+  "text": "Buatkan saya email undangan kepada narasumber seminar pada tanggal 23 desember 2026",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q17-49",
+  "text": "Contoh saja \"Hai Tomia tolong buatkan draf email mengenai pemintaan waktu bertemu dengan dosen untuk perihal asistensi tugas.",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-00",
+  "text": "Tolong urus dan buat jadwal kegiatan ini pada hari tersebut. Perhatikan juga jadwal lainnya yang ada di hari itu dan dimajukan atau diundur sesuai prioritas",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-01",
+  "text": "tolong tambahkan kegiatan yang bernama ContohKegiatan pada tanggal xx/xx/xx jam xx/xx di ContohLokasi di jadwal saya",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-02",
+  "text": "Bantu jadwalkan untuk Kegiatan XXXXX pada tanggal XXXXXX",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-03",
+  "text": "Tolong jadwalkan kegiatannya",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-04",
+  "text": "(waktu) saya ada (a) tolong catat",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-05",
+  "text": "buatkan jadwal untuk kegiatan a pada tanggal 22 nov 2026 pukul 12 di menteng",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-06",
+  "text": "Kegiatan kuliah tanggal 7 18.21 lokasi gsg",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-07",
+  "text": "jadwalin hari senin tgl 23 ada seminar jam 9-11, trus seminar di jam 4-6 sore",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-08",
+  "text": "Jadwalkan pertemuan dengan dosen di jam 3 sampai jam 5 dan label sebagai pertemuan penting di kamis depan",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-09",
+  "text": "bantu saya jadwalkan kegiatan rapat dihari senin minggu depan pada jam 12.00. Lokasi di kampus",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-10",
+  "text": "Buatkan jadwal kegiatan meeting organisasi pada hari jumat tanggal 20 november 2026, pukul 1 siang hingga 5 sore. Agenda rapat adalah untuk evaluasi kegiatan yang berlokasi di binus kijang.",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-11",
+  "text": "Ingatkan saya untuk mengerjakan tugas kuliah pada 25 November 2026 pukul 19.00 WIB di rumah.",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-13",
+  "text": "jadwalkan jam 2 siang pada minggu ini dihari sabtu berenang",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-14",
+  "text": "Buatkan jadwal ujian saya Minggu inu",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-15",
+  "text": "Tolong jadwalkan rapat evaluasi proyek tim di kalender pada hari Selasa, 24 November 2026 pukul 13.00 hingga 14.30 WIB. Tambahkan deskripsi singkat mengenai pembahasan pembagian tugas akhir dan pasang pengingat 30 menit sebelum acara dimulai.",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-16",
+  "text": "autobots, tolong jadwalkan [deskripsi kegiatan] di tanggal [detail tanggal dan jam]",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-17",
+  "text": "Buatkan jadwal hari Senin, tanggal sekian dan di BINUS",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-18",
+  "text": "Automia tolong buatkan jadwal kegiatan",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-19",
+  "text": "Automia, tolong jadwalkan Rapat Evaluasi Mingguan pada Jumat, 28 November 2026 pukul 10.00 - 11.00 di Ruang Meeting A, dan ingatkan saya 30 menit sebelumnya",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-20",
+  "text": "Buatkan saya jadwal pengingat untuk acara Nathan's birthday party, tanggal 25/10/26, jam 18.00 WITA, di hotel aston",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-21",
+  "text": "Tanggal X-X aku ada UTS di jam 12.00 semua, jadwalkan",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-22",
+  "text": "Automia, jadwalkan di calendar untuk acara di tanggal sekian dll",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-23",
+  "text": "Jadwalkan sesi belajar dari tanggal A-Z dari jam 12.00 - 20.00 setiap hari untuk persiapan ujian",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-24",
+  "text": "Buatkan jadwal kegiatan mancing, 19 Oktober 2020, 9:00, cikbar",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-25",
+  "text": "Jadwalkan aku penerbangan tanggal 27 Desember, jam 14.00, di bandara Soetta",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-27",
+  "text": "Tolong buatkan agenda berdasarkan jadwal saya",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-28",
+  "text": "Buatkan saya jadwal untuk menghadiri rapat tanggal 20 nov 2026 dijam 8 pagi dengan ketentuan pakaian batik",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-29",
+  "text": "Aku akan membuat acara ... pada tanggal ... aku butuh membuat timeline kepanitiaan agar semua dapat berjalan dengan baik buatkan jadwal yang dapat diikuti untuk menyelesaikan semua tugas dengan baik",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-31",
+  "text": "Buatkan Jadwal kegiatan selama seminggu",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-32",
+  "text": "Tolong bantu kami jadwalkan kegiatan",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-33",
+  "text": "Buat Email untuk appointment dengan XX",
+  "intent": "email",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-34",
+  "text": "Tolong jadwalkan perkuliahan kelas pengganti saya dari hari Rabu tanggal 25 November 2026 menjadi hari Rabu tanggal 2 Desember 2026",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-35",
+  "text": "buatkan tabel jadwal kegiatan kampus dalam kurun waktu satu minggu",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-36",
+  "text": "Besok akan ada pertandingan Mobile Legends, tepatnya 23 November 2026 di jam 19.00 - 21.00, dan untuk lokasinya secara daring.",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-37",
+  "text": "Tolong tuliskan kalimat pengantar dalam invitation menggunakan template yang ada dan ganti infonya menggunakan data peserta X ini. Lalu jadwalkan pada hari, tanggal, dan jam X WIB",
+  "intent": "multiple_actions",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-38",
+  "text": "Buatkan jadwal untuk kegiatan _ lengkap dengan tanggal, waktu, lokasi",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-39",
+  "text": "coba buatin jadwal kegiatan",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-40",
+  "text": "jadwalkan waktu olahraga agar tidak mengganggu jam kerja secara mingguan",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-41",
+  "text": "Automia, jadwalkan rapat persiapan LDK Aktivis HIMTI pada 25 November 2026 pukul 15.00 WIB di kampus BINUS.",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-42",
+  "text": "Pelajari jadwal sehari-hari dan ingatkan saya",
+  "intent": "luar_cakupan",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-43",
+  "text": "buatkan even di tanggal sekian untuk",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-44",
+  "text": "Jadwalkan rapat tim pada 25 November 2026 pukul 10.00 WIB di kantor",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-45",
+  "text": "Automia, tolong jadwalkan kegiatan Meeting AA pada hari Selasa, 24 November 2026, pukul 10.00 hingga 11.00 WIB, di Ruang Rapat 302.",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-46",
+  "text": "Jadwalkan kegiatan [....] di hari [...] dan hari [....] minggu depan, masing masing di jam [...]",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-47",
+  "text": "jadwal rapat hari berikutnya",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q18-49",
+  "text": "Bang Tomia tolong buatkan jadwal untuk kegiatan seminar saya yang akan dilaksanakan pada tanggal 29 januari 2032 pada waktu 13.30-17.40 dan berlokasi di alfa tower",
+  "intent": "calendar",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-00",
+  "text": "Tolong buatkan atau revisi undangan digital yang ada di draf berikut agar sesuai dengan target dan tujuan dan arah undangan ini yang dijelaskan dalam file pdf di atas",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-01",
+  "text": "tolong bantu saya revisi bagian ContohPerubahan yang ada di ContohAcara",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-02",
+  "text": "Ada beberapa revisi di bagian XXXXX judul kegiatan masih kurang tepat dan juga isi undangan yang masih belum lengkap bisa dilengkapi dengan XXXXX",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-03",
+  "text": "Tolong revisi file tersebut",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-04",
+  "text": "tolong revisi undangan (a) agar menjadi (b)",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-05",
+  "text": "buatkan undangan untuk menghadiri meeting pada esok hari jam 14.00",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-07",
+  "text": "buat undangan digital buat acara seminar kampus. cantumin judul acara, tanggal, waktu, lokasi, dan informasi pendaftaran",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-08",
+  "text": "Bantu revisikan isi konten dari undangan yang bersifat lebih natural dan sopan",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-09",
+  "text": "Lakukan pengecekan desain terutama pada bagian warna dan judul, bantu perbaiki agar lebih mencolok.",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-10",
+  "text": "Buatkan undangan digital dalam rangka acara seminar jurusan yang diselenggarakan pada hari jumat tanggal 20 november 2026 yang akan dilaksanakan secara daring. Gunakan desain yang sederhana dan tata letaknya yang rapi.",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-11",
+  "text": "Buatkan undangan digital untuk acara ulang tahun dengan judul “Birthday Party”, warna pastel pink dan putih, serta tambahkan tanggal, waktu, dan lokasi acara.",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-13",
+  "text": "revisi warnanya agar lebih bagus",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-15",
+  "text": "Tolong buatkan draf undangan digital untuk acara Workshop Desain UI/UX bagi pemula yang akan diadakan pada hari Sabtu, 5 Desember 2026 pukul 09.00–12.00 WIB melalui Zoom. Sertakan judul acara yang menarik, rincian waktu dan tautan pendaftaran, poin materi utama yang akan dibahas, serta gunakan gaya bahasa yang ramah dan antusias.",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-16",
+  "text": "autobots, tolong bikin undangan digital untuk [acara], dengan isi [isi undangan ], warnanya tolong dibikin lebih beautiful yak, ada bunganya juga, intinya bagus la",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-17",
+  "text": "Revisi html nya dengan warna biru yang rapih dan bagus",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-18",
+  "text": "Automia tolong revisu undangan digital saya",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-19",
+  "text": "Automia, tolong buatkan undangan digital untuk acara \"Ulang Tahun Rina ke-21\" pada 5 Desember 2026. Temanya warna lilac, tolong revisi tulisannya jadi lebih santai dan tambahkan lokasi di Kafe Ceria Jakarta",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-20",
+  "text": "Buatkan saya undangan dengan desain yang sangat menarik, klasik dan elegan dengan tema warna maroon dan emas. Judul undangan \"acara mepandes\". Isi undangan \"mengundang Bapak/Ibu/Saudara menghadiri acara mepandes ke 5 putri kami. Besar harapan kami Bapak/Ibu/Saudara dapat menghadirinya dan memberikan doa terbaik untuk ke 5 putri kami.",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-22",
+  "text": "Tolong revisi undangan ini",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-23",
+  "text": "Buatlah undangan untuk acara mabar mobile legends dengan tema warna biru untuk besok jam 20.00",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-24",
+  "text": "Buatkan undangan digital dengan judul acara \"Makan makan\", dan isi undangan",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-25",
+  "text": "Revisi undangan pernikahan, dengan mengubah warnanya menjadi biru dan mengubah tanggal menjadi 12 desember",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-27",
+  "text": "Tolong buatkan saya agenda undangan digital tentang…*konteks",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-28",
+  "text": "Buatkan saya desain undangan dengan tema berwarna ungu dan memiliki aksen estetik",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-31",
+  "text": "Tolong revisi isi dari pesan saya sesuai dengan tema",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-32",
+  "text": "Tolong revisi dokumen dan template digital",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-33",
+  "text": "Revisikan bagian salaman",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-34",
+  "text": "Tolong buatkan sebuah undangan untuk Penerima A mengenai Meeting Akhir Tahun, meetingnya diadakan tanggal xx bulan xxxxx tahun ini dengan lokasi xxxxx, buatkan dengan bahasa formal dan design yang bertema hitam dan abu-abu",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-35",
+  "text": "buatkan undangan dengan judul dan isi sebagai berikut",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-36",
+  "text": "Judul: Revisi undangan reuni, dengan informasi terbaru dari saya:\ntmpt, tgl: Cibubur, 23 November 2026\nUpdate dan tambahkan isi: Dikarenakan acara diundur sehari, maka terdapat kompensasi untuk seluruh hadirin untuk tidak perlu mengeluarkan uang lagi terkait acara makan bersama.",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-37",
+  "text": "Tolong cek apakah terdapat perbedaan info keterangan dengan data yang ada, lalu perbarui dengan data terbaru",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-38",
+  "text": "Buatkan undangan digital yang sesuai dengan ide dan tema _ dengan rekaan penerima sebagai berikut,\n1. N....\n2. J....\n3. K....",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-40",
+  "text": "buat ulang email undangan meeting dengan merevisi jam meeting menjadi jam 14:00",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-41",
+  "text": "Automia, buatkan undangan digital untuk kegiatan LDK Aktivis HIMTI dengan tema Ethereal. Gunakan warna biru dan putih dengan desain elegan, serta cantumkan tanggal, waktu, lokasi, dan rangkaian acara.",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-44",
+  "text": "Buat undangan digital untuk acara ulang tahun dengan desain modern, warna biru, dan informasi tanggal, waktu, serta lokasi acara",
+  "intent": "html_invitation",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-45",
+  "text": "Automia, tolong revisi undangan digital untuk acara PKM dengan beberapa penyesuaian berikut: ubah tanggal acara dari 23 November 2026 menjadi 24 November 2026, perbarui lokasi menjadi BINUS Bekasi.",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-47",
+  "text": "perbaiki nama undangan",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ },
+ {
+  "id": "q19-49",
+  "text": "Revisikan undangan digital ini mengenai acara pernikahan, yang perlu diganti template warnanya dari tone dingin ke tone hangat, dan mengganti isi undangan dengan kata yang lebih mengajak namun tetap formal.",
+  "intent": "edit_template",
+  "source": "survei-data-gathering"
+ }
+]

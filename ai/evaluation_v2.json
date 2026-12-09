@@ -1,0 +1,1151 @@
+{
+ "notice": "Model v2. Pemilihan fitur dan C hanya memakai CV templat dan challenge set (ai/experiment_v2.json). Templat baru v2 disusun setelah melihat jenis kesalahan pada kalimat responden, sehingga uji responden Tahap A tidak sepenuhnya independen; angka paling jujur untuk data responden adalah cross-validation Tahap B.",
+ "chosen": {
+  "fitur": "karakter 2-5 gram",
+  "algoritma": "Logistic Regression",
+  "C": 3,
+  "cv_macro_f1": 0.9560024912743585,
+  "cv_sd": 0.026259947128895476,
+  "challenge_acc": 0.9625,
+  "challenge_macro_f1": 0.962389741820482,
+  "skor_pemilihan": 0.9591961165474203
+ },
+ "split_counts": {
+  "train": 1140,
+  "validation": 240,
+  "test": 240,
+  "holdout": 40,
+  "holdout2": 30,
+  "responden": 120
+ },
+ "stage_a": {
+  "test": {
+   "model_v1_terpasang": {
+    "n": 240,
+    "accuracy": 0.95,
+    "macro_f1": 0.9498401102246147,
+    "per_class": {
+     "calendar": {
+      "precision": 0.8727272727272727,
+      "recall": 1.0,
+      "f1": 0.9320388349514563,
+      "support": 48
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "support": 48
+     },
+     "email": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 48
+     },
+     "html_invitation": {
+      "precision": 0.9056603773584906,
+      "recall": 1.0,
+      "f1": 0.9504950495049505,
+      "support": 48
+     },
+     "multiple_actions": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "support": 48
+     }
+    },
+    "confusion": [
+     [
+      48,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      42,
+      0,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      48,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      48,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      2,
+      42
+     ]
+    ]
+   },
+   "fitur_v1_dataset_v2": {
+    "n": 240,
+    "accuracy": 0.95,
+    "macro_f1": 0.9497874288236187,
+    "per_class": {
+     "calendar": {
+      "precision": 0.9056603773584906,
+      "recall": 1.0,
+      "f1": 0.9504950495049505,
+      "support": 48
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 0.8958333333333334,
+      "f1": 0.945054945054945,
+      "support": 48
+     },
+     "email": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 48
+     },
+     "html_invitation": {
+      "precision": 0.8727272727272727,
+      "recall": 1.0,
+      "f1": 0.9320388349514563,
+      "support": 48
+     },
+     "multiple_actions": {
+      "precision": 1.0,
+      "recall": 0.8541666666666666,
+      "f1": 0.9213483146067416,
+      "support": 48
+     }
+    },
+    "confusion": [
+     [
+      48,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      43,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      48,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      48,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      7,
+      41
+     ]
+    ]
+   },
+   "model_v2": {
+    "n": 240,
+    "accuracy": 0.9333333333333333,
+    "macro_f1": 0.9335376380022478,
+    "per_class": {
+     "calendar": {
+      "precision": 0.9411764705882353,
+      "recall": 1.0,
+      "f1": 0.9696969696969697,
+      "support": 48
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 0.8125,
+      "f1": 0.896551724137931,
+      "support": 48
+     },
+     "email": {
+      "precision": 1.0,
+      "recall": 0.9791666666666666,
+      "f1": 0.9894736842105263,
+      "support": 48
+     },
+     "html_invitation": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "support": 48
+     },
+     "multiple_actions": {
+      "precision": 0.9767441860465116,
+      "recall": 0.875,
+      "f1": 0.9230769230769231,
+      "support": 48
+     }
+    },
+    "confusion": [
+     [
+      48,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      39,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      47,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      48,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6,
+      42
+     ]
+    ]
+   }
+  },
+  "holdout": {
+   "model_v1_terpasang": {
+    "n": 40,
+    "accuracy": 0.95,
+    "macro_f1": 0.95,
+    "per_class": {
+     "calendar": {
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1": 0.875,
+      "support": 8
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "email": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "html_invitation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "multiple_actions": {
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1": 0.875,
+      "support": 8
+     }
+    },
+    "confusion": [
+     [
+      7,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      8,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      7
+     ]
+    ]
+   },
+   "fitur_v1_dataset_v2": {
+    "n": 40,
+    "accuracy": 0.95,
+    "macro_f1": 0.9492063492063492,
+    "per_class": {
+     "calendar": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 8
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "email": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "html_invitation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "multiple_actions": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "support": 8
+     }
+    },
+    "confusion": [
+     [
+      6,
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      8,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      8
+     ]
+    ]
+   },
+   "model_v2": {
+    "n": 40,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+     "calendar": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "email": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "html_invitation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     },
+     "multiple_actions": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+     }
+    },
+    "confusion": [
+     [
+      8,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      8,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      8
+     ]
+    ]
+   }
+  },
+  "holdout2": {
+   "model_v1_terpasang": {
+    "n": 30,
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.8332467532467532,
+    "per_class": {
+     "calendar": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 6
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 6
+     },
+     "email": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "support": 6
+     },
+     "html_invitation": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "support": 6
+     },
+     "multiple_actions": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "support": 6
+     }
+    },
+    "confusion": [
+     [
+      4,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      4,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      6,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      5
+     ]
+    ]
+   },
+   "fitur_v1_dataset_v2": {
+    "n": 30,
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.8312820512820513,
+    "per_class": {
+     "calendar": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 6
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 6
+     },
+     "email": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "support": 6
+     },
+     "html_invitation": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.9230769230769231,
+      "support": 6
+     },
+     "multiple_actions": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334,
+      "support": 6
+     }
+    },
+    "confusion": [
+     [
+      4,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      4,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      6,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      5
+     ]
+    ]
+   },
+   "model_v2": {
+    "n": 30,
+    "accuracy": 0.9,
+    "macro_f1": 0.9054545454545455,
+    "per_class": {
+     "calendar": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "support": 6
+     },
+     "edit_template": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "support": 6
+     },
+     "email": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "support": 6
+     },
+     "html_invitation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6
+     },
+     "multiple_actions": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "support": 6
+     }
+    },
+    "confusion": [
+     [
+      5,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      5,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      5
+     ]
+    ]
+   }
+  },
+  "responden": {
+   "model_v1_terpasang": {
+    "n": 120,
+    "accuracy": 0.7916666666666666,
+    "macro_f1": 0.616214587100663,
+    "per_class": {
+     "calendar": {
+      "precision": 0.95,
+      "recall": 0.9743589743589743,
+      "f1": 0.9620253164556962,
+      "support": 39
+     },
+     "edit_template": {
+      "precision": 0.8888888888888888,
+      "recall": 0.38095238095238093,
+      "f1": 0.5333333333333333,
+      "support": 21
+     },
+     "email": {
+      "precision": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "f1": 0.9523809523809523,
+      "support": 42
+     },
+     "html_invitation": {
+      "precision": 0.5333333333333333,
+      "recall": 0.47058823529411764,
+      "f1": 0.5,
+      "support": 17
+     },
+     "multiple_actions": {
+      "precision": 0.07142857142857142,
+      "recall": 1.0,
+      "f1": 0.13333333333333333,
+      "support": 1
+     }
+    },
+    "confusion": [
+     [
+      38,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      8,
+      2,
+      7,
+      2
+     ],
+     [
+      0,
+      0,
+      40,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      8,
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "fitur_v1_dataset_v2": {
+    "n": 120,
+    "accuracy": 0.7916666666666666,
+    "macro_f1": 0.6768557758031443,
+    "per_class": {
+     "calendar": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 39
+     },
+     "edit_template": {
+      "precision": 0.8823529411764706,
+      "recall": 0.7142857142857143,
+      "f1": 0.7894736842105263,
+      "support": 21
+     },
+     "email": {
+      "precision": 0.8695652173913043,
+      "recall": 0.9523809523809523,
+      "f1": 0.9090909090909091,
+      "support": 42
+     },
+     "html_invitation": {
+      "precision": 0.7222222222222222,
+      "recall": 0.7647058823529411,
+      "f1": 0.7428571428571429,
+      "support": 17
+     },
+     "multiple_actions": {
+      "precision": 0.07692307692307693,
+      "recall": 1.0,
+      "f1": 0.14285714285714285,
+      "support": 1
+     }
+    },
+    "confusion": [
+     [
+      26,
+      1,
+      5,
+      0,
+      7
+     ],
+     [
+      0,
+      15,
+      1,
+      5,
+      0
+     ],
+     [
+      0,
+      0,
+      40,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      13,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "model_v2": {
+    "n": 120,
+    "accuracy": 0.825,
+    "macro_f1": 0.711723838093996,
+    "per_class": {
+     "calendar": {
+      "precision": 1.0,
+      "recall": 0.6923076923076923,
+      "f1": 0.8181818181818182,
+      "support": 39
+     },
+     "edit_template": {
+      "precision": 0.9,
+      "recall": 0.8571428571428571,
+      "f1": 0.8780487804878049,
+      "support": 21
+     },
+     "email": {
+      "precision": 0.9302325581395349,
+      "recall": 0.9523809523809523,
+      "f1": 0.9411764705882353,
+      "support": 42
+     },
+     "html_invitation": {
+      "precision": 0.8125,
+      "recall": 0.7647058823529411,
+      "f1": 0.7878787878787878,
+      "support": 17
+     },
+     "multiple_actions": {
+      "precision": 0.07142857142857142,
+      "recall": 1.0,
+      "f1": 0.13333333333333333,
+      "support": 1
+     }
+    },
+    "confusion": [
+     [
+      27,
+      1,
+      3,
+      0,
+      8
+     ],
+     [
+      0,
+      18,
+      0,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      40,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      13,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "stage_b": {
+  "folds": 5,
+  "bobot_responden": 3,
+  "tanpa_data_responden": {
+   "n": 120,
+   "accuracy": 0.8583333333333333,
+   "macro_f1": 0.7300504544543815,
+   "per_class": {
+    "calendar": {
+     "precision": 1.0,
+     "recall": 0.7692307692307693,
+     "f1": 0.8695652173913043,
+     "support": 39
+    },
+    "edit_template": {
+     "precision": 0.8260869565217391,
+     "recall": 0.9047619047619048,
+     "f1": 0.8636363636363636,
+     "support": 21
+    },
+    "email": {
+     "precision": 0.9761904761904762,
+     "recall": 0.9761904761904762,
+     "f1": 0.9761904761904762,
+     "support": 42
+    },
+    "html_invitation": {
+     "precision": 0.8571428571428571,
+     "recall": 0.7058823529411765,
+     "f1": 0.7741935483870968,
+     "support": 17
+    },
+    "multiple_actions": {
+     "precision": 0.09090909090909091,
+     "recall": 1.0,
+     "f1": 0.16666666666666666,
+     "support": 1
+    }
+   },
+   "confusion": [
+    [
+     30,
+     2,
+     1,
+     0,
+     6
+    ],
+    [
+     0,
+     19,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     41,
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     12,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "dengan_data_responden": {
+   "n": 120,
+   "accuracy": 0.9416666666666667,
+   "macro_f1": 0.7457080665255136,
+   "per_class": {
+    "calendar": {
+     "precision": 0.975,
+     "recall": 1.0,
+     "f1": 0.9873417721518988,
+     "support": 39
+    },
+    "edit_template": {
+     "precision": 0.9047619047619048,
+     "recall": 0.9047619047619048,
+     "f1": 0.9047619047619048,
+     "support": 21
+    },
+    "email": {
+     "precision": 1.0,
+     "recall": 0.9761904761904762,
+     "f1": 0.9879518072289156,
+     "support": 42
+    },
+    "html_invitation": {
+     "precision": 0.875,
+     "recall": 0.8235294117647058,
+     "f1": 0.8484848484848485,
+     "support": 17
+    },
+    "multiple_actions": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    }
+   },
+   "confusion": [
+    [
+     39,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     19,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     41,
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     14,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "threshold": {
+  "chosen": 0.75,
+  "rule": "ambang tertinggi dengan cakupan minimal 90% (validasi templat + out-of-fold responden)",
+  "table": [
+   {
+    "threshold": 0.3,
+    "coverage": 0.9972222222222222,
+    "accuracy_answered": 0.9832869080779945
+   },
+   {
+    "threshold": 0.35,
+    "coverage": 0.9944444444444445,
+    "accuracy_answered": 0.9832402234636871
+   },
+   {
+    "threshold": 0.4,
+    "coverage": 0.9861111111111112,
+    "accuracy_answered": 0.9859154929577465
+   },
+   {
+    "threshold": 0.45,
+    "coverage": 0.9861111111111112,
+    "accuracy_answered": 0.9859154929577465
+   },
+   {
+    "threshold": 0.5,
+    "coverage": 0.9833333333333333,
+    "accuracy_answered": 0.9858757062146892
+   },
+   {
+    "threshold": 0.55,
+    "coverage": 0.9722222222222222,
+    "accuracy_answered": 0.9885714285714285
+   },
+   {
+    "threshold": 0.6,
+    "coverage": 0.9611111111111111,
+    "accuracy_answered": 0.9942196531791907
+   },
+   {
+    "threshold": 0.65,
+    "coverage": 0.9555555555555556,
+    "accuracy_answered": 0.9941860465116279
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.9416666666666667,
+    "accuracy_answered": 0.9970501474926253
+   },
+   {
+    "threshold": 0.75,
+    "coverage": 0.9138888888888889,
+    "accuracy_answered": 0.9969604863221885
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.8861111111111111,
+    "accuracy_answered": 0.9968652037617555
+   },
+   {
+    "threshold": 0.85,
+    "coverage": 0.8138888888888889,
+    "accuracy_answered": 0.9965870307167235
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.6444444444444445,
+    "accuracy_answered": 0.9956896551724138
+   }
+  ]
+ },
+ "deployed": {
+  "training_count": 1820,
+  "blocks": [
+   {
+    "type": "char_wb",
+    "features": 5057
+   }
+  ]
+ }
+}

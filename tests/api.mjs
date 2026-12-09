@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {request as httpRequest} from 'node:http';
+
+const base=process.env.AUTOMIA_TEST_URL||'http://127.0.0.1:4173';
+const target=new URL(base);
+assert.equal(target.hostname,'127.0.0.1','API regression tests must use an isolated local test database, never a hosted/user database.');
+let count=0;
+function check(name,condition){assert.ok(condition,name);console.log('PASS',name);count++;}
+check('Health',(await fetch(base+'/api/health')).status===200);
+check('Unauthenticated API rejected',(await fetch(base+'/api/workflows')).status===401);
+const home=await fetch(base);
+const cookie=home.headers.get('set-cookie').split(';')[0];
+check('Frontend loads',home.status===200&&(await home.text()).includes('/app.js'));
+check('Session cookie is HttpOnly and SameSite Strict',home.headers.get('set-cookie').includes('HttpOnly')&&home.headers.get('set-cookie').includes('SameSite=Strict'));
+const request=(path,body,extra={})=>fetch(base+path,{method:body!==undefined?'POST':'GET',headers:{Cookie:cookie,...(body!==undefined?{'Content-Type':'application/json',Origin:base}:{}),...extra},body:body!==undefined?JSON.stringify(body):undefined});
+const raw=(path,options={})=>fetch(base+path,{...options,headers:{Cookie:cookie,...options.headers}});
+check('Cross-origin write rejected',(await request('/api/analyze',{text:'Buat email'},{Origin:'https://example.com'})).status===403);
+const spoofedHostStatus=await new Promise((resolve,reject)=>{const req=httpRequest(base+'/api/workflows',{headers:{Cookie:cookie,Host:'example.com'}},res=>{res.resume();res.on('end',()=>resolve(res.statusCode));});req.on('error',reject);req.end();});
+check('Spoofed host rejected',spoofedHostStatus===403);
+check('Malformed session cookie rejected without internal error',(await request('/api/workflows',undefined,{Cookie:'automia_session='+'é'.repeat(64)})).status===401);
+check('Oversized body rejected',(await request('/api/analyze',{text:'a'.repeat(70000)})).status===413);
+check('Invalid body rejected',(await request('/api/analyze',{text:''})).status===400);
+check('Whitespace instruction rejected',(await request('/api/analyze',{text:'   '})).status===400);
+check('Overlong instruction rejected',(await request('/api/analyze',{text:'a'.repeat(2001)})).status===400);
+const emptyError=await(await request('/api/analyze',{text:''})).json();
+check('Validation error explains instruction length',emptyError.error.includes('2.000'));
+check('Malformed JSON rejected',(await raw('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:'{'})).status===400);
+check('Non-JSON write rejected',(await raw('/api/analyze',{method:'POST',headers:{'Content-Type':'text/plain'},body:'{"text":"Buat email"}'})).status===415);
+const wrongMethod=await request('/api/analyze');
+check('Known endpoint rejects wrong method',wrongMethod.status===405&&wrongMethod.headers.get('allow')==='POST');
+check('Unknown API returns404',(await request('/api/unknown')).status===404);
+check('Private responses are never cached',(await request('/api/workflows')).headers.get('cache-control')==='no-store');
+const chunkedStatus=await new Promise((resolve,reject)=>{
+ const req=httpRequest(base+'/api/analyze',{method:'POST',headers:{Cookie:cookie,'Content-Type':'application/json',Origin:base}},res=>{res.resume();res.on('end',()=>resolve(res.statusCode));});
+ req.on('error',reject);req.write('{"text":"');req.write('a'.repeat(70000));req.end('"}');
+});
+check('Oversized chunked body returns413 without breaking response',chunkedStatus===413);
+check('Server remains usable after rejected input',(await request('/api/workflows')).status===200);
+
+const analyzed=await request('/api/analyze',{text:'Jadwalkan rapat dengan judul "Uji integrasi" tanggal 28 Oktober 2026 pukul 09.00 di Ruang A, buat email ke tim@example.com dan undangan HTML'});
+const {analysis}=await analyzed.json();
+check('Analysis returns three outputs',analyzed.status===200&&analysis.actions.length===3);
+const unsupported=await(await request('/api/analyze',{text:'Tolong beli tiket pesawat'})).json();
+check('Out-of-scope request never creates an action',unsupported.analysis.actions.length===0);
+const data={instruction:'Uji integrasi sintetis',entities:analysis.entities,actions:analysis.actions,status:'draft',requestId:randomUUID()};
+const saved=await request('/api/workflows',data),record=await saved.json();
+check('Draft persisted',saved.status===201&&record.revision===1);
+const retried=await request('/api/workflows',data),retryRecord=await retried.json();
+check('Retried creation returns same record',retried.status===200&&retryRecord.id===record.id&&retryRecord.revision===1&&retryRecord.replayed===true);
+const repeatedList=await(await request('/api/workflows')).json();
+check('Retried save does not duplicate the draft',repeatedList.items.filter(i=>i.id===record.id).length===1);
+check('Changed payload with same requestId rejected',(await request('/api/workflows',{...data,entities:{...data.entities,title:'Berbeda'}})).status===409);
+check('Draft export blocked',(await request('/api/workflows/'+record.id+'/export?format=html&revision=1')).status===409);
+check('Export requires reviewed revision',(await request('/api/workflows/'+record.id+'/export?format=html')).status===400);
+check('Negative export revision rejected',(await request('/api/workflows/'+record.id+'/export?format=html&revision=-1')).status===400);
+check('Invalid email approval blocked',(await request('/api/workflows',{...data,...record,requestId:randomUUID(),status:'approved',entities:{...data.entities,recipient:'invalid'}})).status===400);
+check('Missing date approval blocked',(await request('/api/workflows',{...data,...record,requestId:randomUUID(),status:'approved',entities:{...data.entities,date:''}})).status===400);
+check('Invalid date approval blocked',(await request('/api/workflows',{...data,...record,requestId:randomUUID(),status:'approved',entities:{...data.entities,date:'2026-02-30'}})).status===400);
+check('Duplicate action rejected',(await request('/api/workflows',{...data,requestId:randomUUID(),actions:['email','email']})).status===400);
+check('Missing draft version rejected',(await request('/api/workflows',{...data,id:record.id,requestId:randomUUID()})).status===400);
+const approvalData={...data,...record,requestId:randomUUID(),status:'approved'};
+const approval=await request('/api/workflows',approvalData),approved=await approval.json();
+check('Explicit approval saved',approval.status===200&&approved.revision===2);
+const approvalRetry=await(await request('/api/workflows',approvalData)).json();
+check('Retried approval cannot increment version twice',approvalRetry.revision===2&&approvalRetry.replayed===true);
+check('Stale revision blocked',(await request('/api/workflows',{...data,...record,requestId:randomUUID(),status:'draft'})).status===409);
+check('Stale export blocked',(await request('/api/workflows/'+record.id+'/export?format=html&revision=1')).status===409);
+for(const format of ['html','ics','eml']){
+ const response=await request('/api/workflows/'+record.id+'/export?format='+format+'&revision=2');
+ check(format+' download',response.status===200&&response.headers.get('content-disposition').includes('attachment')&&(await response.text()).length>50);
+}
+check('Unsupported export type rejected',(await request('/api/workflows/'+record.id+'/export?format=pdf&revision=2')).status===400);
+const list=await(await request('/api/workflows')).json();
+check('Saved draft can be opened',list.items.some(i=>i.id===record.id&&i.revision===2&&i.status==='approved'));
+const changed=await request('/api/workflows',{...data,id:record.id,revision:2,requestId:randomUUID(),status:'draft',entities:{...data.entities,time:'15:00'}});
+check('Editing approved draft returns it to draft',changed.status===200&&(await changed.json()).revision===3);
+check('Old approval cannot export modified result',(await request('/api/workflows/'+record.id+'/export?format=ics&revision=3')).status===409);
+const unicode=await request('/api/workflows',{...data,requestId:randomUUID(),instruction:'漢'.repeat(2000),entities:{...data.entities,body:'漢'.repeat(6000)}});
+check('Maximum supported multibyte fields save successfully',unicode.status===201);
+check('Empty title cannot be saved',(await request('/api/workflows',{...data,requestId:randomUUID(),entities:{...data.entities,title:'   '}})).status===400);
+const missing=await request('/api/workflows/'+randomUUID()+'/export?format=html&revision=1');
+check('Unknown draft returns404',missing.status===404);
+check('Local homepage HEAD works',(await raw('/',{method:'HEAD'})).status===200);
+check('Filesystem paths cannot be fetched',(await raw('/local/data/session.key')).status===404);
+console.log(count+' API checks passed; synthetic test record '+record.id);
+

@@ -1,0 +1,18 @@
+{
+ "reference_now": "2026-11-21T03:00:00Z",
+ "count": 900,
+ "per_intent": {
+  "email": 180,
+  "calendar": 180,
+  "html_invitation": 180,
+  "edit_template": 180,
+  "multiple_actions": 180
+ },
+ "templates": {
+  "email": 30,
+  "calendar": 30,
+  "html_invitation": 30,
+  "edit_template": 30,
+  "multiple_actions": 30
+ }
+}

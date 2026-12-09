@@ -1,0 +1,608 @@
+{
+ "protokol": "Eksperimen pemilihan fitur dan model untuk Automia v2.\n\nMembandingkan beberapa representasi fitur dan algoritma pada dataset v2 dengan protokol yang sama:\n  - pemilihan (fitur, algoritma, C) hanya memakai data pengembangan: 5-fold GroupKFold pada train+validation\n    dataset v2 dan challenge set (80 kalimat gaya bebas);\n  - data uji templat, holdout v1.0, holdout v1.1, dan kalimat responden survei TIDAK dipakai untuk memilih.\nHasil ditulis ke ai/experiment_v2.json dan dipakai ai/train_v2.py.\nJalankan: python ai/experiment_v2.py",
+ "hasil": [
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Logistic Regression",
+   "C": 1,
+   "cv_macro_f1": 0.9308386335323184,
+   "cv_sd": 0.0323998395138049,
+   "challenge_acc": 0.9125,
+   "challenge_macro_f1": 0.9123123817228379,
+   "skor_pemilihan": 0.9215755076275782
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Logistic Regression",
+   "C": 3,
+   "cv_macro_f1": 0.9337656468084093,
+   "cv_sd": 0.03174453801815754,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.925810291858679,
+   "skor_pemilihan": 0.9297879693335442
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Logistic Regression",
+   "C": 10,
+   "cv_macro_f1": 0.93782234863069,
+   "cv_sd": 0.033663276614990086,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.925810291858679,
+   "skor_pemilihan": 0.9318163202446845
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Logistic Regression",
+   "C": 30,
+   "cv_macro_f1": 0.9365598369916477,
+   "cv_sd": 0.03264430864296789,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.925810291858679,
+   "skor_pemilihan": 0.9311850644251634
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Logistic Regression",
+   "C": 100,
+   "cv_macro_f1": 0.9395646394333033,
+   "cv_sd": 0.0323068947179205,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.925810291858679,
+   "skor_pemilihan": 0.9326874656459911
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Linear SVM",
+   "C": 0.1,
+   "cv_macro_f1": 0.9221901621029268,
+   "cv_sd": 0.025970294346469264,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9255830191314063,
+   "skor_pemilihan": 0.9238865906171665
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Linear SVM",
+   "C": 0.3,
+   "cv_macro_f1": 0.9248742709140869,
+   "cv_sd": 0.027590617285415786,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9252843708016123,
+   "skor_pemilihan": 0.9250793208578496
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Linear SVM",
+   "C": 1,
+   "cv_macro_f1": 0.927974672746236,
+   "cv_sd": 0.031959890649519096,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9252843708016123,
+   "skor_pemilihan": 0.9266295217739242
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Linear SVM",
+   "C": 3,
+   "cv_macro_f1": 0.927302214666313,
+   "cv_sd": 0.03277816041614905,
+   "challenge_acc": 0.9125,
+   "challenge_macro_f1": 0.912584670231729,
+   "skor_pemilihan": 0.9199434424490209
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Complement Naive Bayes",
+   "C": 0.1,
+   "cv_macro_f1": 0.8303251512434583,
+   "cv_sd": 0.05540386968684199,
+   "challenge_acc": 0.825,
+   "challenge_macro_f1": 0.8172358948810562,
+   "skor_pemilihan": 0.8237805230622572
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Complement Naive Bayes",
+   "C": 0.3,
+   "cv_macro_f1": 0.841398700958301,
+   "cv_sd": 0.06153800828328006,
+   "challenge_acc": 0.825,
+   "challenge_macro_f1": 0.8172358948810562,
+   "skor_pemilihan": 0.8293172979196786
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Complement Naive Bayes",
+   "C": 1,
+   "cv_macro_f1": 0.8593583239813816,
+   "cv_sd": 0.053710183444869414,
+   "challenge_acc": 0.85,
+   "challenge_macro_f1": 0.8446435019090567,
+   "skor_pemilihan": 0.8520009129452191
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Logistic Regression",
+   "C": 1,
+   "cv_macro_f1": 0.9141235905208005,
+   "cv_sd": 0.037773774581286564,
+   "challenge_acc": 0.8875,
+   "challenge_macro_f1": 0.8863096335712969,
+   "skor_pemilihan": 0.9002166120460486
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Logistic Regression",
+   "C": 3,
+   "cv_macro_f1": 0.9199044292140522,
+   "cv_sd": 0.03654907619435663,
+   "challenge_acc": 0.9,
+   "challenge_macro_f1": 0.8993700552321242,
+   "skor_pemilihan": 0.9096372422230883
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Logistic Regression",
+   "C": 10,
+   "cv_macro_f1": 0.9205477309303489,
+   "cv_sd": 0.03566506060913307,
+   "challenge_acc": 0.9,
+   "challenge_macro_f1": 0.9002899686520378,
+   "skor_pemilihan": 0.9104188497911934
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Logistic Regression",
+   "C": 30,
+   "cv_macro_f1": 0.9198370986967527,
+   "cv_sd": 0.03551633938352289,
+   "challenge_acc": 0.9,
+   "challenge_macro_f1": 0.9002899686520378,
+   "skor_pemilihan": 0.9100635336743952
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Logistic Regression",
+   "C": 100,
+   "cv_macro_f1": 0.9221076963628774,
+   "cv_sd": 0.035219258868304446,
+   "challenge_acc": 0.8875,
+   "challenge_macro_f1": 0.8863096335712969,
+   "skor_pemilihan": 0.9042086649670871
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.1,
+   "cv_macro_f1": 0.9116598618068614,
+   "cv_sd": 0.03575839362562201,
+   "challenge_acc": 0.9125,
+   "challenge_macro_f1": 0.9116984975808504,
+   "skor_pemilihan": 0.9116791796938559
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.3,
+   "cv_macro_f1": 0.9144683187626388,
+   "cv_sd": 0.03688580789182169,
+   "challenge_acc": 0.9125,
+   "challenge_macro_f1": 0.9126406926406927,
+   "skor_pemilihan": 0.9135545057016657
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Linear SVM",
+   "C": 1,
+   "cv_macro_f1": 0.9159057873752019,
+   "cv_sd": 0.03202188948458896,
+   "challenge_acc": 0.9125,
+   "challenge_macro_f1": 0.9126406926406927,
+   "skor_pemilihan": 0.9142732400079473
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Linear SVM",
+   "C": 3,
+   "cv_macro_f1": 0.9198640934457629,
+   "cv_sd": 0.03117576068195469,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9252843708016123,
+   "skor_pemilihan": 0.9225742321236876
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 1,
+   "cv_macro_f1": 0.9527829060461945,
+   "cv_sd": 0.02507696309674094,
+   "challenge_acc": 0.9625,
+   "challenge_macro_f1": 0.962389741820482,
+   "skor_pemilihan": 0.9575863239333382
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 3,
+   "cv_macro_f1": 0.9560024912743585,
+   "cv_sd": 0.026259947128895476,
+   "challenge_acc": 0.9625,
+   "challenge_macro_f1": 0.962389741820482,
+   "skor_pemilihan": 0.9591961165474203
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 10,
+   "cv_macro_f1": 0.9598937171685114,
+   "cv_sd": 0.022697332783660512,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9547744929447043
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 30,
+   "cv_macro_f1": 0.9628239853117778,
+   "cv_sd": 0.02208108160650746,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9562396270163376
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 100,
+   "cv_macro_f1": 0.9670928908146671,
+   "cv_sd": 0.014219582451675483,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9583740797677822
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.1,
+   "cv_macro_f1": 0.9498757049172303,
+   "cv_sd": 0.022927985255827257,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9360693955001353,
+   "skor_pemilihan": 0.9429725502086828
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.3,
+   "cv_macro_f1": 0.9588392287385281,
+   "cv_sd": 0.024578773090106146,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9360693955001353,
+   "skor_pemilihan": 0.9474543121193317
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 1,
+   "cv_macro_f1": 0.9655845460593218,
+   "cv_sd": 0.01787053502039831,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.924469696969697,
+   "skor_pemilihan": 0.9450271215145094
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 3,
+   "cv_macro_f1": 0.9694078126807701,
+   "cv_sd": 0.01805803729082624,
+   "challenge_acc": 0.9125,
+   "challenge_macro_f1": 0.910592998955068,
+   "skor_pemilihan": 0.940000405817919
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 1,
+   "cv_macro_f1": 0.9476789841541533,
+   "cv_sd": 0.02758079888829252,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9486671264375253
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 3,
+   "cv_macro_f1": 0.9528527214534102,
+   "cv_sd": 0.020540329815691857,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9512539950871537
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 10,
+   "cv_macro_f1": 0.9551278449520872,
+   "cv_sd": 0.018748674564275994,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9523915568364922
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 30,
+   "cv_macro_f1": 0.9566216213424099,
+   "cv_sd": 0.020097004121197692,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9531384450316536
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 100,
+   "cv_macro_f1": 0.9566176784916962,
+   "cv_sd": 0.021533561496799882,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9372917026047956,
+   "skor_pemilihan": 0.9469546905482459
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.1,
+   "cv_macro_f1": 0.9490733103989586,
+   "cv_sd": 0.019581717911213888,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9493642895599279
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.3,
+   "cv_macro_f1": 0.9567783506340364,
+   "cv_sd": 0.018099533819369986,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9372917026047956,
+   "skor_pemilihan": 0.947035026619416
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 1,
+   "cv_macro_f1": 0.9613321183469745,
+   "cv_sd": 0.017588657104540495,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9372917026047956,
+   "skor_pemilihan": 0.949311910475885
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 3,
+   "cv_macro_f1": 0.9612589665303612,
+   "cv_sd": 0.019014422337501072,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9372917026047956,
+   "skor_pemilihan": 0.9492753345675784
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 1,
+   "cv_macro_f1": 0.9479041632303963,
+   "cv_sd": 0.027215890744033678,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9487797159756468
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 3,
+   "cv_macro_f1": 0.9520400055033091,
+   "cv_sd": 0.02452198533748443,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9508476371121032
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 10,
+   "cv_macro_f1": 0.954402775929734,
+   "cv_sd": 0.02262626432094982,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9520290223253156
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 30,
+   "cv_macro_f1": 0.9566538081432989,
+   "cv_sd": 0.02187198988241375,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9531545384320981
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 100,
+   "cv_macro_f1": 0.9559078365911601,
+   "cv_sd": 0.020654431265115215,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9360693955001356,
+   "skor_pemilihan": 0.9459886160456479
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.1,
+   "cv_macro_f1": 0.9453509895348562,
+   "cv_sd": 0.01913025852132879,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9475031291278767
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.3,
+   "cv_macro_f1": 0.9535906402252327,
+   "cv_sd": 0.019711601243416473,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.951622954473065
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 1,
+   "cv_macro_f1": 0.9596564397195892,
+   "cv_sd": 0.01933815128584928,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9237715108290259,
+   "skor_pemilihan": 0.9417139752743076
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 3,
+   "cv_macro_f1": 0.9590104499346678,
+   "cv_sd": 0.019489278355789577,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9230584983513074,
+   "skor_pemilihan": 0.9410344741429876
+  }
+ ],
+ "terbaik_per_kombinasi": [
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Logistic Regression",
+   "C": 100,
+   "cv_macro_f1": 0.9395646394333033,
+   "cv_sd": 0.0323068947179205,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.925810291858679,
+   "skor_pemilihan": 0.9326874656459911
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Linear SVM",
+   "C": 1,
+   "cv_macro_f1": 0.927974672746236,
+   "cv_sd": 0.031959890649519096,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9252843708016123,
+   "skor_pemilihan": 0.9266295217739242
+  },
+  {
+   "fitur": "kata 1-2 gram (v1)",
+   "algoritma": "Complement Naive Bayes",
+   "C": 1,
+   "cv_macro_f1": 0.8593583239813816,
+   "cv_sd": 0.053710183444869414,
+   "challenge_acc": 0.85,
+   "challenge_macro_f1": 0.8446435019090567,
+   "skor_pemilihan": 0.8520009129452191
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Logistic Regression",
+   "C": 10,
+   "cv_macro_f1": 0.9205477309303489,
+   "cv_sd": 0.03566506060913307,
+   "challenge_acc": 0.9,
+   "challenge_macro_f1": 0.9002899686520378,
+   "skor_pemilihan": 0.9104188497911934
+  },
+  {
+   "fitur": "kata 1-3 gram",
+   "algoritma": "Linear SVM",
+   "C": 3,
+   "cv_macro_f1": 0.9198640934457629,
+   "cv_sd": 0.03117576068195469,
+   "challenge_acc": 0.925,
+   "challenge_macro_f1": 0.9252843708016123,
+   "skor_pemilihan": 0.9225742321236876
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 3,
+   "cv_macro_f1": 0.9560024912743585,
+   "cv_sd": 0.026259947128895476,
+   "challenge_acc": 0.9625,
+   "challenge_macro_f1": 0.962389741820482,
+   "skor_pemilihan": 0.9591961165474203
+  },
+  {
+   "fitur": "karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.3,
+   "cv_macro_f1": 0.9588392287385281,
+   "cv_sd": 0.024578773090106146,
+   "challenge_acc": 0.9375,
+   "challenge_macro_f1": 0.9360693955001353,
+   "skor_pemilihan": 0.9474543121193317
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 30,
+   "cv_macro_f1": 0.9566216213424099,
+   "cv_sd": 0.020097004121197692,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9531384450316536
+  },
+  {
+   "fitur": "kata 1-2 + karakter 2-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.1,
+   "cv_macro_f1": 0.9490733103989586,
+   "cv_sd": 0.019581717911213888,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9493642895599279
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Logistic Regression",
+   "C": 30,
+   "cv_macro_f1": 0.9566538081432989,
+   "cv_sd": 0.02187198988241375,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.9531545384320981
+  },
+  {
+   "fitur": "kata 1-2 + karakter 3-5 gram",
+   "algoritma": "Linear SVM",
+   "C": 0.3,
+   "cv_macro_f1": 0.9535906402252327,
+   "cv_sd": 0.019711601243416473,
+   "challenge_acc": 0.95,
+   "challenge_macro_f1": 0.9496552687208972,
+   "skor_pemilihan": 0.951622954473065
+  }
+ ],
+ "dipilih": {
+  "fitur": "karakter 2-5 gram",
+  "algoritma": "Logistic Regression",
+  "C": 3,
+  "cv_macro_f1": 0.9560024912743585,
+  "cv_sd": 0.026259947128895476,
+  "challenge_acc": 0.9625,
+  "challenge_macro_f1": 0.962389741820482,
+  "skor_pemilihan": 0.9591961165474203
+ },
+ "detik": 22.2
+}

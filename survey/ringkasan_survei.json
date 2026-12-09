@@ -1,0 +1,416 @@
+{
+ "responden": 50,
+ "periode": [
+  "2026-11-22",
+  "2026-11-25"
+ ],
+ "q2": {
+  "Mahasiswa": {
+   "n": 39,
+   "persen": 78.0
+  },
+  "Staf administrasi": {
+   "n": 3,
+   "persen": 6.0
+  },
+  "Karyawan selain staf administrasi": {
+   "n": 4,
+   "persen": 8.0
+  },
+  "Pengajar": {
+   "n": 1,
+   "persen": 2.0
+  },
+  "Lainnya": {
+   "n": 3,
+   "persen": 6.0
+  }
+ },
+ "q2_lainnya": {
+  "Siswa": 1,
+  "PNS": 1,
+  "ASN": 1
+ },
+ "q3": {
+  "Tidak pernah": {
+   "n": 5,
+   "persen": 10.0
+  },
+  "1-2 hari": {
+   "n": 20,
+   "persen": 40.0
+  },
+  "3-4 hari": {
+   "n": 16,
+   "persen": 32.0
+  },
+  "5-7 hari": {
+   "n": 9,
+   "persen": 18.0
+  }
+ },
+ "aktif": 45,
+ "q5": {
+  "Kurang dari 15 menit": {
+   "n": 4,
+   "persen": 8.9
+  },
+  "15-30 menit": {
+   "n": 13,
+   "persen": 28.9
+  },
+  "Lebih dari 30 sampai 60 menit": {
+   "n": 20,
+   "persen": 44.4
+  },
+  "Lebih dari 60 menit": {
+   "n": 5,
+   "persen": 11.1
+  },
+  "Tidak dapat memperkirakan": {
+   "n": 3,
+   "persen": 6.7
+  }
+ },
+ "q6": {
+  "Merevisi dokumen atau template": {
+   "n": 30,
+   "persen": 66.7
+  },
+  "Mengatur jadwal atau agenda": {
+   "n": 10,
+   "persen": 22.2
+  },
+  "Menulis atau membalas email": {
+   "n": 3,
+   "persen": 6.7
+  },
+  "Tidak dapat menentukan": {
+   "n": 1,
+   "persen": 2.2
+  },
+  "Menyiapkan dokumen digital": {
+   "n": 1,
+   "persen": 2.2
+  }
+ },
+ "q4": {
+  "Menulis atau membalas email": {
+   "n": 27,
+   "persen": 60.0
+  },
+  "Mengatur jadwal atau agenda": {
+   "n": 31,
+   "persen": 68.9
+  },
+  "Membuat undangan digital": {
+   "n": 12,
+   "persen": 26.7
+  },
+  "Merevisi dokumen atau template": {
+   "n": 35,
+   "persen": 77.8
+  },
+  "Lainnya": {
+   "n": 1,
+   "persen": 2.2
+  }
+ },
+ "q4_lainnya": [
+  "Menginput data pada sistem digital"
+ ],
+ "q7": {
+  "Menyusun isi atau kalimat": {
+   "n": 28,
+   "persen": 62.2
+  },
+  "Memastikan penerima yang benar": {
+   "n": 13,
+   "persen": 28.9
+  },
+  "Menentukan tanggal dan waktu": {
+   "n": 17,
+   "persen": 37.8
+  },
+  "Memasukkan informasi yang sama berulang kali": {
+   "n": 20,
+   "persen": 44.4
+  },
+  "Mendesain undangan": {
+   "n": 14,
+   "persen": 31.1
+  },
+  "Tidak ada kesulitan": {
+   "n": 3,
+   "persen": 6.7
+  }
+ },
+ "q7_lainnya": [],
+ "q8": {
+  "Gmail": {
+   "n": 23,
+   "persen": 51.1
+  },
+  "Google Calendar": {
+   "n": 16,
+   "persen": 35.6
+  },
+  "Microsoft Outlook": {
+   "n": 16,
+   "persen": 35.6
+  },
+  "Microsoft Word": {
+   "n": 33,
+   "persen": 73.3
+  },
+  "Canva": {
+   "n": 25,
+   "persen": 55.6
+  },
+  "Lainnya": {
+   "n": 8,
+   "persen": 17.8
+  }
+ },
+ "q8_lainnya": [
+  "Microsoft Excel",
+  "Sheets, Excel",
+  "Excel Sheets",
+  "Notion",
+  "Microsoft Teams",
+  "Spreadsheet",
+  "Google Documents",
+  "Microsoft power point"
+ ],
+ "q12": {
+  "Penerima": {
+   "n": 34,
+   "persen": 68.0
+  },
+  "Isi dan judul pesan atau kegiatan": {
+   "n": 45,
+   "persen": 90.0
+  },
+  "Tanggal dan waktu": {
+   "n": 30,
+   "persen": 60.0
+  },
+  "Lokasi": {
+   "n": 21,
+   "persen": 42.0
+  },
+  "Desain undangan atau template": {
+   "n": 27,
+   "persen": 54.0
+  }
+ },
+ "q12_lainnya": [],
+ "q9": {
+  "Menyiapkan draf email": {
+   "dinilai": 47,
+   "tidak_relevan": 3,
+   "rerata": 3.87,
+   "simpangan_baku": 1.1,
+   "persen_4_5": 63.8,
+   "distribusi": {
+    "1": 2,
+    "2": 2,
+    "3": 13,
+    "4": 13,
+    "5": 17
+   }
+  },
+  "Menyusun jadwal kalender": {
+   "dinilai": 50,
+   "tidak_relevan": 0,
+   "rerata": 3.86,
+   "simpangan_baku": 1.03,
+   "persen_4_5": 70.0,
+   "distribusi": {
+    "1": 1,
+    "2": 5,
+    "3": 9,
+    "4": 20,
+    "5": 15
+   }
+  },
+  "Membuat undangan digital": {
+   "dinilai": 46,
+   "tidak_relevan": 4,
+   "rerata": 3.89,
+   "simpangan_baku": 1.06,
+   "persen_4_5": 69.6,
+   "distribusi": {
+    "1": 2,
+    "2": 2,
+    "3": 10,
+    "4": 17,
+    "5": 15
+   }
+  },
+  "Merevisi isi atau tampilan template": {
+   "dinilai": 49,
+   "tidak_relevan": 1,
+   "rerata": 4.16,
+   "simpangan_baku": 0.94,
+   "persen_4_5": 83.7,
+   "distribusi": {
+    "1": 2,
+    "2": 0,
+    "3": 6,
+    "4": 21,
+    "5": 20
+   }
+  },
+  "Menyiapkan beberapa tindakan dalam satu instruksi": {
+   "dinilai": 49,
+   "tidak_relevan": 1,
+   "rerata": 4.0,
+   "simpangan_baku": 1.08,
+   "persen_4_5": 71.4,
+   "distribusi": {
+    "1": 2,
+    "2": 2,
+    "3": 10,
+    "4": 15,
+    "5": 20
+   }
+  }
+ },
+ "q10": {
+  "Beberapa tindakan dalam satu instruksi": {
+   "n": 20,
+   "persen": 40.0
+  },
+  "Revisi template": {
+   "n": 13,
+   "persen": 26.0
+  },
+  "Jadwal kalender": {
+   "n": 7,
+   "persen": 14.0
+  },
+  "Draf email": {
+   "n": 5,
+   "persen": 10.0
+  },
+  "Tidak ada": {
+   "n": 3,
+   "persen": 6.0
+  },
+  "Undangan digital": {
+   "n": 2,
+   "persen": 4.0
+  }
+ },
+ "q11": {
+  "Kombinasi keduanya": {
+   "n": 26,
+   "persen": 52.0
+  },
+  "Mengetik dengan bahasa sehari-hari": {
+   "n": 17,
+   "persen": 34.0
+  },
+  "Mengisi formulir terstruktur": {
+   "n": 6,
+   "persen": 12.0
+  },
+  "Tidak ada preferensi": {
+   "n": 1,
+   "persen": 2.0
+  }
+ },
+ "q13": {
+  "Menawarkan beberapa pilihan maksud": {
+   "n": 29,
+   "persen": 58.0
+  },
+  "Meminta penjelasan tambahan": {
+   "n": 17,
+   "persen": 34.0
+  },
+  "Membuka formulir untuk diisi manual": {
+   "n": 3,
+   "persen": 6.0
+  },
+  "Meminta persetujuan apakah hal yang dilakukan sudah sesuai dengan permintaan atau tidak": {
+   "n": 1,
+   "persen": 2.0
+  }
+ },
+ "q14": {
+  "Menggunakan kedua cara tersebut": {
+   "n": 31,
+   "persen": 62.0
+  },
+  "Mengetik instruksi lanjutan": {
+   "n": 15,
+   "persen": 30.0
+  },
+  "Mengedit isian pada formulir": {
+   "n": 4,
+   "persen": 8.0
+  }
+ },
+ "q16": {
+  "Gmail": {
+   "Bersedia": {
+    "n": 30,
+    "persen": 60.0
+   },
+   "Belum yakin": {
+    "n": 19,
+    "persen": 38.0
+   },
+   "Tidak bersedia": {
+    "n": 1,
+    "persen": 2.0
+   }
+  },
+  "Google Calendar": {
+   "Bersedia": {
+    "n": 34,
+    "persen": 68.0
+   },
+   "Belum yakin": {
+    "n": 14,
+    "persen": 28.0
+   },
+   "Tidak bersedia": {
+    "n": 1,
+    "persen": 2.0
+   },
+   "Tidak menggunakan layanan tersebut": {
+    "n": 1,
+    "persen": 2.0
+   }
+  }
+ },
+ "q15": {
+  "dijawab": 26,
+  "bermakna": 19,
+  "tema": {
+   "Hasil atau pemahaman instruksi tidak akurat": 11,
+   "Keamanan dan kebocoran data": 4,
+   "Kesalahan sistem yang tidak terdeteksi": 2,
+   "Otomatisasi tanpa verifikasi pengguna": 1,
+   "Ketergantungan dan berkurangnya ketelitian": 1
+  }
+ },
+ "q20": {
+  "dijawab": 46,
+  "bermakna": 13,
+  "tema": {
+   "Pengingat dan notifikasi otomatis": 4,
+   "Tanggapan positif tanpa saran baru": 4,
+   "Perbaikan gaya bahasa dan penyesuaian gaya pribadi": 2,
+   "Pemahaman bahasa yang benar-benar alami dan integrasi nyata": 1,
+   "Pertanyaan klarifikasi yang efektif": 1,
+   "Template dokumen lain (proposal, paper)": 1
+  }
+ },
+ "q17_dijawab": 50,
+ "q18_dijawab": 50,
+ "q19_dijawab": 49
+}

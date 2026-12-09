@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync} from 'node:fs';
+const {chromium}=await import(process.env.AUTOMIA_PLAYWRIGHT||'playwright');
+const base=process.env.AUTOMIA_WEB_URL||'http://127.0.0.1:4174';
+const screenshots=process.env.AUTOMIA_SCREENSHOTS||(await import('node:os')).tmpdir()+'/automia-browser-qa';
+mkdirSync(screenshots,{recursive:true});
+const browser=await chromium.launch({headless:true,...(process.env.AUTOMIA_BROWSER?{executablePath:process.env.AUTOMIA_BROWSER}:{})});
+const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
+const page=await context.newPage();const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+try{
+ await page.goto(base,{waitUntil:'networkidle'});
+ await page.screenshot({path:`${screenshots}/desktop.png`,fullPage:true});
+ assert.equal(await page.locator('meta[name="automia-runtime"]').getAttribute('content'),'browser');
+ const manifest=await (await page.request.get(base+'/manifest.webmanifest')).json();assert.equal(manifest.display,'standalone');
+ const input=page.locator('#instruction');await input.fill('Buat email kepada tim@example.com subjek "Pengujian Automia". Isi: "Halo tim, mohon tinjau draf ini."');
+ await input.press('Control+Enter');
+ await page.locator('#review').waitFor();
+ assert.ok((await page.locator('body').innerText()).includes('Pengujian Automia'));
+ await page.screenshot({path:`${screenshots}/review-desktop.png`,fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:`${screenshots}/mobile.png`,fullPage:true});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile horizontal overflow');
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+ await page.reload({waitUntil:'networkidle'});
+ await context.setOffline(true);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('#instruction').waitFor();
+ await page.locator('#instruction').fill('Jadwalkan rapat judul "Uji offline" tanggal 30 Oktober 2026 pukul 09.00');
+ await page.locator('#instruction').press('Control+Enter');
+ await page.locator('#review').waitFor();
+ assert.ok((await page.locator('body').innerText()).includes('Uji offline'));
+ assert.deepEqual(errors,[]);
+ writeFileSync(`${screenshots}/result.json`,JSON.stringify({passed:true,checks:['desktop shell','manifest','email analysis','390px no overflow','offline reload and AI'],errors},null,2));
+ console.log('PASS browser desktop, mobile, and offline smoke checks');
+}finally{await browser.close();}

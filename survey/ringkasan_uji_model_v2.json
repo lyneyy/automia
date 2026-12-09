@@ -1,0 +1,109 @@
+{
+ "total_jawaban": 150,
+ "label": {
+  "email": 42,
+  "bukan_instruksi": 18,
+  "luar_cakupan": 8,
+  "ambigu": 4,
+  "calendar": 39,
+  "multiple_actions": 1,
+  "edit_template": 21,
+  "html_invitation": 17
+ },
+ "dinilai": 120,
+ "model_accuracy": 1,
+ "sistem_accuracy": 0.9583333333333334,
+ "macro_f1": 1,
+ "per_kelas": {
+  "email": {
+   "n": 42,
+   "model_benar": 42,
+   "sistem_benar": 39,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  },
+  "calendar": {
+   "n": 39,
+   "model_benar": 39,
+   "sistem_benar": 39,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  },
+  "html_invitation": {
+   "n": 17,
+   "model_benar": 17,
+   "sistem_benar": 16,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  },
+  "edit_template": {
+   "n": 21,
+   "model_benar": 21,
+   "sistem_benar": 20,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  },
+  "multiple_actions": {
+   "n": 1,
+   "model_benar": 1,
+   "sistem_benar": 1,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  }
+ },
+ "confusion": {
+  "email": {
+   "email": 42,
+   "calendar": 0,
+   "html_invitation": 0,
+   "edit_template": 0,
+   "multiple_actions": 0
+  },
+  "calendar": {
+   "email": 0,
+   "calendar": 39,
+   "html_invitation": 0,
+   "edit_template": 0,
+   "multiple_actions": 0
+  },
+  "html_invitation": {
+   "email": 0,
+   "calendar": 0,
+   "html_invitation": 17,
+   "edit_template": 0,
+   "multiple_actions": 0
+  },
+  "edit_template": {
+   "email": 0,
+   "calendar": 0,
+   "html_invitation": 0,
+   "edit_template": 21,
+   "multiple_actions": 0
+  },
+  "multiple_actions": {
+   "email": 0,
+   "calendar": 0,
+   "html_invitation": 0,
+   "edit_template": 0,
+   "multiple_actions": 1
+  }
+ },
+ "status_valid": {
+  "needs_details": 106,
+  "ready": 1,
+  "unsupported": 3,
+  "needs_clarification": 10
+ },
+ "luar_cakupan": {
+  "n": 8,
+  "status": {
+   "needs_details": 7,
+   "unsupported": 1
+  }
+ }
+}

@@ -1,0 +1,27 @@
+AUTOMIA 2.0: HASIL VERIFIKASI
+Tanggal: 9 Desember 2026 (Asia/Jakarta)
+
+LULUS (dijalankan ulang 9 Desember 2026)
+- 43 pengujian inti (tests/core.mjs): analisis instruksi, ekstraksi entitas, revisi, penolakan di luar cakupan,
+  file .eml/.ics/.html, tes regresi v1.0, v1.1, dan v2.0, serta paritas model Python dan TypeScript (selisih < 1e-9)
+  pada 688 kalimat.
+- 49 pengujian API pada database uji terpisah (tests/api.mjs).
+- 11 pengujian klien browser (tests/client.mjs) dan 9 pengujian kebijakan PWA (tests/pwa.mjs).
+- 16 pengujian sambungan Google (tests/google.mjs) dengan server Google tiruan: PKCE, state sekali pakai,
+  token tidak bocor ke browser, kirim Gmail, acara Calendar WIB, tanpa kiriman ganda, refresh dan pencabutan token.
+- Uji HTTP website (tests/website.mjs) dan uji browser Chromium (tests/browser.mjs): laptop, HP 390px,
+  muat ulang offline lewat service worker, AI tetap jalan offline.
+- Pemeriksaan TypeScript untuk app/ dan lib/ tanpa error.
+
+MODEL AI v2.0 (ai/evaluation_v2.json)
+- Dipilih dari 5 representasi fitur x 3 algoritma dengan 5-fold GroupKFold dan challenge set:
+  TF-IDF n-gram karakter 2-5 + Logistic Regression, C = 3.
+- Tanpa data responden: holdout v1.0 100% (v1: 95,0%), holdout v1.1 90,0% (v1: 83,3%),
+  kalimat responden 82,5% (v1: 79,2%).
+- Dengan data responden, 5-fold cross-validation pada 120 kalimat responden: 94,2% (tanpa: 85,8%).
+- Sistem lengkap (ai/entity_evaluation_v20.json): intent holdout v1.1 100% (v1.1: 96,7%), akurasi entitas tidak turun.
+
+BELUM DIUJI
+- Instalasi PWA di HP nyata.
+- Sambungan Google dengan akun Google sungguhan (perlu kredensial OAuth kelompok, lihat docs/PANDUAN-GOOGLE.md).
+- Kalimat pengguna baru di luar survei: data nyata baru 120 kalimat, dan instruksi majemuk dari responden hanya 1.

@@ -1,0 +1,45 @@
+AUTOMIA: PANDUAN PAKAI
+
+MENJALANKAN
+1. Pasang Node.js 24.
+2. Website/PWA (disarankan): klik dua kali MULAI-WEBSITE.cmd, lalu buka http://127.0.0.1:4174.
+3. Versi lokal dengan database: klik dua kali MULAI-AUTOMIA.cmd, lalu buka http://127.0.0.1:4173.
+4. Kalau tampilan lama masih muncul, tekan Ctrl + Shift + R sekali.
+
+MEMAKAI
+1. Tulis tugasmu di kotak tengah, lalu tekan tombol panah (atau Ctrl + Enter).
+2. Lihat panel "Yang Automia tangkap": jenis tugas, keyakinan model, dan detail yang terbaca.
+3. Lengkapi atau ubah isian di bawahnya. Pratinjau di kanan langsung ikut berubah.
+4. Centang "Saya sudah memeriksa semua isian", lalu tekan "Setujui dan simpan".
+5. Tekan "Buka di Gmail" atau "Tambah ke Google Calendar", atau unduh file .eml, .ics, .html.
+
+CONTOH
+Buat email kepada tim@example.com subjek "Evaluasi proyek". Isi: "Halo tim, mohon kirimkan progres terbaru. Terima kasih."
+Jadwalkan rapat dengan judul "Diskusi kelompok" besok pukul 14.00 di Ruang A.
+Buat undangan digital judul "Workshop tim" tanggal 30 Desember 2026 pukul 09.00 di Aula Kampus warna biru.
+tlg jdwl rapat bsk jm 10 di Ruang A trus kirim email undangannya ke tim@example.com
+
+REVISI
+Tulis perubahannya di kotak yang sama, misalnya:
+ubah jamnya menjadi 15.00
+tempatnya pindah ke Aula Utama
+warnanya ganti merah dong
+penerima: tim@example.com
+Satu draf untuk satu kegiatan. Nama hari saja (misalnya "Jumat") akan ditanya tanggal lengkapnya.
+
+MEMASANG DI HP
+Unggah isi folder website/dist ke hosting HTTPS, lalu buka URL itu dari HP.
+Android: menu browser > Instal aplikasi atau Tambahkan ke layar utama.
+iPhone: Safari > Bagikan > Tambah ke Layar Utama.
+Alamat 127.0.0.1 hanya bisa dibuka di komputer ini, bukan dari HP.
+
+KIRIM LANGSUNG KE GOOGLE (VERSI LOKAL)
+Ikuti docs\PANDUAN-GOOGLE.md sekali untuk membuat google-client.json dan menaruhnya di folder local.
+Jalankan MULAI-AUTOMIA.cmd, buka http://127.0.0.1:4173, menu Tentang, tekan Hubungkan.
+Setelah hasil disetujui, tekan Kirim lewat Gmail atau Simpan ke Google Calendar, lalu konfirmasi.
+
+PENYIMPANAN DAN PRIVASI
+Website menyimpan draf di browser perangkat itu dan tidak tersinkron antarperangkat.
+Versi lokal menyimpan draf di folder local/data.
+Instruksi diproses tanpa API. Di versi website, tombol Gmail dan Google Calendar hanya membuka layanan Google dengan isian terisi. Di versi lokal yang sudah terhubung, Automia mengirim dari akunmu setelah kamu konfirmasi.
+Unduh hasil penting sebelum menghapus data browser.

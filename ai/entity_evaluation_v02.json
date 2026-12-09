@@ -1,0 +1,820 @@
+{
+ "reference_now": "2026-11-21T03:00:00.000Z",
+ "note": "accuracy = entitas benar / entitas terlabel; precision = entitas benar / entitas yang diisi sistem",
+ "test": {
+  "count": 132,
+  "per_field": {
+   "recipient": {
+    "labeled": 36,
+    "correct": 36,
+    "predicted": 36,
+    "predicted_correct": 36,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 66,
+    "correct": 60,
+    "predicted": 66,
+    "predicted_correct": 60,
+    "accuracy": 0.9090909090909091,
+    "precision": 0.9090909090909091
+   },
+   "date": {
+    "labeled": 39,
+    "correct": 39,
+    "predicted": 39,
+    "predicted_correct": 39,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 48,
+    "correct": 48,
+    "predicted": 48,
+    "predicted_correct": 48,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 30,
+    "correct": 15,
+    "predicted": 33,
+    "predicted_correct": 15,
+    "accuracy": 0.5,
+    "precision": 0.45454545454545453
+   },
+   "color": {
+    "labeled": 42,
+    "correct": 42,
+    "predicted": 42,
+    "predicted_correct": 42,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 24,
+    "correct": 24,
+    "predicted": 24,
+    "predicted_correct": 24,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 285,
+   "correct": 264,
+   "predicted": 288,
+   "predicted_correct": 264,
+   "accuracy": 0.9263157894736842,
+   "precision": 0.9166666666666666
+  },
+  "sentence_exact_match": 0.8181818181818182,
+  "system_intent_accuracy": 0.8636363636363636,
+  "status": {
+   "ready": 24,
+   "needs_details": 58,
+   "unsupported": 50
+  },
+  "errors": [
+   {
+    "text": "Buatkan agenda pertemuan tentang \"Pelatihan Excel\" 19 Januari 2027 pukul 9.15 pagi di Gedung B lantai 3 dong",
+    "field": "location",
+    "gold": "Gedung B lantai 3",
+    "pred": "Gedung B lantai 3 dong"
+   },
+   {
+    "text": "mohon buatkan agenda seminar dengan judul \"Review Desain\" hari Rabu jam 7 malam di Gedung B lantai 3 sebelum siang",
+    "field": "location",
+    "gold": "Gedung B lantai 3",
+    "pred": "Gedung B lantai 3 sebelum siang"
+   },
+   {
+    "text": "buatkan agenda acara judul \"Laporan Bulanan\" lusa jam 1 siang lokasi Zoom sebelum siang",
+    "field": "location",
+    "gold": "Zoom",
+    "pred": "Zoom sebelum siang"
+   },
+   {
+    "text": "Aku mau buatkan agenda acara judul \"Pelatihan Excel\" besok pukul 14.15 di Gedung B lantai 3 segera",
+    "field": "location",
+    "gold": "Gedung B lantai 3",
+    "pred": "Gedung B lantai 3 segera"
+   },
+   {
+    "text": "kalenderkan diskusi tanggal 23 Januari 2027 jam 10 di Aula Kampus dong",
+    "field": "location",
+    "gold": "Aula Kampus",
+    "pred": "Aula Kampus dong"
+   },
+   {
+    "text": "kalenderkan rapat mingguan 6 Januari 2027 pukul 2.45 siang di Ruang A secepatnya",
+    "field": "location",
+    "gold": "Ruang A",
+    "pred": "Ruang A secepatnya"
+   },
+   {
+    "text": "Bisa kalenderkan meeting tanggal 28 Januari 2027 pukul 08.45 di Ruang A sekarang",
+    "field": "location",
+    "gold": "Ruang A",
+    "pred": "Ruang A sekarang"
+   },
+   {
+    "text": "saya ingin kalenderkan workshop 20 Januari 2027 jam 10 pagi di Kantor Pusat sebelum siang",
+    "field": "location",
+    "gold": "Kantor Pusat",
+    "pred": "Kantor Pusat sebelum siang"
+   },
+   {
+    "text": "ubah tempatnya jadi Zoom sekarang",
+    "field": "location",
+    "gold": "Zoom",
+    "pred": "Zoom sekarang"
+   },
+   {
+    "text": "Aku mau ubah tempatnya jadi Gedung C dong",
+    "field": "location",
+    "gold": "Gedung C",
+    "pred": "Gedung C dong"
+   },
+   {
+    "text": "saya ingin ubah tempatnya jadi Zoom sekarang",
+    "field": "location",
+    "gold": "Zoom",
+    "pred": "Zoom sekarang"
+   },
+   {
+    "text": "bisa revisi subjek email menjadi \"Sosialisasi SOP\" sekarang",
+    "field": "title",
+    "gold": "Sosialisasi SOP",
+    "pred": "email menjadi \"Sosialisasi SOP\" sekarang"
+   },
+   {
+    "text": "Coba revisi subjek email menjadi \"Sprint Review\" secepatnya",
+    "field": "title",
+    "gold": "Sprint Review",
+    "pred": "email menjadi \"Sprint Review\" secepatnya"
+   },
+   {
+    "text": "bisa revisi subjek email menjadi \"Review Desain\" ya",
+    "field": "title",
+    "gold": "Review Desain",
+    "pred": "email menjadi \"Review Desain\" ya"
+   },
+   {
+    "text": "Bantu revisi subjek email menjadi \"Review Desain\"",
+    "field": "title",
+    "gold": "Review Desain",
+    "pred": "email menjadi \"Review Desain\""
+   },
+   {
+    "text": "bisa revisi subjek email menjadi \"Seminar AI\" sekarang",
+    "field": "title",
+    "gold": "Seminar AI",
+    "pred": "email menjadi \"Seminar AI\" sekarang"
+   },
+   {
+    "text": "bisa revisi subjek email menjadi \"Presentasi Klien\"",
+    "field": "title",
+    "gold": "Presentasi Klien",
+    "pred": "email menjadi \"Presentasi Klien\""
+   },
+   {
+    "text": "coba hapus lokasi dari draf tadi ya",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi ya"
+   },
+   {
+    "text": "Bisa hapus lokasi dari draf tadi ya",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi ya"
+   },
+   {
+    "text": "Saya ingin hapus lokasi dari draf tadi",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi"
+   },
+   {
+    "text": "Tolong tolong buat e-invitation judul \"Laporan Bulanan\" dengan warna merah di Kantor Pusat ya",
+    "field": "location",
+    "gold": "Kantor Pusat",
+    "pred": "Kantor Pusat ya"
+   },
+   {
+    "text": "aku mau tolong buat e-invitation judul \"Gathering Tim\" berwarna merah di Ruang A ya",
+    "field": "location",
+    "gold": "Ruang A",
+    "pred": "Ruang A ya"
+   },
+   {
+    "text": "bantu tolong buat e-invitation berjudul \"Kick-off Proyek\" berwarna hitam di Kantor Pusat dong",
+    "field": "location",
+    "gold": "Kantor Pusat",
+    "pred": "Kantor Pusat dong"
+   },
+   {
+    "text": "coba tolong buat e-invitation berjudul \"Bimbingan Skripsi\" dengan warna hitam di Aula Kampus sebelum siang",
+    "field": "location",
+    "gold": "Aula Kampus",
+    "pred": "Aula Kampus sebelum siang"
+   }
+  ]
+ },
+ "challenge": {
+  "count": 80,
+  "per_field": {
+   "recipient": {
+    "labeled": 29,
+    "correct": 29,
+    "predicted": 29,
+    "predicted_correct": 29,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 17,
+    "correct": 10,
+    "predicted": 11,
+    "predicted_correct": 10,
+    "accuracy": 0.5882352941176471,
+    "precision": 0.9090909090909091
+   },
+   "date": {
+    "labeled": 31,
+    "correct": 29,
+    "predicted": 29,
+    "predicted_correct": 29,
+    "accuracy": 0.9354838709677419,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 32,
+    "correct": 29,
+    "predicted": 29,
+    "predicted_correct": 29,
+    "accuracy": 0.90625,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 8,
+    "correct": 6,
+    "predicted": 7,
+    "predicted_correct": 6,
+    "accuracy": 0.75,
+    "precision": 0.8571428571428571
+   },
+   "color": {
+    "labeled": 13,
+    "correct": 13,
+    "predicted": 13,
+    "predicted_correct": 13,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 11,
+    "correct": 11,
+    "predicted": 12,
+    "predicted_correct": 11,
+    "accuracy": 1,
+    "precision": 0.9166666666666666
+   }
+  },
+  "overall": {
+   "labeled": 141,
+   "correct": 127,
+   "predicted": 130,
+   "predicted_correct": 127,
+   "accuracy": 0.900709219858156,
+   "precision": 0.9769230769230769
+  },
+  "sentence_exact_match": 0.825,
+  "system_intent_accuracy": 0.8375,
+  "status": {
+   "unsupported": 44,
+   "needs_details": 34,
+   "ready": 2
+  },
+  "errors": [
+   {
+    "text": "Perlu email formal ke marketing@example.id tentang \"Kerja Sama Event\"",
+    "field": "theme",
+    "gold": "(tidak ada)",
+    "pred": "formal"
+   },
+   {
+    "text": "bsk ada meeting jm 10 pagi, catet ya",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "bsk ada meeting jm 10 pagi, catet ya",
+    "field": "time",
+    "gold": "10:00",
+    "pred": ""
+   },
+   {
+    "text": "Schedule rapat \"Budget Q1\" tanggal 3 Desember 2026 pukul 13.00",
+    "field": "title",
+    "gold": "Budget Q1",
+    "pred": ""
+   },
+   {
+    "text": "add event \"Deadline Laporan\" 2026-12-15 pukul 23.00",
+    "field": "title",
+    "gold": "Deadline Laporan",
+    "pred": ""
+   },
+   {
+    "text": "set up meeting judul \"Retro Sprint\" lusa pukul 16.00 via Zoom",
+    "field": "location",
+    "gold": "Zoom",
+    "pred": ""
+   },
+   {
+    "text": "tolong kunci waktu 2 Desember 2026 jam 10 buat deep work",
+    "field": "time",
+    "gold": "10:00",
+    "pred": ""
+   },
+   {
+    "text": "Desainin invitation buat seminar \"Literasi Digital\" bertema minimalis",
+    "field": "title",
+    "gold": "Literasi Digital",
+    "pred": ""
+   },
+   {
+    "text": "invitation online \"Reuni SMA\" lusa jam 7 malam di Gedung C",
+    "field": "title",
+    "gold": "Reuni SMA",
+    "pred": ""
+   },
+   {
+    "text": "eh jamnya salah, harusnya 16.00",
+    "field": "time",
+    "gold": "16:00",
+    "pred": ""
+   },
+   {
+    "text": "judulnya diganti \"Final Pitching\"",
+    "field": "title",
+    "gold": "Final Pitching",
+    "pred": "diganti \"Final Pitching\""
+   },
+   {
+    "text": "tempatnya pindah ke Aula Utama",
+    "field": "location",
+    "gold": "Aula Utama",
+    "pred": "pindah ke Aula Utama"
+   },
+   {
+    "text": "meeting bsk jam 10 pagi, sekalian kirim email undangan ke budi@example.com",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "Schedule \"Demo Day\" tanggal 9 Desember 2026 pukul 13.00 and make an html invitation",
+    "field": "title",
+    "gold": "Demo Day",
+    "pred": ""
+   },
+   {
+    "text": "Agendakan \"Rapat Pleno\" hari ini pukul 15.00 lalu email ke budi@example.com",
+    "field": "title",
+    "gold": "Rapat Pleno",
+    "pred": ""
+   }
+  ]
+ },
+ "holdout": {
+  "count": 40,
+  "per_field": {
+   "recipient": {
+    "labeled": 14,
+    "correct": 14,
+    "predicted": 14,
+    "predicted_correct": 14,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 11,
+    "correct": 6,
+    "predicted": 6,
+    "predicted_correct": 6,
+    "accuracy": 0.5454545454545454,
+    "precision": 1
+   },
+   "date": {
+    "labeled": 16,
+    "correct": 16,
+    "predicted": 16,
+    "predicted_correct": 16,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 17,
+    "correct": 15,
+    "predicted": 16,
+    "predicted_correct": 15,
+    "accuracy": 0.8823529411764706,
+    "precision": 0.9375
+   },
+   "location": {
+    "labeled": 4,
+    "correct": 2,
+    "predicted": 3,
+    "predicted_correct": 2,
+    "accuracy": 0.5,
+    "precision": 0.6666666666666666
+   },
+   "color": {
+    "labeled": 8,
+    "correct": 8,
+    "predicted": 8,
+    "predicted_correct": 8,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 5,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 75,
+   "correct": 66,
+   "predicted": 68,
+   "predicted_correct": 66,
+   "accuracy": 0.88,
+   "precision": 0.9705882352941176
+  },
+  "sentence_exact_match": 0.775,
+  "system_intent_accuracy": 0.9,
+  "status": {
+   "needs_details": 24,
+   "ready": 2,
+   "unsupported": 13,
+   "needs_clarification": 1
+  },
+  "errors": [
+   {
+    "text": "tolong catat jadwal fitting baju lusa jam 11 siang",
+    "field": "time",
+    "gold": "11:00",
+    "pred": "23:00"
+   },
+   {
+    "text": "jadwalin call sama vendor 1 Desember 2026 jam 2 siang via Zoom",
+    "field": "location",
+    "gold": "Zoom",
+    "pred": ""
+   },
+   {
+    "text": "Tambahkan event \"Ujian Akhir\" ke kalender 14 Desember 2026 pukul 07.30",
+    "field": "title",
+    "gold": "Ujian Akhir",
+    "pred": ""
+   },
+   {
+    "text": "Buatkan undangan digital \"Pesta Akhir Tahun\" warna merah tema formal",
+    "field": "title",
+    "gold": "Pesta Akhir Tahun",
+    "pred": ""
+   },
+   {
+    "text": "halaman undangan html \"Lomba 17-an\" tanggal 6 Desember 2026 jam 8 pagi di Aula Kampus",
+    "field": "title",
+    "gold": "Lomba 17-an",
+    "pred": ""
+   },
+   {
+    "text": "jamnya dimajuin jadi 13.00",
+    "field": "time",
+    "gold": "13:00",
+    "pred": ""
+   },
+   {
+    "text": "Lokasinya ganti ke Ruang Serbaguna",
+    "field": "location",
+    "gold": "Ruang Serbaguna",
+    "pred": "ganti ke Ruang Serbaguna"
+   },
+   {
+    "text": "buat undangan html \"Makrab Angkatan\" lalu emailkan ke panitia@example.org",
+    "field": "title",
+    "gold": "Makrab Angkatan",
+    "pred": ""
+   },
+   {
+    "text": "Kirim email ke budi@example.com sekaligus masukkan acara \"Sharing Session\" ke kalender 3 Desember 2026 pukul 10.00",
+    "field": "title",
+    "gold": "Sharing Session",
+    "pred": ""
+   }
+  ]
+ },
+ "holdout2": {
+  "count": 30,
+  "per_field": {
+   "recipient": {
+    "labeled": 10,
+    "correct": 10,
+    "predicted": 10,
+    "predicted_correct": 10,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 11,
+    "correct": 1,
+    "predicted": 2,
+    "predicted_correct": 1,
+    "accuracy": 0.09090909090909091,
+    "precision": 0.5
+   },
+   "date": {
+    "labeled": 15,
+    "correct": 6,
+    "predicted": 6,
+    "predicted_correct": 6,
+    "accuracy": 0.4,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 14,
+    "correct": 0,
+    "predicted": 0,
+    "predicted_correct": 0,
+    "accuracy": 0,
+    "precision": null
+   },
+   "location": {
+    "labeled": 5,
+    "correct": 3,
+    "predicted": 4,
+    "predicted_correct": 3,
+    "accuracy": 0.6,
+    "precision": 0.75
+   },
+   "color": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 5,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 6,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 0.8333333333333334
+   }
+  },
+  "overall": {
+   "labeled": 65,
+   "correct": 30,
+   "predicted": 33,
+   "predicted_correct": 30,
+   "accuracy": 0.46153846153846156,
+   "precision": 0.9090909090909091
+  },
+  "sentence_exact_match": 0.23333333333333334,
+  "system_intent_accuracy": 0.9,
+  "status": {
+   "unsupported": 15,
+   "needs_details": 15
+  },
+  "errors": [
+   {
+    "text": "tlg krm email ke budi@example.com ttg \"Rekap Absensi\"",
+    "field": "title",
+    "gold": "Rekap Absensi",
+    "pred": ""
+   },
+   {
+    "text": "email dong ke hrd@example.co.id, bilang aku telat bsk",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "tolong buat email kpd sari.wulandari@example.com ttg \"Jadwal Piket\"",
+    "field": "title",
+    "gold": "Jadwal Piket",
+    "pred": ""
+   },
+   {
+    "text": "Draft email formal ke admin@example.org minta akses server",
+    "field": "theme",
+    "gold": "(tidak ada)",
+    "pred": "formal"
+   },
+   {
+    "text": "jdwl rapat bsk jm 9 di Ruang B",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "jdwl rapat bsk jm 9 di Ruang B",
+    "field": "time",
+    "gold": "09:00",
+    "pred": ""
+   },
+   {
+    "text": "tlg catat mtg sama dosen lsa pkl 13.30",
+    "field": "date",
+    "gold": "2026-11-23",
+    "pred": ""
+   },
+   {
+    "text": "tlg catat mtg sama dosen lsa pkl 13.30",
+    "field": "time",
+    "gold": "13:30",
+    "pred": ""
+   },
+   {
+    "text": "Masukin ke kalender \"Latihan Band\" tgl 2 Desember 2026 jm 7 malam",
+    "field": "title",
+    "gold": "Latihan Band",
+    "pred": ""
+   },
+   {
+    "text": "Masukin ke kalender \"Latihan Band\" tgl 2 Desember 2026 jm 7 malam",
+    "field": "time",
+    "gold": "19:00",
+    "pred": ""
+   },
+   {
+    "text": "agendain kerja kelompok hr ini jm 4 sore di Aula Kampus",
+    "field": "date",
+    "gold": "2026-11-21",
+    "pred": ""
+   },
+   {
+    "text": "agendain kerja kelompok hr ini jm 4 sore di Aula Kampus",
+    "field": "time",
+    "gold": "16:00",
+    "pred": ""
+   },
+   {
+    "text": "set reminder bayar kos tgl 1 Desember 2026 pkl 08.00",
+    "field": "time",
+    "gold": "08:00",
+    "pred": ""
+   },
+   {
+    "text": "Jadwalkan \"Review Sprint\" bsk pkl 15.00 via Zoom",
+    "field": "title",
+    "gold": "Review Sprint",
+    "pred": ""
+   },
+   {
+    "text": "Jadwalkan \"Review Sprint\" bsk pkl 15.00 via Zoom",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "Jadwalkan \"Review Sprint\" bsk pkl 15.00 via Zoom",
+    "field": "time",
+    "gold": "15:00",
+    "pred": ""
+   },
+   {
+    "text": "Jadwalkan \"Review Sprint\" bsk pkl 15.00 via Zoom",
+    "field": "location",
+    "gold": "Zoom",
+    "pred": ""
+   },
+   {
+    "text": "bikinin undangan digital \"Dies Natalis\" warna biru tema formal",
+    "field": "title",
+    "gold": "Dies Natalis",
+    "pred": ""
+   },
+   {
+    "text": "undangan html utk syukuran tgl 6 Desember 2026 jm 10 pagi",
+    "field": "time",
+    "gold": "10:00",
+    "pred": ""
+   },
+   {
+    "text": "Buat e-invite \"Ulang Tahun Dina\" nuansa ungu gaya sederhana",
+    "field": "title",
+    "gold": "Ulang Tahun Dina",
+    "pred": ""
+   },
+   {
+    "text": "undangan online \"Malam Puncak\" lsa jm 7 malam di Gedung C",
+    "field": "title",
+    "gold": "Malam Puncak",
+    "pred": ""
+   },
+   {
+    "text": "undangan online \"Malam Puncak\" lsa jm 7 malam di Gedung C",
+    "field": "date",
+    "gold": "2026-11-23",
+    "pred": ""
+   },
+   {
+    "text": "undangan online \"Malam Puncak\" lsa jm 7 malam di Gedung C",
+    "field": "time",
+    "gold": "19:00",
+    "pred": ""
+   },
+   {
+    "text": "jamnya jd 14.30 aja",
+    "field": "time",
+    "gold": "14:30",
+    "pred": ""
+   },
+   {
+    "text": "tempatnya dipindah ke Ruang C",
+    "field": "location",
+    "gold": "Ruang C",
+    "pred": "dipindah ke Ruang C"
+   },
+   {
+    "text": "judulnya ganti \"Rapat Akbar\"",
+    "field": "title",
+    "gold": "Rapat Akbar",
+    "pred": "ganti \"Rapat Akbar\""
+   },
+   {
+    "text": "jdwl rapat bsk jm 10 trus email ke tim.desain@example.com",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "jdwl rapat bsk jm 10 trus email ke tim.desain@example.com",
+    "field": "time",
+    "gold": "10:00",
+    "pred": ""
+   },
+   {
+    "text": "bikin undangan html \"Gala Dinner\" dan kirim email ke klien@example.com",
+    "field": "title",
+    "gold": "Gala Dinner",
+    "pred": ""
+   },
+   {
+    "text": "tlg jadwalkan seminar tgl 9 Desember 2026 pkl 09.00 dan buat undangan digitalnya warna oranye",
+    "field": "time",
+    "gold": "09:00",
+    "pred": ""
+   },
+   {
+    "text": "catat di kalender bsk jm 3 sore, sekalian email undangan ke budi@example.com",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "catat di kalender bsk jm 3 sore, sekalian email undangan ke budi@example.com",
+    "field": "time",
+    "gold": "15:00",
+    "pred": ""
+   },
+   {
+    "text": "email ke hrd@example.co.id dan masukin ke kalender: interview lsa pkl 11.00",
+    "field": "date",
+    "gold": "2026-11-23",
+    "pred": ""
+   },
+   {
+    "text": "email ke hrd@example.co.id dan masukin ke kalender: interview lsa pkl 11.00",
+    "field": "time",
+    "gold": "11:00",
+    "pred": ""
+   },
+   {
+    "text": "buat jadwal \"Kumpul Alumni\" tgl 20 Desember 2026 jm 6 sore plus undangan web tema sederhana",
+    "field": "title",
+    "gold": "Kumpul Alumni",
+    "pred": ""
+   },
+   {
+    "text": "buat jadwal \"Kumpul Alumni\" tgl 20 Desember 2026 jm 6 sore plus undangan web tema sederhana",
+    "field": "time",
+    "gold": "18:00",
+    "pred": ""
+   }
+  ]
+ }
+}

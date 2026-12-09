@@ -1,0 +1,316 @@
+{
+ "reference_now": "2026-11-21T03:00:00.000Z",
+ "note": "accuracy = entitas benar / entitas terlabel; precision = entitas benar / entitas yang diisi sistem",
+ "test": {
+  "count": 132,
+  "per_field": {
+   "recipient": {
+    "labeled": 36,
+    "correct": 36,
+    "predicted": 36,
+    "predicted_correct": 36,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 66,
+    "correct": 66,
+    "predicted": 66,
+    "predicted_correct": 66,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "date": {
+    "labeled": 39,
+    "correct": 39,
+    "predicted": 39,
+    "predicted_correct": 39,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 48,
+    "correct": 48,
+    "predicted": 48,
+    "predicted_correct": 48,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 30,
+    "correct": 30,
+    "predicted": 33,
+    "predicted_correct": 30,
+    "accuracy": 1,
+    "precision": 0.9090909090909091
+   },
+   "color": {
+    "labeled": 42,
+    "correct": 42,
+    "predicted": 42,
+    "predicted_correct": 42,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 24,
+    "correct": 24,
+    "predicted": 24,
+    "predicted_correct": 24,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 285,
+   "correct": 285,
+   "predicted": 288,
+   "predicted_correct": 285,
+   "accuracy": 1,
+   "precision": 0.9895833333333334
+  },
+  "sentence_exact_match": 0.9772727272727273,
+  "system_intent_accuracy": 0.9848484848484849,
+  "status": {
+   "ready": 24,
+   "needs_details": 104,
+   "unsupported": 4
+  },
+  "errors": [
+   {
+    "text": "coba hapus lokasi dari draf tadi ya",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi"
+   },
+   {
+    "text": "Bisa hapus lokasi dari draf tadi ya",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi"
+   },
+   {
+    "text": "Saya ingin hapus lokasi dari draf tadi",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi"
+   }
+  ]
+ },
+ "challenge": {
+  "count": 80,
+  "per_field": {
+   "recipient": {
+    "labeled": 29,
+    "correct": 29,
+    "predicted": 29,
+    "predicted_correct": 29,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 17,
+    "correct": 17,
+    "predicted": 17,
+    "predicted_correct": 17,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "date": {
+    "labeled": 31,
+    "correct": 29,
+    "predicted": 29,
+    "predicted_correct": 29,
+    "accuracy": 0.9354838709677419,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 32,
+    "correct": 29,
+    "predicted": 29,
+    "predicted_correct": 29,
+    "accuracy": 0.90625,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 8,
+    "correct": 7,
+    "predicted": 8,
+    "predicted_correct": 7,
+    "accuracy": 0.875,
+    "precision": 0.875
+   },
+   "color": {
+    "labeled": 13,
+    "correct": 13,
+    "predicted": 13,
+    "predicted_correct": 13,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 11,
+    "correct": 11,
+    "predicted": 12,
+    "predicted_correct": 11,
+    "accuracy": 1,
+    "precision": 0.9166666666666666
+   }
+  },
+  "overall": {
+   "labeled": 141,
+   "correct": 135,
+   "predicted": 137,
+   "predicted_correct": 135,
+   "accuracy": 0.9574468085106383,
+   "precision": 0.9854014598540146
+  },
+  "sentence_exact_match": 0.925,
+  "system_intent_accuracy": 0.9125,
+  "status": {
+   "needs_details": 61,
+   "ready": 8,
+   "unsupported": 11
+  },
+  "errors": [
+   {
+    "text": "Perlu email formal ke marketing@example.id tentang \"Kerja Sama Event\"",
+    "field": "theme",
+    "gold": "(tidak ada)",
+    "pred": "formal"
+   },
+   {
+    "text": "bsk ada meeting jm 10 pagi, catet ya",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   },
+   {
+    "text": "bsk ada meeting jm 10 pagi, catet ya",
+    "field": "time",
+    "gold": "10:00",
+    "pred": ""
+   },
+   {
+    "text": "tolong kunci waktu 2 Desember 2026 jam 10 buat deep work",
+    "field": "time",
+    "gold": "10:00",
+    "pred": ""
+   },
+   {
+    "text": "eh jamnya salah, harusnya 16.00",
+    "field": "time",
+    "gold": "16:00",
+    "pred": ""
+   },
+   {
+    "text": "tempatnya pindah ke Aula Utama",
+    "field": "location",
+    "gold": "Aula Utama",
+    "pred": "pindah ke Aula Utama"
+   },
+   {
+    "text": "meeting bsk jam 10 pagi, sekalian kirim email undangan ke budi@example.com",
+    "field": "date",
+    "gold": "2026-11-22",
+    "pred": ""
+   }
+  ]
+ },
+ "holdout": {
+  "count": 40,
+  "per_field": {
+   "recipient": {
+    "labeled": 14,
+    "correct": 14,
+    "predicted": 14,
+    "predicted_correct": 14,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 11,
+    "correct": 11,
+    "predicted": 11,
+    "predicted_correct": 11,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "date": {
+    "labeled": 16,
+    "correct": 16,
+    "predicted": 16,
+    "predicted_correct": 16,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 17,
+    "correct": 15,
+    "predicted": 16,
+    "predicted_correct": 15,
+    "accuracy": 0.8823529411764706,
+    "precision": 0.9375
+   },
+   "location": {
+    "labeled": 4,
+    "correct": 3,
+    "predicted": 4,
+    "predicted_correct": 3,
+    "accuracy": 0.75,
+    "precision": 0.75
+   },
+   "color": {
+    "labeled": 8,
+    "correct": 8,
+    "predicted": 8,
+    "predicted_correct": 8,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 5,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 75,
+   "correct": 72,
+   "predicted": 74,
+   "predicted_correct": 72,
+   "accuracy": 0.96,
+   "precision": 0.972972972972973
+  },
+  "sentence_exact_match": 0.925,
+  "system_intent_accuracy": 0.975,
+  "status": {
+   "needs_details": 31,
+   "ready": 6,
+   "unsupported": 3
+  },
+  "errors": [
+   {
+    "text": "tolong catat jadwal fitting baju lusa jam 11 siang",
+    "field": "time",
+    "gold": "11:00",
+    "pred": "23:00"
+   },
+   {
+    "text": "jamnya dimajuin jadi 13.00",
+    "field": "time",
+    "gold": "13:00",
+    "pred": ""
+   },
+   {
+    "text": "Lokasinya ganti ke Ruang Serbaguna",
+    "field": "location",
+    "gold": "Ruang Serbaguna",
+    "pred": "ganti ke Ruang Serbaguna"
+   }
+  ]
+ }
+}

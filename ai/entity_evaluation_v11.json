@@ -1,0 +1,351 @@
+{
+ "reference_now": "2026-11-21T03:00:00.000Z",
+ "note": "accuracy = entitas benar / entitas terlabel; precision = entitas benar / entitas yang diisi sistem",
+ "test": {
+  "count": 132,
+  "per_field": {
+   "recipient": {
+    "labeled": 36,
+    "correct": 36,
+    "predicted": 36,
+    "predicted_correct": 36,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 66,
+    "correct": 66,
+    "predicted": 66,
+    "predicted_correct": 66,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "date": {
+    "labeled": 39,
+    "correct": 39,
+    "predicted": 39,
+    "predicted_correct": 39,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 48,
+    "correct": 48,
+    "predicted": 48,
+    "predicted_correct": 48,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 30,
+    "correct": 30,
+    "predicted": 33,
+    "predicted_correct": 30,
+    "accuracy": 1,
+    "precision": 0.9090909090909091
+   },
+   "color": {
+    "labeled": 42,
+    "correct": 42,
+    "predicted": 42,
+    "predicted_correct": 42,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 24,
+    "correct": 24,
+    "predicted": 24,
+    "predicted_correct": 24,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 285,
+   "correct": 285,
+   "predicted": 288,
+   "predicted_correct": 285,
+   "accuracy": 1,
+   "precision": 0.9895833333333334
+  },
+  "sentence_exact_match": 0.9772727272727273,
+  "system_intent_accuracy": 0.9848484848484849,
+  "status": {
+   "ready": 24,
+   "needs_details": 104,
+   "unsupported": 4
+  },
+  "errors": [
+   {
+    "text": "coba hapus lokasi dari draf tadi ya",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi"
+   },
+   {
+    "text": "Bisa hapus lokasi dari draf tadi ya",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi"
+   },
+   {
+    "text": "Saya ingin hapus lokasi dari draf tadi",
+    "field": "location",
+    "gold": "(tidak ada)",
+    "pred": "dari draf tadi"
+   }
+  ]
+ },
+ "challenge": {
+  "count": 80,
+  "per_field": {
+   "recipient": {
+    "labeled": 29,
+    "correct": 29,
+    "predicted": 29,
+    "predicted_correct": 29,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 17,
+    "correct": 17,
+    "predicted": 17,
+    "predicted_correct": 17,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "date": {
+    "labeled": 31,
+    "correct": 31,
+    "predicted": 31,
+    "predicted_correct": 31,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 32,
+    "correct": 31,
+    "predicted": 31,
+    "predicted_correct": 31,
+    "accuracy": 0.96875,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 8,
+    "correct": 8,
+    "predicted": 8,
+    "predicted_correct": 8,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "color": {
+    "labeled": 13,
+    "correct": 13,
+    "predicted": 13,
+    "predicted_correct": 13,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 11,
+    "correct": 11,
+    "predicted": 11,
+    "predicted_correct": 11,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 141,
+   "correct": 140,
+   "predicted": 140,
+   "predicted_correct": 140,
+   "accuracy": 0.9929078014184397,
+   "precision": 1
+  },
+  "sentence_exact_match": 0.9875,
+  "system_intent_accuracy": 0.9125,
+  "status": {
+   "needs_details": 61,
+   "ready": 8,
+   "unsupported": 11
+  },
+  "errors": [
+   {
+    "text": "tolong kunci waktu 2 Desember 2026 jam 10 buat deep work",
+    "field": "time",
+    "gold": "10:00",
+    "pred": ""
+   }
+  ]
+ },
+ "holdout": {
+  "count": 40,
+  "per_field": {
+   "recipient": {
+    "labeled": 14,
+    "correct": 14,
+    "predicted": 14,
+    "predicted_correct": 14,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 11,
+    "correct": 11,
+    "predicted": 11,
+    "predicted_correct": 11,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "date": {
+    "labeled": 16,
+    "correct": 16,
+    "predicted": 16,
+    "predicted_correct": 16,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 17,
+    "correct": 17,
+    "predicted": 17,
+    "predicted_correct": 17,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 4,
+    "correct": 4,
+    "predicted": 4,
+    "predicted_correct": 4,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "color": {
+    "labeled": 8,
+    "correct": 8,
+    "predicted": 8,
+    "predicted_correct": 8,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 5,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 75,
+   "correct": 75,
+   "predicted": 75,
+   "predicted_correct": 75,
+   "accuracy": 1,
+   "precision": 1
+  },
+  "sentence_exact_match": 1,
+  "system_intent_accuracy": 0.975,
+  "status": {
+   "needs_details": 31,
+   "ready": 6,
+   "unsupported": 3
+  },
+  "errors": []
+ },
+ "holdout2": {
+  "count": 30,
+  "per_field": {
+   "recipient": {
+    "labeled": 10,
+    "correct": 10,
+    "predicted": 10,
+    "predicted_correct": 10,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "title": {
+    "labeled": 11,
+    "correct": 10,
+    "predicted": 11,
+    "predicted_correct": 10,
+    "accuracy": 0.9090909090909091,
+    "precision": 0.9090909090909091
+   },
+   "date": {
+    "labeled": 15,
+    "correct": 15,
+    "predicted": 15,
+    "predicted_correct": 15,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "time": {
+    "labeled": 14,
+    "correct": 13,
+    "predicted": 13,
+    "predicted_correct": 13,
+    "accuracy": 0.9285714285714286,
+    "precision": 1
+   },
+   "location": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 5,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "color": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 5,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 1
+   },
+   "theme": {
+    "labeled": 5,
+    "correct": 5,
+    "predicted": 5,
+    "predicted_correct": 5,
+    "accuracy": 1,
+    "precision": 1
+   }
+  },
+  "overall": {
+   "labeled": 65,
+   "correct": 63,
+   "predicted": 64,
+   "predicted_correct": 63,
+   "accuracy": 0.9692307692307692,
+   "precision": 0.984375
+  },
+  "sentence_exact_match": 0.9333333333333333,
+  "system_intent_accuracy": 0.9666666666666667,
+  "status": {
+   "ready": 7,
+   "needs_details": 21,
+   "unsupported": 2
+  },
+  "errors": [
+   {
+    "text": "jamnya jd 14.30 aja",
+    "field": "time",
+    "gold": "14:30",
+    "pred": ""
+   },
+   {
+    "text": "judulnya ganti \"Rapat Akbar\"",
+    "field": "title",
+    "gold": "Rapat Akbar",
+    "pred": "ganti \"Rapat Akbar\""
+   }
+  ]
+ }
+}

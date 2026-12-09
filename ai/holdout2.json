@@ -1,0 +1,247 @@
+[
+ {
+  "text": "tlg krm email ke budi@example.com ttg \"Rekap Absensi\"",
+  "intent": "email",
+  "entities": {
+   "recipient": "budi@example.com",
+   "title": "Rekap Absensi"
+  }
+ },
+ {
+  "text": "email dong ke hrd@example.co.id, bilang aku telat bsk",
+  "intent": "email",
+  "entities": {
+   "recipient": "hrd@example.co.id",
+   "date": "2026-11-22"
+  }
+ },
+ {
+  "text": "Bikin surel utk klien@example.com dgn subjek \"Invoice November\"",
+  "intent": "email",
+  "entities": {
+   "recipient": "klien@example.com",
+   "title": "Invoice November"
+  }
+ },
+ {
+  "text": "kirimin email ke panitia@example.org soal konsumsi ya",
+  "intent": "email",
+  "entities": {
+   "recipient": "panitia@example.org"
+  }
+ },
+ {
+  "text": "tolong buat email kpd sari.wulandari@example.com ttg \"Jadwal Piket\"",
+  "intent": "email",
+  "entities": {
+   "recipient": "sari.wulandari@example.com",
+   "title": "Jadwal Piket"
+  }
+ },
+ {
+  "text": "Draft email formal ke admin@example.org minta akses server",
+  "intent": "email",
+  "entities": {
+   "recipient": "admin@example.org"
+  }
+ },
+ {
+  "text": "jdwl rapat bsk jm 9 di Ruang B",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-11-22",
+   "time": "09:00",
+   "location": "Ruang B"
+  }
+ },
+ {
+  "text": "tlg catat mtg sama dosen lsa pkl 13.30",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-11-23",
+   "time": "13:30"
+  }
+ },
+ {
+  "text": "Masukin ke kalender \"Latihan Band\" tgl 2 Desember 2026 jm 7 malam",
+  "intent": "calendar",
+  "entities": {
+   "title": "Latihan Band",
+   "date": "2026-12-02",
+   "time": "19:00"
+  }
+ },
+ {
+  "text": "agendain kerja kelompok hr ini jm 4 sore di Aula Kampus",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-11-21",
+   "time": "16:00",
+   "location": "Aula Kampus"
+  }
+ },
+ {
+  "text": "set reminder bayar kos tgl 1 Desember 2026 pkl 08.00",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-12-01",
+   "time": "08:00"
+  }
+ },
+ {
+  "text": "Jadwalkan \"Review Sprint\" bsk pkl 15.00 via Zoom",
+  "intent": "calendar",
+  "entities": {
+   "title": "Review Sprint",
+   "date": "2026-11-22",
+   "time": "15:00",
+   "location": "Zoom"
+  }
+ },
+ {
+  "text": "bikinin undangan digital \"Dies Natalis\" warna biru tema formal",
+  "intent": "html_invitation",
+  "entities": {
+   "title": "Dies Natalis",
+   "color": "#2563eb",
+   "theme": "formal"
+  }
+ },
+ {
+  "text": "undangan html utk syukuran tgl 6 Desember 2026 jm 10 pagi",
+  "intent": "html_invitation",
+  "entities": {
+   "date": "2026-12-06",
+   "time": "10:00"
+  }
+ },
+ {
+  "text": "Buat e-invite \"Ulang Tahun Dina\" nuansa ungu gaya sederhana",
+  "intent": "html_invitation",
+  "entities": {
+   "title": "Ulang Tahun Dina",
+   "color": "#6654d9",
+   "theme": "sederhana"
+  }
+ },
+ {
+  "text": "tlg desain kartu undangan web buat seminar, warna hijau",
+  "intent": "html_invitation",
+  "entities": {
+   "color": "#15803d"
+  }
+ },
+ {
+  "text": "undangan online \"Malam Puncak\" lsa jm 7 malam di Gedung C",
+  "intent": "html_invitation",
+  "entities": {
+   "title": "Malam Puncak",
+   "date": "2026-11-23",
+   "time": "19:00",
+   "location": "Gedung C"
+  }
+ },
+ {
+  "text": "Bikin halaman undangan bertema minimalis buat wisuda",
+  "intent": "html_invitation",
+  "entities": {
+   "theme": "minimalis"
+  }
+ },
+ {
+  "text": "jamnya jd 14.30 aja",
+  "intent": "edit_template",
+  "entities": {
+   "time": "14:30"
+  }
+ },
+ {
+  "text": "tempatnya dipindah ke Ruang C",
+  "intent": "edit_template",
+  "entities": {
+   "location": "Ruang C"
+  }
+ },
+ {
+  "text": "warnanya ganti merah dong",
+  "intent": "edit_template",
+  "entities": {
+   "color": "#be123c"
+  }
+ },
+ {
+  "text": "tgl nya mundur ke 12 Desember 2026",
+  "intent": "edit_template",
+  "entities": {
+   "date": "2026-12-12"
+  }
+ },
+ {
+  "text": "judulnya ganti \"Rapat Akbar\"",
+  "intent": "edit_template",
+  "entities": {
+   "title": "Rapat Akbar"
+  }
+ },
+ {
+  "text": "gayanya formal aja ya",
+  "intent": "edit_template",
+  "entities": {
+   "theme": "formal"
+  }
+ },
+ {
+  "text": "jdwl rapat bsk jm 10 trus email ke tim.desain@example.com",
+  "intent": "multiple_actions",
+  "entities": {
+   "date": "2026-11-22",
+   "time": "10:00",
+   "recipient": "tim.desain@example.com"
+  }
+ },
+ {
+  "text": "bikin undangan html \"Gala Dinner\" dan kirim email ke klien@example.com",
+  "intent": "multiple_actions",
+  "entities": {
+   "title": "Gala Dinner",
+   "recipient": "klien@example.com"
+  }
+ },
+ {
+  "text": "tlg jadwalkan seminar tgl 9 Desember 2026 pkl 09.00 dan buat undangan digitalnya warna oranye",
+  "intent": "multiple_actions",
+  "entities": {
+   "date": "2026-12-09",
+   "time": "09:00",
+   "color": "#c2410c"
+  }
+ },
+ {
+  "text": "catat di kalender bsk jm 3 sore, sekalian email undangan ke budi@example.com",
+  "intent": "multiple_actions",
+  "entities": {
+   "date": "2026-11-22",
+   "time": "15:00",
+   "recipient": "budi@example.com"
+  }
+ },
+ {
+  "text": "email ke hrd@example.co.id dan masukin ke kalender: interview lsa pkl 11.00",
+  "intent": "multiple_actions",
+  "entities": {
+   "recipient": "hrd@example.co.id",
+   "date": "2026-11-23",
+   "time": "11:00"
+  }
+ },
+ {
+  "text": "buat jadwal \"Kumpul Alumni\" tgl 20 Desember 2026 jm 6 sore plus undangan web tema sederhana",
+  "intent": "multiple_actions",
+  "entities": {
+   "title": "Kumpul Alumni",
+   "date": "2026-12-20",
+   "time": "18:00",
+   "theme": "sederhana"
+  }
+ }
+]

@@ -1,0 +1,36 @@
+{
+  "name": "automia",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Asisten kerja berbahasa Indonesia: satu kalimat menjadi email, jadwal, dan undangan. Kelompok 9.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node website/build.mjs && node local/build.mjs",
+    "build:website": "node website/build.mjs",
+    "build:local": "node local/build.mjs",
+    "start": "node website/serve.mjs",
+    "start:local": "node local/server.mjs",
+    "test": "node tests/core.mjs && node tests/client.mjs && node tests/pwa.mjs && node tests/google.mjs",
+    "test:api": "node tests/api.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "check": "tsc --noEmit",
+    "train": "cd ai && python build_dataset_v2.py && python experiment_v2.py && python train_v2.py && python make_figures_v2.py"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "docx": "^9.5.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.56.0",
+    "typescript": "5.9.3"
+  }
+}

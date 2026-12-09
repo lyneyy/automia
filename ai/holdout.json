@@ -1,0 +1,317 @@
+[
+ {
+  "text": "Tolong bikinin email ke panitia@example.org buat nanya status konsumsi acara",
+  "intent": "email",
+  "entities": {
+   "recipient": "panitia@example.org"
+  }
+ },
+ {
+  "text": "kirim surel ke dosen.pembimbing@example.ac.id dengan subjek \"Revisi Bab 2\"",
+  "intent": "email",
+  "entities": {
+   "recipient": "dosen.pembimbing@example.ac.id",
+   "title": "Revisi Bab 2"
+  }
+ },
+ {
+  "text": "Draf email permintaan cuti ke hrd@example.co.id ya",
+  "intent": "email",
+  "entities": {
+   "recipient": "hrd@example.co.id"
+  }
+ },
+ {
+  "text": "aku butuh email ucapan terima kasih buat klien@example.com setelah kunjungan",
+  "intent": "email",
+  "entities": {
+   "recipient": "klien@example.com"
+  }
+ },
+ {
+  "text": "Email ke budi@example.com dan sari.wulandari@example.com tentang \"Pembagian Tugas\"",
+  "intent": "email",
+  "entities": {
+   "recipient": "budi@example.com, sari.wulandari@example.com",
+   "title": "Pembagian Tugas"
+  }
+ },
+ {
+  "text": "tulisin surel follow up ke marketing@example.id soal proposal sponsor",
+  "intent": "email",
+  "entities": {
+   "recipient": "marketing@example.id"
+  }
+ },
+ {
+  "text": "mohon siapkan email pengingat tagihan ke keuangan@example.co.id",
+  "intent": "email",
+  "entities": {
+   "recipient": "keuangan@example.co.id"
+  }
+ },
+ {
+  "text": "Balas email andi.pratama@example.com dengan subjek \"Jadwal Ulang Demo\"",
+  "intent": "email",
+  "entities": {
+   "recipient": "andi.pratama@example.com",
+   "title": "Jadwal Ulang Demo"
+  }
+ },
+ {
+  "text": "Atur rapat evaluasi tanggal 4 Desember 2026 pukul 09.30 di Ruang B",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-12-04",
+   "time": "09:30",
+   "location": "Ruang B"
+  }
+ },
+ {
+  "text": "tolong catat jadwal fitting baju lusa jam 11 siang",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-11-23",
+   "time": "11:00"
+  }
+ },
+ {
+  "text": "Masukin ke kalender: kelas yoga besok pukul 06.30",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-11-22",
+   "time": "06:30"
+  }
+ },
+ {
+  "text": "jadwalin call sama vendor 1 Desember 2026 jam 2 siang via Zoom",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-12-01",
+   "time": "14:00",
+   "location": "Zoom"
+  }
+ },
+ {
+  "text": "Agendakan rapat dengan judul \"Persiapan Expo\" hari ini pukul 16.00",
+  "intent": "calendar",
+  "entities": {
+   "title": "Persiapan Expo",
+   "date": "2026-11-21",
+   "time": "16:00"
+  }
+ },
+ {
+  "text": "bisa pasang pengingat servis motor 29 November 2026 jam 8 pagi?",
+  "intent": "calendar",
+  "entities": {
+   "date": "2026-11-29",
+   "time": "08:00"
+  }
+ },
+ {
+  "text": "set jadwal mentoring tiap kamis jam 4 sore",
+  "intent": "calendar",
+  "entities": {
+   "time": "16:00"
+  }
+ },
+ {
+  "text": "Tambahkan event \"Ujian Akhir\" ke kalender 14 Desember 2026 pukul 07.30",
+  "intent": "calendar",
+  "entities": {
+   "title": "Ujian Akhir",
+   "date": "2026-12-14",
+   "time": "07:30"
+  }
+ },
+ {
+  "text": "Buatkan undangan digital \"Pesta Akhir Tahun\" warna merah tema formal",
+  "intent": "html_invitation",
+  "entities": {
+   "title": "Pesta Akhir Tahun",
+   "color": "#be123c",
+   "theme": "formal"
+  }
+ },
+ {
+  "text": "bikin kartu undangan web buat syukuran wisuda, nuansa hijau",
+  "intent": "html_invitation",
+  "entities": {
+   "color": "#15803d"
+  }
+ },
+ {
+  "text": "Tolong rancang e-invitation seminar kewirausahaan bertema minimalis",
+  "intent": "html_invitation",
+  "entities": {
+   "theme": "minimalis"
+  }
+ },
+ {
+  "text": "halaman undangan html \"Lomba 17-an\" tanggal 6 Desember 2026 jam 8 pagi di Aula Kampus",
+  "intent": "html_invitation",
+  "entities": {
+   "title": "Lomba 17-an",
+   "date": "2026-12-06",
+   "time": "08:00",
+   "location": "Aula Kampus"
+  }
+ },
+ {
+  "text": "desainkan undangan online untuk acara pensiun pak direktur, warna hitam",
+  "intent": "html_invitation",
+  "entities": {
+   "color": "#18181b"
+  }
+ },
+ {
+  "text": "Generate undangan html arisan keluarga gaya sederhana",
+  "intent": "html_invitation",
+  "entities": {
+   "theme": "sederhana"
+  }
+ },
+ {
+  "text": "aku mau invitation digital buat baby shower, warna ungu",
+  "intent": "html_invitation",
+  "entities": {
+   "color": "#6654d9"
+  }
+ },
+ {
+  "text": "Siapkan undangan web peluncuran aplikasi dengan judul \"Launching Automia\"",
+  "intent": "html_invitation",
+  "entities": {
+   "title": "Launching Automia"
+  }
+ },
+ {
+  "text": "Ganti warnanya ke hijau ya",
+  "intent": "edit_template",
+  "entities": {
+   "color": "#15803d"
+  }
+ },
+ {
+  "text": "jamnya dimajuin jadi 13.00",
+  "intent": "edit_template",
+  "entities": {
+   "time": "13:00"
+  }
+ },
+ {
+  "text": "Ubah judulnya menjadi \"Rapat Tahunan\"",
+  "intent": "edit_template",
+  "entities": {
+   "title": "Rapat Tahunan"
+  }
+ },
+ {
+  "text": "tolong revisi tanggalnya ke 18 Desember 2026",
+  "intent": "edit_template",
+  "entities": {
+   "date": "2026-12-18"
+  }
+ },
+ {
+  "text": "temanya formal aja",
+  "intent": "edit_template",
+  "entities": {
+   "theme": "formal"
+  }
+ },
+ {
+  "text": "Lokasinya ganti ke Ruang Serbaguna",
+  "intent": "edit_template",
+  "entities": {
+   "location": "Ruang Serbaguna"
+  }
+ },
+ {
+  "text": "ganti penerimanya jadi admin@example.org",
+  "intent": "edit_template",
+  "entities": {
+   "recipient": "admin@example.org"
+  }
+ },
+ {
+  "text": "koreksi warna tombol jadi oranye",
+  "intent": "edit_template",
+  "entities": {
+   "color": "#c2410c"
+  }
+ },
+ {
+  "text": "Jadwalkan rapat besok pukul 13.00 dan kirim email undangan ke tim.desain@example.com",
+  "intent": "multiple_actions",
+  "entities": {
+   "date": "2026-11-22",
+   "time": "13:00",
+   "recipient": "tim.desain@example.com"
+  }
+ },
+ {
+  "text": "buat undangan html \"Makrab Angkatan\" lalu emailkan ke panitia@example.org",
+  "intent": "multiple_actions",
+  "entities": {
+   "title": "Makrab Angkatan",
+   "recipient": "panitia@example.org"
+  }
+ },
+ {
+  "text": "Tolong catat di kalender seminar 10 Desember 2026 jam 9 dan siapkan undangan digitalnya warna biru",
+  "intent": "multiple_actions",
+  "entities": {
+   "date": "2026-12-10",
+   "time": "09:00",
+   "color": "#2563eb"
+  }
+ },
+ {
+  "text": "atur meeting lusa pukul 15.30, bikin email ke klien@example.com, dan buat undangan web",
+  "intent": "multiple_actions",
+  "entities": {
+   "date": "2026-11-23",
+   "time": "15:30",
+   "recipient": "klien@example.com"
+  }
+ },
+ {
+  "text": "Kirim email ke budi@example.com sekaligus masukkan acara \"Sharing Session\" ke kalender 3 Desember 2026 pukul 10.00",
+  "intent": "multiple_actions",
+  "entities": {
+   "recipient": "budi@example.com",
+   "title": "Sharing Session",
+   "date": "2026-12-03",
+   "time": "10:00"
+  }
+ },
+ {
+  "text": "buat e-invite gathering bertema sederhana terus jadwalkan di kalender 12 Desember 2026 jam 7 malam",
+  "intent": "multiple_actions",
+  "entities": {
+   "theme": "sederhana",
+   "date": "2026-12-12",
+   "time": "19:00"
+  }
+ },
+ {
+  "text": "Siapkan agenda kalender dan email undangan ke hrd@example.co.id untuk interview hari ini jam 3 sore",
+  "intent": "multiple_actions",
+  "entities": {
+   "recipient": "hrd@example.co.id",
+   "date": "2026-11-21",
+   "time": "15:00"
+  }
+ },
+ {
+  "text": "bikin jadwal rapat 8 Desember 2026 pukul 14.00 plus undangan html warna oranye",
+  "intent": "multiple_actions",
+  "entities": {
+   "date": "2026-12-08",
+   "time": "14:00",
+   "color": "#c2410c"
+  }
+ }
+]

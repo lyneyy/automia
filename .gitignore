@@ -1,0 +1,18 @@
+# Paket npm dan cache
+/node_modules/
+npm-debug.log*
+__pycache__/
+
+# Data lokal dan rahasia (jangan dibagikan)
+/local/data/
+/local/google-client.json
+client_secret*.json
+.env*
+
+# Jawaban survei mentah berisi data responden
+/survey/jawaban*
+/survey/hasil/
+
+# Lain-lain
+.DS_Store
+Thumbs.db

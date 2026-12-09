@@ -1,0 +1,1083 @@
+{
+ "notice": "Dataset dibangkitkan dari templat (bukan data responden). Challenge set ditulis manual dan tidak dipakai untuk training/tuning.",
+ "classes": [
+  "calendar",
+  "edit_template",
+  "email",
+  "html_invitation",
+  "multiple_actions"
+ ],
+ "split_seed": 42,
+ "split_counts": {
+  "train": 630,
+  "validation": 138,
+  "test": 132,
+  "challenge": 80,
+  "holdout": 40
+ },
+ "groups": {
+  "train": 105,
+  "validation": 23,
+  "test": 22
+ },
+ "tuning": [
+  {
+   "C": 0.1,
+   "accuracy": 0.9130434782608695,
+   "macro_precision": 0.9116039426523297,
+   "macro_recall": 0.915,
+   "macro_f1": 0.9105311364806807
+  },
+  {
+   "C": 0.3,
+   "accuracy": 0.9202898550724637,
+   "macro_precision": 0.9207999398918052,
+   "macro_recall": 0.9233333333333332,
+   "macro_f1": 0.9179910338406891
+  },
+  {
+   "C": 1,
+   "accuracy": 0.9347826086956522,
+   "macro_precision": 0.9370218116748077,
+   "macro_recall": 0.9383333333333332,
+   "macro_f1": 0.9330652644602535
+  },
+  {
+   "C": 3,
+   "accuracy": 0.9420289855072463,
+   "macro_precision": 0.9470967741935483,
+   "macro_recall": 0.9466666666666667,
+   "macro_f1": 0.9404511699593666
+  },
+  {
+   "C": 10,
+   "accuracy": 0.9420289855072463,
+   "macro_precision": 0.9470967741935483,
+   "macro_recall": 0.9466666666666667,
+   "macro_f1": 0.9404511699593666
+  },
+  {
+   "C": 30,
+   "accuracy": 0.9420289855072463,
+   "macro_precision": 0.9470967741935483,
+   "macro_recall": 0.9466666666666667,
+   "macro_f1": 0.9404511699593666
+  },
+  {
+   "C": 100,
+   "accuracy": 0.9492753623188406,
+   "macro_precision": 0.9526140155728587,
+   "macro_recall": 0.9533333333333334,
+   "macro_f1": 0.9481596040828952
+  },
+  {
+   "C": 300,
+   "accuracy": 0.9420289855072463,
+   "macro_precision": 0.9470967741935483,
+   "macro_recall": 0.9466666666666667,
+   "macro_f1": 0.9404511699593666
+  },
+  {
+   "C": 1000,
+   "accuracy": 0.9202898550724637,
+   "macro_precision": 0.9200245775729646,
+   "macro_recall": 0.9233333333333332,
+   "macro_f1": 0.9192854140395124
+  }
+ ],
+ "C_best": 100,
+ "validation": {
+  "accuracy": 0.9492753623188406,
+  "macro_precision": 0.9526140155728587,
+  "macro_recall": 0.9533333333333334,
+  "macro_f1": 0.9481596040828952,
+  "count": 138,
+  "classification_report": {
+   "calendar": {
+    "precision": 0.967741935483871,
+    "recall": 1.0,
+    "f1-score": 0.9836065573770492,
+    "support": 30.0
+   },
+   "edit_template": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 24.0
+   },
+   "email": {
+    "precision": 0.967741935483871,
+    "recall": 1.0,
+    "f1-score": 0.9836065573770492,
+    "support": 30.0
+   },
+   "html_invitation": {
+    "precision": 0.8275862068965517,
+    "recall": 1.0,
+    "f1-score": 0.9056603773584906,
+    "support": 24.0
+   },
+   "multiple_actions": {
+    "precision": 1.0,
+    "recall": 0.7666666666666667,
+    "f1-score": 0.8679245283018868,
+    "support": 30.0
+   },
+   "accuracy": 0.9492753623188406,
+   "macro avg": {
+    "precision": 0.9526140155728587,
+    "recall": 0.9533333333333334,
+    "f1-score": 0.9481596040828952,
+    "support": 138.0
+   },
+   "weighted avg": {
+    "precision": 0.9559897470619528,
+    "recall": 0.9492753623188406,
+    "f1-score": 0.9477534662919083,
+    "support": 138.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    30,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    24,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    30,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    24,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    5,
+    23
+   ]
+  ]
+ },
+ "test": {
+  "accuracy": 0.9393939393939394,
+  "macro_precision": 0.9363864734299516,
+  "macro_recall": 0.9383333333333332,
+  "macro_f1": 0.9360242193181862,
+  "count": 132,
+  "classification_report": {
+   "calendar": {
+    "precision": 0.88,
+    "recall": 0.9166666666666666,
+    "f1-score": 0.8979591836734694,
+    "support": 24.0
+   },
+   "edit_template": {
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1-score": 0.9473684210526315,
+    "support": 30.0
+   },
+   "email": {
+    "precision": 0.8888888888888888,
+    "recall": 1.0,
+    "f1-score": 0.9411764705882353,
+    "support": 24.0
+   },
+   "html_invitation": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 30.0
+   },
+   "multiple_actions": {
+    "precision": 0.9130434782608695,
+    "recall": 0.875,
+    "f1-score": 0.8936170212765957,
+    "support": 24.0
+   },
+   "accuracy": 0.9393939393939394,
+   "macro avg": {
+    "precision": 0.9363864734299516,
+    "recall": 0.9383333333333332,
+    "f1-score": 0.9360242193181862,
+    "support": 132.0
+   },
+   "weighted avg": {
+    "precision": 0.942169521299956,
+    "recall": 0.9393939393939394,
+    "f1-score": 0.9394478548825619,
+    "support": 132.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    22,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    27,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    24,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    30,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    21
+   ]
+  ]
+ },
+ "test_errors": [
+  {
+   "text": "Buat event kalender berjudul \"Review Desain\" 3 Januari 2027 jam 11",
+   "gold": "calendar",
+   "pred": "multiple_actions"
+  },
+  {
+   "text": "Buat event kalender berjudul \"Pelatihan K3\" besok pukul 10.45 pagi",
+   "gold": "calendar",
+   "pred": "multiple_actions"
+  },
+  {
+   "text": "Coba revisi subjek email menjadi \"Sprint Review\" secepatnya",
+   "gold": "edit_template",
+   "pred": "email"
+  },
+  {
+   "text": "Bantu revisi subjek email menjadi \"Review Desain\"",
+   "gold": "edit_template",
+   "pred": "email"
+  },
+  {
+   "text": "Saya ingin hapus lokasi dari draf tadi",
+   "gold": "edit_template",
+   "pred": "email"
+  },
+  {
+   "text": "Coba jadwalkan workshop tentang \"Pelatihan Excel\" tanggal 20 Januari 2027 pukul 19.00 tempat Ruang Rapat 2 dan buat undangan digitalnya",
+   "gold": "multiple_actions",
+   "pred": "calendar"
+  },
+  {
+   "text": "bisa jadwalkan briefing berjudul \"Rapat Anggaran\" besok pukul 1.45 siang di Ruang A dan buat undangan digitalnya sebelum siang",
+   "gold": "multiple_actions",
+   "pred": "calendar"
+  },
+  {
+   "text": "Coba jadwalkan rapat judul \"Town Hall\" 26 November 2026 pukul 3.45 sore di Ruang A dan buat undangan digitalnya sekarang",
+   "gold": "multiple_actions",
+   "pred": "calendar"
+  }
+ ],
+ "challenge": {
+  "accuracy": 0.8875,
+  "macro_precision": 0.894029190623618,
+  "macro_recall": 0.8875,
+  "macro_f1": 0.8877922077922079,
+  "count": 80,
+  "classification_report": {
+   "calendar": {
+    "precision": 0.8235294117647058,
+    "recall": 0.875,
+    "f1-score": 0.8484848484848485,
+    "support": 16.0
+   },
+   "edit_template": {
+    "precision": 0.9285714285714286,
+    "recall": 0.8125,
+    "f1-score": 0.8666666666666667,
+    "support": 16.0
+   },
+   "email": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 16.0
+   },
+   "html_invitation": {
+    "precision": 0.7894736842105263,
+    "recall": 0.9375,
+    "f1-score": 0.8571428571428571,
+    "support": 16.0
+   },
+   "multiple_actions": {
+    "precision": 0.9285714285714286,
+    "recall": 0.8125,
+    "f1-score": 0.8666666666666667,
+    "support": 16.0
+   },
+   "accuracy": 0.8875,
+   "macro avg": {
+    "precision": 0.894029190623618,
+    "recall": 0.8875,
+    "f1-score": 0.8877922077922079,
+    "support": 80.0
+   },
+   "weighted avg": {
+    "precision": 0.894029190623618,
+    "recall": 0.8875,
+    "f1-score": 0.8877922077922079,
+    "support": 80.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    14,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    13,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    16,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    15,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    2,
+    13
+   ]
+  ]
+ },
+ "challenge_errors": [
+  {
+   "text": "Buat reminder kalender untuk bayar listrik tanggal 25 November 2026 jam 8 pagi",
+   "gold": "calendar",
+   "pred": "multiple_actions"
+  },
+  {
+   "text": "tolong kunci waktu 2 Desember 2026 jam 10 buat deep work",
+   "gold": "calendar",
+   "pred": "edit_template"
+  },
+  {
+   "text": "invitation online \"Reuni SMA\" lusa jam 7 malam di Gedung C",
+   "gold": "html_invitation",
+   "pred": "calendar"
+  },
+  {
+   "text": "Change the theme to formal please",
+   "gold": "edit_template",
+   "pred": "html_invitation"
+  },
+  {
+   "text": "bikin lebih minimalis lagi dong desainnya",
+   "gold": "edit_template",
+   "pred": "html_invitation"
+  },
+  {
+   "text": "penerimanya salah, harusnya klien@example.com",
+   "gold": "edit_template",
+   "pred": "calendar"
+  },
+  {
+   "text": "Schedule \"Demo Day\" tanggal 9 Desember 2026 pukul 13.00 and make an html invitation",
+   "gold": "multiple_actions",
+   "pred": "html_invitation"
+  },
+  {
+   "text": "Jadwalin kickoff lusa pukul 10.00 di Ruang A, terus bikin undangannya dalam html",
+   "gold": "multiple_actions",
+   "pred": "calendar"
+  },
+  {
+   "text": "kalenderin seminar 11 Desember 2026 jam 1 siang terus buat e-invite bertema minimalis",
+   "gold": "multiple_actions",
+   "pred": "html_invitation"
+  }
+ ],
+ "holdout": {
+  "accuracy": 0.95,
+  "macro_precision": 0.95,
+  "macro_recall": 0.95,
+  "macro_f1": 0.95,
+  "count": 40,
+  "classification_report": {
+   "calendar": {
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1-score": 0.875,
+    "support": 8.0
+   },
+   "edit_template": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 8.0
+   },
+   "email": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 8.0
+   },
+   "html_invitation": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 8.0
+   },
+   "multiple_actions": {
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1-score": 0.875,
+    "support": 8.0
+   },
+   "accuracy": 0.95,
+   "macro avg": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1-score": 0.95,
+    "support": 40.0
+   },
+   "weighted avg": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1-score": 0.95,
+    "support": 40.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    7,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    8,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    8,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    8,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    7
+   ]
+  ]
+ },
+ "holdout_errors": [
+  {
+   "text": "Tambahkan event \"Ujian Akhir\" ke kalender 14 Desember 2026 pukul 07.30",
+   "gold": "calendar",
+   "pred": "multiple_actions"
+  },
+  {
+   "text": "buat e-invite gathering bertema sederhana terus jadwalkan di kalender 12 Desember 2026 jam 7 malam",
+   "gold": "multiple_actions",
+   "pred": "calendar"
+  }
+ ],
+ "repeated_splits": {
+  "runs": [
+   {
+    "seed": 1000,
+    "test": {
+     "accuracy": 0.9393939393939394,
+     "macro_precision": 0.9483870967741936,
+     "macro_recall": 0.9333333333333333,
+     "macro_f1": 0.9312667660208642
+    },
+    "challenge": {
+     "accuracy": 0.85,
+     "macro_precision": 0.8529842706313294,
+     "macro_recall": 0.85,
+     "macro_f1": 0.8476956174319257
+    }
+   },
+   {
+    "seed": 1001,
+    "test": {
+     "accuracy": 0.8188405797101449,
+     "macro_precision": 0.8328682170542636,
+     "macro_recall": 0.8316666666666668,
+     "macro_f1": 0.815683798050455
+    },
+    "challenge": {
+     "accuracy": 0.875,
+     "macro_precision": 0.878218954248366,
+     "macro_recall": 0.875,
+     "macro_f1": 0.8748164280374906
+    }
+   },
+   {
+    "seed": 1002,
+    "test": {
+     "accuracy": 0.9393939393939394,
+     "macro_precision": 0.9418181818181818,
+     "macro_recall": 0.9366666666666668,
+     "macro_f1": 0.9360986173579878
+    },
+    "challenge": {
+     "accuracy": 0.875,
+     "macro_precision": 0.8847421584263688,
+     "macro_recall": 0.875,
+     "macro_f1": 0.8712854030501088
+    }
+   },
+   {
+    "seed": 1003,
+    "test": {
+     "accuracy": 0.8623188405797102,
+     "macro_precision": 0.8986928104575164,
+     "macro_recall": 0.8699999999999999,
+     "macro_f1": 0.8669639222941721
+    },
+    "challenge": {
+     "accuracy": 0.8625,
+     "macro_precision": 0.8713725490196078,
+     "macro_recall": 0.8625,
+     "macro_f1": 0.8622689632700757
+    }
+   },
+   {
+    "seed": 1004,
+    "test": {
+     "accuracy": 0.9621212121212122,
+     "macro_precision": 0.9714285714285715,
+     "macro_recall": 0.9583333333333334,
+     "macro_f1": 0.9613595706618963
+    },
+    "challenge": {
+     "accuracy": 0.9,
+     "macro_precision": 0.9101006191950465,
+     "macro_recall": 0.9,
+     "macro_f1": 0.8976491101491101
+    }
+   },
+   {
+    "seed": 1005,
+    "test": {
+     "accuracy": 0.9855072463768116,
+     "macro_precision": 0.9853333333333334,
+     "macro_recall": 0.9866666666666667,
+     "macro_f1": 0.9858618701717976
+    },
+    "challenge": {
+     "accuracy": 0.875,
+     "macro_precision": 0.8977591036414566,
+     "macro_recall": 0.875,
+     "macro_f1": 0.8730849648496708
+    }
+   },
+   {
+    "seed": 1006,
+    "test": {
+     "accuracy": 0.9393939393939394,
+     "macro_precision": 0.9381987577639752,
+     "macro_recall": 0.9366666666666668,
+     "macro_f1": 0.9359839720074496
+    },
+    "challenge": {
+     "accuracy": 0.875,
+     "macro_precision": 0.887358101135191,
+     "macro_recall": 0.875,
+     "macro_f1": 0.8732497387669802
+    }
+   },
+   {
+    "seed": 1007,
+    "test": {
+     "accuracy": 0.8985507246376812,
+     "macro_precision": 0.9037037037037037,
+     "macro_recall": 0.905,
+     "macro_f1": 0.8998321710396013
+    },
+    "challenge": {
+     "accuracy": 0.875,
+     "macro_precision": 0.8818769680611785,
+     "macro_recall": 0.875,
+     "macro_f1": 0.8741260987153483
+    }
+   },
+   {
+    "seed": 1008,
+    "test": {
+     "accuracy": 0.8409090909090909,
+     "macro_precision": 0.8407024594734919,
+     "macro_recall": 0.8333333333333334,
+     "macro_f1": 0.8290221729185067
+    },
+    "challenge": {
+     "accuracy": 0.8375,
+     "macro_precision": 0.8549019607843137,
+     "macro_recall": 0.8375,
+     "macro_f1": 0.8360470478117537
+    }
+   },
+   {
+    "seed": 1009,
+    "test": {
+     "accuracy": 0.9057971014492754,
+     "macro_precision": 0.9202150537634408,
+     "macro_recall": 0.9016666666666666,
+     "macro_f1": 0.9070243417784403
+    },
+    "challenge": {
+     "accuracy": 0.825,
+     "macro_precision": 0.8378446115288221,
+     "macro_recall": 0.825,
+     "macro_f1": 0.8225708061002178
+    }
+   }
+  ],
+  "summary": {
+   "test": {
+    "accuracy": {
+     "mean": 0.9092226613965745,
+     "std": 0.05427273750587716,
+     "min": 0.8188405797101449,
+     "max": 0.9855072463768116
+    },
+    "macro_precision": {
+     "mean": 0.9181348185570672,
+     "std": 0.05065270407490748,
+     "min": 0.8328682170542636,
+     "max": 0.9853333333333334
+    },
+    "macro_recall": {
+     "mean": 0.9093333333333333,
+     "std": 0.05151530996212512,
+     "min": 0.8316666666666668,
+     "max": 0.9866666666666667
+    },
+    "macro_f1": {
+     "mean": 0.9069097202301171,
+     "std": 0.0553004000600291,
+     "min": 0.815683798050455,
+     "max": 0.9858618701717976
+    }
+   },
+   "challenge": {
+    "accuracy": {
+     "mean": 0.865,
+     "std": 0.02188987589427284,
+     "min": 0.825,
+     "max": 0.9
+    },
+    "macro_precision": {
+     "mean": 0.875715929667168,
+     "std": 0.021940566682653383,
+     "min": 0.8378446115288221,
+     "max": 0.9101006191950465
+    },
+    "macro_recall": {
+     "mean": 0.865,
+     "std": 0.02188987589427284,
+     "min": 0.825,
+     "max": 0.9
+    },
+    "macro_f1": {
+     "mean": 0.8632794178182681,
+     "std": 0.021945259146830966,
+     "min": 0.8225708061002178,
+     "max": 0.8976491101491101
+    }
+   }
+  }
+ },
+ "baselines": [
+  {
+   "model": "Kelas mayoritas (dummy)",
+   "test": {
+    "accuracy": 0.18181818181818182,
+    "macro_precision": 0.03636363636363636,
+    "macro_recall": 0.2,
+    "macro_f1": 0.06153846153846154
+   },
+   "challenge": {
+    "accuracy": 0.2,
+    "macro_precision": 0.04,
+    "macro_recall": 0.2,
+    "macro_f1": 0.06666666666666667
+   }
+  },
+  {
+   "model": "TF-IDF + Multinomial Naive Bayes",
+   "test": {
+    "accuracy": 0.8636363636363636,
+    "macro_precision": 0.8830565719110609,
+    "macro_recall": 0.8516666666666666,
+    "macro_f1": 0.8554533676153386
+   },
+   "challenge": {
+    "accuracy": 0.8875,
+    "macro_precision": 0.8967320261437909,
+    "macro_recall": 0.8875,
+    "macro_f1": 0.8890797657924532
+   }
+  },
+  {
+   "model": "TF-IDF + Linear SVM",
+   "test": {
+    "accuracy": 0.9393939393939394,
+    "macro_precision": 0.9363864734299516,
+    "macro_recall": 0.9383333333333332,
+    "macro_f1": 0.9360242193181862
+   },
+   "challenge": {
+    "accuracy": 0.8875,
+    "macro_precision": 0.8935649644473175,
+    "macro_recall": 0.8875,
+    "macro_f1": 0.8855677464298154
+   }
+  },
+  {
+   "model": "TF-IDF unigram saja + Logistic Regression",
+   "test": {
+    "accuracy": 0.8863636363636364,
+    "macro_precision": 0.8870370370370371,
+    "macro_recall": 0.8866666666666667,
+    "macro_f1": 0.8821821907282507
+   },
+   "challenge": {
+    "accuracy": 0.8875,
+    "macro_precision": 0.9004884004884005,
+    "macro_recall": 0.8875,
+    "macro_f1": 0.8867255084699304
+   }
+  },
+  {
+   "model": "TF-IDF unigram+bigram + Logistic Regression (C=100, model usulan)",
+   "test": {
+    "accuracy": 0.9393939393939394,
+    "macro_precision": 0.9363864734299516,
+    "macro_recall": 0.9383333333333332,
+    "macro_f1": 0.9360242193181862
+   },
+   "challenge": {
+    "accuracy": 0.8875,
+    "macro_precision": 0.894029190623618,
+    "macro_recall": 0.8875,
+    "macro_f1": 0.8877922077922079
+   }
+  }
+ ],
+ "leakage_check": {
+  "random_split_test": {
+   "accuracy": 1.0,
+   "macro_precision": 1.0,
+   "macro_recall": 1.0,
+   "macro_f1": 1.0
+  },
+  "group_split_test": {
+   "accuracy": 0.9393939393939394,
+   "macro_precision": 0.9363864734299516,
+   "macro_recall": 0.9383333333333332,
+   "macro_f1": 0.9360242193181862
+  }
+ },
+ "learning_curve": [
+  {
+   "fraction": 0.1,
+   "train_size": 60,
+   "accuracy_mean": 0.6439393939393939,
+   "accuracy_std": 0.03862893570903625,
+   "macro_f1_mean": 0.6288059179096618
+  },
+  {
+   "fraction": 0.2,
+   "train_size": 120,
+   "accuracy_mean": 0.75,
+   "accuracy_std": 0.06036885397920161,
+   "macro_f1_mean": 0.7435039072159135
+  },
+  {
+   "fraction": 0.3,
+   "train_size": 180,
+   "accuracy_mean": 0.8424242424242424,
+   "accuracy_std": 0.04462629234855498,
+   "macro_f1_mean": 0.8388520308594763
+  },
+  {
+   "fraction": 0.5,
+   "train_size": 300,
+   "accuracy_mean": 0.9136363636363636,
+   "accuracy_std": 0.027103854272724742,
+   "macro_f1_mean": 0.909858198529256
+  },
+  {
+   "fraction": 0.7,
+   "train_size": 450,
+   "accuracy_mean": 0.9287878787878788,
+   "accuracy_std": 0.014767870219407562,
+   "macro_f1_mean": 0.9257284048091459
+  },
+  {
+   "fraction": 1.0,
+   "train_size": 630,
+   "accuracy_mean": 0.9393939393939394,
+   "accuracy_std": 0.0,
+   "macro_f1_mean": 0.9360242193181862
+  }
+ ],
+ "deployed_model": {
+  "trained_on": "train",
+  "count": 630,
+  "test": {
+   "accuracy": 0.9393939393939394,
+   "macro_precision": 0.9363864734299516,
+   "macro_recall": 0.9383333333333332,
+   "macro_f1": 0.9360242193181862
+  },
+  "challenge": {
+   "accuracy": 0.8875,
+   "macro_precision": 0.894029190623618,
+   "macro_recall": 0.8875,
+   "macro_f1": 0.8877922077922079
+  }
+ },
+ "threshold": {
+  "chosen": 0.6,
+  "rule": "ambang tertinggi yang masih menjawab langsung minimal 90% instruksi validasi",
+  "validation": [
+   {
+    "threshold": 0.3,
+    "coverage": 1.0,
+    "accuracy_kept": 0.9492753623188406,
+    "errors_flagged": 0,
+    "errors_total": 7
+   },
+   {
+    "threshold": 0.35,
+    "coverage": 1.0,
+    "accuracy_kept": 0.9492753623188406,
+    "errors_flagged": 0,
+    "errors_total": 7
+   },
+   {
+    "threshold": 0.4,
+    "coverage": 1.0,
+    "accuracy_kept": 0.9492753623188406,
+    "errors_flagged": 0,
+    "errors_total": 7
+   },
+   {
+    "threshold": 0.45,
+    "coverage": 0.9927536231884058,
+    "accuracy_kept": 0.948905109489051,
+    "errors_flagged": 0,
+    "errors_total": 7
+   },
+   {
+    "threshold": 0.5,
+    "coverage": 0.9710144927536232,
+    "accuracy_kept": 0.9552238805970149,
+    "errors_flagged": 1,
+    "errors_total": 7
+   },
+   {
+    "threshold": 0.55,
+    "coverage": 0.9637681159420289,
+    "accuracy_kept": 0.9624060150375939,
+    "errors_flagged": 2,
+    "errors_total": 7
+   },
+   {
+    "threshold": 0.6,
+    "coverage": 0.9420289855072463,
+    "accuracy_kept": 0.9769230769230769,
+    "errors_flagged": 4,
+    "errors_total": 7
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.8768115942028986,
+    "accuracy_kept": 0.9752066115702479,
+    "errors_flagged": 4,
+    "errors_total": 7
+   }
+  ],
+  "test": [
+   {
+    "threshold": 0.3,
+    "coverage": 1.0,
+    "accuracy_kept": 0.9393939393939394,
+    "errors_flagged": 0,
+    "errors_total": 8
+   },
+   {
+    "threshold": 0.35,
+    "coverage": 1.0,
+    "accuracy_kept": 0.9393939393939394,
+    "errors_flagged": 0,
+    "errors_total": 8
+   },
+   {
+    "threshold": 0.4,
+    "coverage": 0.9924242424242424,
+    "accuracy_kept": 0.9389312977099237,
+    "errors_flagged": 0,
+    "errors_total": 8
+   },
+   {
+    "threshold": 0.45,
+    "coverage": 0.9621212121212122,
+    "accuracy_kept": 0.9448818897637795,
+    "errors_flagged": 1,
+    "errors_total": 8
+   },
+   {
+    "threshold": 0.5,
+    "coverage": 0.9318181818181818,
+    "accuracy_kept": 0.943089430894309,
+    "errors_flagged": 1,
+    "errors_total": 8
+   },
+   {
+    "threshold": 0.55,
+    "coverage": 0.8863636363636364,
+    "accuracy_kept": 0.9743589743589743,
+    "errors_flagged": 5,
+    "errors_total": 8
+   },
+   {
+    "threshold": 0.6,
+    "coverage": 0.8333333333333334,
+    "accuracy_kept": 0.9818181818181818,
+    "errors_flagged": 6,
+    "errors_total": 8
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.7727272727272727,
+    "accuracy_kept": 0.9901960784313726,
+    "errors_flagged": 7,
+    "errors_total": 8
+   }
+  ],
+  "challenge": [
+   {
+    "threshold": 0.3,
+    "coverage": 1.0,
+    "accuracy_kept": 0.8875,
+    "errors_flagged": 0,
+    "errors_total": 9
+   },
+   {
+    "threshold": 0.35,
+    "coverage": 0.9875,
+    "accuracy_kept": 0.8987341772151899,
+    "errors_flagged": 1,
+    "errors_total": 9
+   },
+   {
+    "threshold": 0.4,
+    "coverage": 0.975,
+    "accuracy_kept": 0.8974358974358975,
+    "errors_flagged": 1,
+    "errors_total": 9
+   },
+   {
+    "threshold": 0.45,
+    "coverage": 0.9625,
+    "accuracy_kept": 0.9090909090909091,
+    "errors_flagged": 2,
+    "errors_total": 9
+   },
+   {
+    "threshold": 0.5,
+    "coverage": 0.9625,
+    "accuracy_kept": 0.9090909090909091,
+    "errors_flagged": 2,
+    "errors_total": 9
+   },
+   {
+    "threshold": 0.55,
+    "coverage": 0.9375,
+    "accuracy_kept": 0.92,
+    "errors_flagged": 3,
+    "errors_total": 9
+   },
+   {
+    "threshold": 0.6,
+    "coverage": 0.925,
+    "accuracy_kept": 0.918918918918919,
+    "errors_flagged": 3,
+    "errors_total": 9
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.8375,
+    "accuracy_kept": 0.9701492537313433,
+    "errors_flagged": 7,
+    "errors_total": 9
+   }
+  ]
+ }
+}
