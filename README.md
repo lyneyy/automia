@@ -1,114 +1,104 @@
 # Automia
 
-Asisten kerja berbahasa Indonesia yang mengubah satu kalimat menjadi draf email, acara kalender, dan undangan digital. Model AI-nya dilatih sendiri oleh Kelompok 9 (TF-IDF + Logistic Regression), berjalan tanpa API, dan tidak bertindak sebelum pengguna menyetujui hasilnya. Versi lokal bisa terhubung ke Gmail dan Google Calendar untuk mengirim langsung.
+**Live demo: https://lyneyy.github.io/automia/**
 
-Project Artificial Intelligence, Kelompok 9, BINUS University @Bekasi. SDG 8: Decent Work and Economic Growth.
+Automia is an Indonesian-language work assistant that turns a single sentence into an email draft, a calendar event, and a digital invitation. Its AI model was trained from scratch by our team (no external AI API), runs entirely in the browser, and never acts before the user reviews and approves the result. The local edition can also send directly through Gmail and Google Calendar.
 
-## Mulai cepat
+Artificial Intelligence course project, Group 9, BINUS University @Bekasi. Aligned with SDG 8: Decent Work and Economic Growth.
 
-Pasang Node.js 24, lalu klik dua kali salah satu:
+> The app interface is in Indonesian, because it is built for Indonesian users. Try typing: `Tlg jdwlin rapat evaluasi bsk jm 9 pagi di Ruang B` ("please schedule an evaluation meeting tomorrow at 9 am in Room B").
 
-| Versi | File | Buka di browser | Cocok untuk |
+## Features
+
+- One sentence becomes an email, a calendar event, and an HTML invitation; follow-up sentences revise the result.
+- Understands everyday Indonesian and chat abbreviations (bsk, lsa, jm, pkl, tgl, tlg, jdwlin, rpt, and more).
+- A "What Automia caught" panel shows the task type predicted by the model, its confidence, and every extracted detail.
+- Asks clarifying questions when details are missing or ambiguous instead of guessing.
+- Preview and explicit approval before anything is sent or saved.
+- Web edition: opens Gmail and Google Calendar with the fields pre-filled (no sign-in needed), exports `.eml`, `.ics`, and `.html`, installs on phones as a PWA, and works offline.
+- Local edition: Google sign-in (OAuth 2.0 with PKCE), sending via the Gmail API, and saving to the Google Calendar API, with a confirmation step and duplicate-send protection.
+
+## Quick start
+
+| Edition | How to run | Open | Best for |
 |---|---|---|---|
-| Website / PWA | `MULAI-WEBSITE.cmd` | http://127.0.0.1:4174 | Demo, dipasang di HP, offline |
-| Lokal dengan backend | `MULAI-AUTOMIA.cmd` | http://127.0.0.1:4173 | Riwayat di database, kirim langsung ke Gmail dan Google Calendar |
+| Online | nothing to install | https://lyneyy.github.io/automia/ | Trying it out, installing on a phone |
+| Web / PWA (local) | `MULAI-WEBSITE.cmd` or `npm start` | http://127.0.0.1:4174 | Demos, offline use |
+| Local with backend | `MULAI-AUTOMIA.cmd` or `npm run start:local` | http://127.0.0.1:4173 | History in SQLite, sending through Gmail and Google Calendar |
 
-Kalau tampilan lama masih muncul, tekan Ctrl + Shift + R sekali. Cara pakai ada di `PANDUAN.txt`. Cara menghubungkan Google ada di `docs/PANDUAN-GOOGLE.md`.
+Requires Node.js 22.13 or newer. The prebuilt bundles are committed, so the app runs without `npm install`. To connect Google, follow `docs/PANDUAN-GOOGLE.md` (in Indonesian).
 
-## Dokumen yang dikumpulkan
+## AI model (v2.0)
 
-| Tugas | File |
+The model is trained with scikit-learn, exported to `lib/model.json`, and executed in the browser by `lib/nlp.ts`. Python and TypeScript predictions are tested to be identical within 1e-9.
+
+| Component | Details |
 |---|---|
-| Word penjelasan progress eksperimen AI | `docs/Automia_Progress_Eksperimen_AI_Kelompok9.docx` |
-| Final report (lengkap dengan analisis Data Gathering 50 responden) | `docs/Automia_Final_Report_Kelompok9.docx` |
-| Laporan pengembangan v1.1 | `docs/Automia_Laporan_Pengembangan_v1.1_Kelompok9.docx` |
-| Kuesioner 20 pertanyaan Data Gathering | `survey/kuesioner/` |
+| Algorithm | TF-IDF character n-grams (2 to 5, sublinear tf) + multinomial Logistic Regression, C = 3 |
+| Task types | Email, Calendar, HTML Invitation, Edit Template, Multiple Actions |
+| Model selection | 5 feature representations x 3 algorithms, 5-fold GroupKFold + challenge set (`ai/experiment_v2.json`) |
+| Training data | 1,620 sentences from 270 templates, an 80-sentence challenge set, and 120 real sentences from our user survey (weight 3) |
+| Confidence threshold | 0.75 (at least 90% of instructions answered directly) |
+| Entity extraction | Rule-based: recipient, title, date, time (WIB), location, color, theme |
 
-Status, tenggat, dan daftar pekerjaan berikutnya ada di `CATATAN-PROYEK.md`. Riwayat versi ada di `CHANGELOG.md`.
-
-## Fitur
-
-- Satu kalimat menjadi email, agenda, dan undangan HTML sekaligus, lalu revisi cukup dengan kalimat berikutnya.
-- Paham bahasa sehari-hari dan singkatan chat (bsk, lsa, jm, pkl, tgl, tlg, dan lainnya).
-- Panel "Yang Automia tangkap": jenis tugas menurut model, persentase keyakinan, dan detail yang diekstraksi.
-- Pertanyaan klarifikasi bila detail kurang atau ambigu, bukan menebak.
-- Pratinjau dan persetujuan sebelum apa pun dikirim.
-- Versi lokal: login Google (OAuth 2.0 + PKCE), kirim lewat Gmail API, simpan ke Google Calendar API, dengan konfirmasi dan tanpa kiriman ganda.
-- Versi website: tombol "Buka di Gmail" dan "Tambah ke Google Calendar" tanpa login, unduh `.eml`, `.ics`, `.html`, bisa dipasang di HP dan dipakai offline.
-
-## Model AI (v2.0)
-
-Model dilatih sendiri dengan scikit-learn, diekspor ke `lib/model.json`, dan dijalankan di browser lewat `lib/nlp.ts` tanpa API. Hasil Python dan TypeScript diuji identik hingga 1e-9.
-
-| Komponen | Isi |
-|---|---|
-| Algoritma | TF-IDF n-gram karakter 2 sampai 5 (sublinear tf) + Logistic Regression multinomial, C = 3 |
-| Pemilihan | 5 representasi fitur x 3 algoritma, 5-fold GroupKFold + challenge set (`ai/experiment_v2.json`) |
-| Data latih | 1.620 kalimat dari 270 templat, 80 kalimat challenge set, 120 kalimat responden survei (bobot 3) |
-| Ambang keyakinan | 0,75 (minimal 90% instruksi dijawab langsung) |
-
-| Evaluasi (data yang tidak dilatih) | Model v1 | Model v2 |
+| Evaluation on data not used for training | Model v1 | Model v2 |
 |---|---|---|
-| Holdout v1.0 (40 kalimat) | 95,0% | 100% |
-| Holdout v1.1 (30 kalimat santai) | 83,3% | 90,0% |
-| Kalimat responden, tanpa data responden | 79,2% | 82,5% |
-| Kalimat responden, 5-fold cross-validation dengan data responden | | **94,2%** |
-| Intent sistem lengkap, holdout v1.1 | 96,7% | 100% |
+| Holdout v1.0 (40 sentences) | 95.0% | 100% |
+| Holdout v1.1 (30 casual sentences) | 83.3% | 90.0% |
+| Real survey sentences, without survey data in training | 79.2% | 82.5% |
+| Real survey sentences, 5-fold cross-validation with survey data | | **94.2%** |
+| Full system task-type accuracy, holdout v1.1 | 96.7% | 100% |
 
-Templat baru v2 disusun setelah melihat jenis kesalahan pada kalimat responden, jadi angka jujur untuk pengguna nyata adalah cross-validation. Rincian: `ai/evaluation_v2.json`, grafik `ai/figures/v2_perbandingan.png`. Eksperimen v1.0 (900 kalimat, TF-IDF kata) tetap tersimpan di `ai/evaluation.json` dan `ai/model_v1.json`.
+The v2 templates were written after studying the error types on the survey sentences, so the most honest figure for real users is the cross-validation result. Full details are in `ai/evaluation_v2.json` and `ai/figures/v2_perbandingan.png`. The v1.0 experiment (900 sentences, word TF-IDF) is kept in `ai/evaluation.json` and `ai/model_v1.json`.
 
-## Struktur folder
+## User survey (Data Gathering)
 
-| Folder / file | Isi |
+A 20-question survey (Google Forms, 22 to 25 November 2026) collected 50 responses: 90% handle digital administrative tasks every week, the main difficulty is composing message content, and all five Automia features were rated useful (mean 3.86 to 4.16 out of 5). Respondents also wrote 150 example instructions; 120 valid ones were labeled and used to evaluate and retrain the model. Aggregates are in `survey/ringkasan_survei.json`. Raw answers are not included in this repository.
+
+## Project structure
+
+| Path | Contents |
 |---|---|
-| `app/` | Tampilan aplikasi (React): `workspace.tsx`, `icons.tsx`, `globals.css` |
-| `lib/` | Mesin analisis (`nlp.ts`), model terlatih (`model.json`), validasi, pembuat file ekspor, klien API |
-| `local/` | Backend lokal: server SQLite (`server.ts`), sambungan Google (`google.ts`), hasil build |
-| `website/` | Server website statis dan hasil build siap hosting (`website/dist/`) |
-| `public/` | Ikon, font Montserrat, manifest, service worker |
-| `ai/` | Dataset, script training dan evaluasi, hasil evaluasi, grafik |
-| `survey/` | Kuesioner dan script analisis jawaban survei |
-| `docs/` | Dokumen Word, panduan, gambar laporan, script pembuat dokumen |
-| `tests/` | Tes otomatis |
+| `app/` | React user interface (`workspace.tsx`, `globals.css`) |
+| `lib/` | Analysis engine (`nlp.ts`), trained model (`model.json`), validation, exporters, client API |
+| `local/` | Local backend: SQLite server (`server.ts`), Google integration (`google.ts`), built bundles |
+| `website/` | Static web edition and PWA (`dist/`), local server, GitHub Pages build script |
+| `public/` | Icons, Montserrat font, manifest, service worker |
+| `ai/` | Datasets, training and evaluation scripts, results, figures |
+| `survey/` | Questionnaire and survey analysis scripts |
+| `docs/` | Reports (Word, in Indonesian), guides, figures, report generators |
+| `tests/` | Automated tests |
 
-
-## Pengembangan
+## Development
 
 ```sh
-npm install                 # sekali, butuh internet
-npm run build               # website/dist dan local/
-npm test                    # tes inti, klien, PWA, dan Google (server tiruan)
-npm run check               # pemeriksaan TypeScript
+npm install                 # once, needs internet
+npm run build               # rebuild website/dist and local/
+npm test                    # core, client, PWA, and Google (mock server) tests
+npm run check               # TypeScript check
 
 pip install -r ai/requirements.txt
-npm run train               # dataset v2, perbandingan model, training, ekspor lib/model.json, grafik
-npm run build               # pasang model baru ke aplikasi
-node ai/eval_entities.mjs   # evaluasi entitas dan sistem lengkap
-# Eksperimen v1.0 (arsip): python ai/build_dataset.py && python ai/train.py
+npm run train               # dataset v2, model comparison, training, export to lib/model.json, figures
+node ai/eval_entities.mjs   # entity and full-system evaluation
 ```
 
+Training is deterministic: running `npm run train` from a clean clone reproduces `lib/model.json` byte for byte.
 
-Tes tambahan: `npm run test:api` (butuh server lokal berjalan dengan `AUTOMIA_DATA_DIR` folder uji dan `AUTOMIA_TEST_URL`), `npm run test:browser` (butuh website berjalan dan Playwright).
+More tests: `npm run test:api` (needs the local server running with a test `AUTOMIA_DATA_DIR` and `AUTOMIA_TEST_URL`) and `npm run test:browser` (needs the web edition running and Playwright).
 
-Dokumen Word dibuat ulang dengan `node docs/build/progress.cjs`, `final.cjs`, atau `uvp.cjs`.
+To publish the online demo: `npm run build:website && npm run build:pages`, then push `website/pages-dist` to the `gh-pages` branch.
 
-## Analisis survei Data Gathering
+## Test status
 
-Survei sudah selesai: 50 responden (22 sampai 25 November 2026). Hasilnya ada di bab Analisis Data Gathering pada final report.
+43 core tests, 49 API tests, 11 client tests, 9 PWA tests, 16 Google integration tests (against a mock Google server), an HTTP smoke test, and a Chromium test covering desktop, a 390px phone, and offline reload all pass. Not yet tested: a real Google account, and installing the PWA on a physical phone.
 
-Untuk mengulang analisis, simpan ekspor Google Form sebagai `survey/jawaban.xlsx`, lalu jalankan `python survey/analyze_survey.py survey/jawaban.xlsx`. Perintah ini memberi label contoh instruksi responden (`label_kalimat.py`), menguji model pada kalimat tersebut (`uji_model_responden.mjs`), lalu menghitung statistik dan membuat grafik (`analisis_survei.py`). Angka agregat tersimpan di `survey/ringkasan_survei.json` dan `survey/ringkasan_uji_model.json`, grafik di `docs/gambar/survei_*.png`. Jawaban mentah dan berkas berisi kalimat responden (`survey/hasil/`) tidak ikut Git.
+## Privacy
 
-## Penyimpanan dan privasi
+- The web edition processes instructions in the browser and stores drafts in IndexedDB on the device.
+- The local edition stores drafts in `local/data/`. When Google is connected, the refresh token is stored there encrypted (AES-256-GCM) and is never sent to the browser.
+- Only the `gmail.send` and `calendar.events` scopes are requested, and emails or events are sent only for approved drafts after confirmation.
+- Never share `local/data/` or `local/google-client.json`; both are excluded by `.gitignore`.
 
-- Website menyimpan draf di IndexedDB browser dan memproses instruksi di browser.
-- Versi lokal menyimpan draf di `local/data/`. Bila Google dihubungkan, refresh token disimpan terenkripsi di sana dan tidak pernah dikirim ke browser.
-- Izin Google yang diminta hanya `gmail.send` dan `calendar.events`. Email dan acara dikirim hanya untuk draf yang disetujui, setelah konfirmasi.
-- Jangan membagikan `local/data/` dan `local/google-client.json`.
+## License
 
-## Lisensi aset
-
-Font Montserrat memakai SIL Open Font License (`public/fonts/Montserrat-OFL.txt`).
-
-## Upload ke GitHub
-
-Klik dua kali `SIAPKAN-GITHUB.cmd` (butuh Git). Script ini memeriksa bahwa file rahasia (`local/data/`, `local/google-client.json`, jawaban survei mentah) tidak ikut, lalu membuat commit pertama. Setelah itu buat repositori kosong di github.com dan jalankan dua perintah yang ditampilkan script (`git remote add origin ...` dan `git push -u origin main`).
+The Montserrat font is licensed under the SIL Open Font License (`public/fonts/Montserrat-OFL.txt`).

@@ -17,7 +17,8 @@
     "test:api": "node tests/api.mjs",
     "test:browser": "node tests/browser.mjs",
     "check": "tsc --noEmit",
-    "train": "cd ai && python build_dataset_v2.py && python experiment_v2.py && python train_v2.py && python make_figures_v2.py"
+    "train": "cd ai && python build_dataset_v2.py && python experiment_v2.py && python train_v2.py && python make_figures_v2.py",
+    "build:pages": "node website/build-pages.mjs /automia/"
   },
   "dependencies": {
     "react": "19.2.6",

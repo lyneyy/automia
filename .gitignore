@@ -16,3 +16,6 @@ client_secret*.json
 # Lain-lain
 .DS_Store
 Thumbs.db
+
+# Build GitHub Pages (dipublikasikan ke branch gh-pages)
+/website/pages-dist/
