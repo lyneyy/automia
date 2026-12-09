@@ -30,7 +30,7 @@ export function classify(text:string){
  return {intent:scores[0].intent as Intent, confidence:scores[0].score, scores, knownTokens:new Set(words.filter(w=>knownWords.has(w))).size};
 }
 const months=['januari','februari','maret','april','mei','juni','juli','agustus','september','oktober','november','desember'];
-const colors:Record<string,string>={ungu:'#6654d9',biru:'#2563eb',hijau:'#15803d',merah:'#be123c',hitam:'#18181b',oranye:'#c2410c'};
+const colors:Record<string,string>={ungu:'#6654d9',biru:'#2563eb',hijau:'#15803d',merah:'#be123c',hitam:'#18181b',oranye:'#c2410c',putih:'#ffffff',pink:'#db2777',kuning:'#ca8a04',abu:'#6b7280'};
 export function validDate(value:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;}
 export const actionLabels:Record<Action,string>={email:'Draf email',calendar:'Acara kalender',html_invitation:'Undangan digital'};
 export function validRecipients(value:string){return !!value.trim()&&value.split(',').every(v=>z.string().email().safeParse(v.trim()).success);}

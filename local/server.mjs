@@ -4104,7 +4104,7 @@ function classify(text) {
   return { intent: scores[0].intent, confidence: scores[0].score, scores, knownTokens: new Set(words.filter((w) => knownWords.has(w))).size };
 }
 var months = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
-var colors = { ungu: "#6654d9", biru: "#2563eb", hijau: "#15803d", merah: "#be123c", hitam: "#18181b", oranye: "#c2410c" };
+var colors = { ungu: "#6654d9", biru: "#2563eb", hijau: "#15803d", merah: "#be123c", hitam: "#18181b", oranye: "#c2410c", putih: "#ffffff", pink: "#db2777", kuning: "#ca8a04", abu: "#6b7280" };
 function validDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const d = /* @__PURE__ */ new Date(value + "T00:00:00Z");
@@ -4306,9 +4306,20 @@ Berikut informasi mengenai ${e.title || "[subjek]"}.${schedule.length ? "\n\n" +
 
 Terima kasih.`;
 }
+function luminance(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function readableAccent(hex) {
+  const l = luminance(hex);
+  if (1.05 / (l + 0.05) >= 3) return hex;
+  return "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.45).toString(16).padStart(2, "0")).join("");
+}
 function invitation(e) {
   const color = /^#[0-9a-f]{6}$/i.test(e.color) ? e.color : "#6654d9";
-  return `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(e.title || "Undangan")}</title><body style="margin:0;background:#f5f4fa;font:16px/1.7 ${e.theme === "formal" ? "Georgia,serif" : "system-ui"};color:#242235;padding:32px"><main style="max-width:580px;margin:auto;background:white;border-radius:${e.theme === "minimalis" ? "20px" : "3px"};overflow:hidden;border:1px solid #e8e5f1"><div style="height:8px;background:${color}"></div><div style="padding:40px"><p style="letter-spacing:3px;color:${color};font-size:12px">ANDA DIUNDANG</p><h1 style="font-size:32px;line-height:1.2">${escapeHtml(e.title || "Judul acara")}</h1><p>${escapeHtml(e.body || "Kami mengundang Anda untuk hadir pada acara berikut.").replace(/\n/g, "<br>")}</p><div style="background:#f6f5fa;padding:20px;border-radius:12px"><p>\u{1F4C5} ${escapeHtml(e.date || "Tanggal belum diisi")}</p><p>\u25F7 ${escapeHtml(e.time || "Jam belum diisi")} WIB</p><p>\u2316 ${escapeHtml(e.location || "Lokasi belum diisi")}</p></div><p style="margin-top:28px;color:#797386;font-size:13px">Sampai bertemu di acara kami.</p></div></main></body></html>`;
+  const accent = readableAccent(color);
+  const light = accent !== color;
+  return `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(e.title || "Undangan")}</title><body style="margin:0;background:#f5f4fa;font:16px/1.7 ${e.theme === "formal" ? "Georgia,serif" : "system-ui"};color:#242235;padding:32px"><main style="max-width:580px;margin:auto;background:white;border-radius:${e.theme === "minimalis" ? "20px" : "3px"};overflow:hidden;border:1px solid #e8e5f1"><div style="height:8px;background:${color}${light ? ";border-bottom:1px solid #e8e5f1" : ""}"></div><div style="padding:40px"><p style="letter-spacing:.02em;color:${accent};font-size:14px;font-weight:600">Anda diundang</p><h1 style="font-size:32px;line-height:1.2">${escapeHtml(e.title || "Judul acara")}</h1><p>${escapeHtml(e.body || "Kami mengundang Anda untuk hadir pada acara berikut.").replace(/\n/g, "<br>")}</p><div style="background:#f6f5fa;padding:20px;border-radius:12px"><p>\u{1F4C5} ${escapeHtml(e.date || "Tanggal belum diisi")}</p><p>\u25F7 ${escapeHtml(e.time || "Jam belum diisi")} WIB</p><p>\u2316 ${escapeHtml(e.location || "Lokasi belum diisi")}</p></div><p style="margin-top:28px;color:#797386;font-size:13px">Sampai bertemu di acara kami.</p></div></main></body></html>`;
 }
 var clean = (s) => s.replace(/[\r\n]/g, " ");
 var ical = (s) => s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r/g, "");

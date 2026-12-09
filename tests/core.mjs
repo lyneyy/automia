@@ -52,6 +52,12 @@ check('v1.0: model AI menjadi cadangan saat kata kerja tidak dikenal',()=>{for(c
 check('v1.1: singkatan chat dikenali tanpa mengubah email dan teks berkutip',()=>{const r=analyze('tlg jdwl rapat bsk jm 9 di Ruang B',undefined,now);assert.equal(r.entities.date,'2026-10-28');assert.equal(r.entities.time,'09:00');assert.equal(r.entities.location,'Ruang B');assert.deepEqual(r.actions,['calendar']);const e=analyze('kirim email ke jm@example.com ttg "bsk jm"',undefined,now);assert.equal(e.entities.recipient,'jm@example.com');assert.equal(e.entities.title,'bsk jm');});
 check('v1.1: jam tanpa kata pukul dan lokasi "pindah ke" pada revisi',()=>{assert.equal(analyze('jamnya dimajuin jadi 13.00',context,now).entities.time,'13:00');assert.equal(analyze('tempatnya pindah ke Aula Utama',context,now).entities.location,'Aula Utama');});
 check('v1.1: kata formal pada email tidak mengubah tema undangan',()=>{assert.equal(analyze('Buat email formal ke tim@example.com tentang "Rapat"',undefined,now).entities.theme,'minimalis');assert.equal(analyze('Buat undangan digital tema formal',undefined,now).entities.theme,'formal');});
+check('v2.0: undangan warna putih tetap terbaca dan label tidak berhuruf kapital semua',()=>{
+ const html=invitation({...blank,title:'Syukuran',date:'2026-12-20',time:'19:00',location:'Aula',color:'#ffffff'});
+ assert.ok(html.includes('>Anda diundang<'));assert.ok(!html.includes('ANDA DIUNDANG'));
+ const label=html.match(/color:(#[0-9a-f]{6});font-size:14px/i)[1];assert.notEqual(label.toLowerCase(),'#ffffff');
+ assert.equal(analyze('Buat undangan digital "Syukuran" warna putih',undefined,now).entities.color,'#ffffff');
+});
 check('v2.0: kalimat gaya pengguna nyata dikenali, permintaan bukan tugas tetap ditolak',()=>{
  const r=analyze('Ingatkan saya untuk mengerjakan tugas kuliah pada 30 Oktober 2026 pukul 19.00 di rumah',undefined,now);assert.deepEqual(r.actions,['calendar']);assert.equal(r.entities.time,'19:00');
  const b=analyze('Besok ada pertandingan futsal jam 19.00 di GOR Kampus',undefined,now);assert.deepEqual(b.actions,['calendar']);
