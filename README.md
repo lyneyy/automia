@@ -11,6 +11,7 @@ Artificial Intelligence course project, Group 9, BINUS University @Bekasi. Align
 ## Features
 
 - One sentence becomes an email, a calendar event, and an HTML invitation; follow-up sentences revise the result.
+- Writes complete, context-aware emails: it detects the purpose (invitation, reminder, leave request, apology, thanks, follow-up, request, invoice, schedule change, cancellation, partnership offer, job application, report, confirmation, announcement) and the tone (formal, neutral, casual), then composes a greeting with the recipient's name, several paragraphs, event details with full dates, a call to action, and a sign-off. Ask for "lebih santai" or "lebih formal" to change the tone.
 - Understands everyday Indonesian and chat abbreviations (bsk, lsa, jm, pkl, tgl, tlg, jdwlin, rpt, and more).
 - A "What Automia caught" panel shows the task type predicted by the model, its confidence, and every extracted detail.
 - Asks clarifying questions when details are missing or ambiguous instead of guessing.
@@ -90,7 +91,7 @@ To publish the online demo: `npm run build:website && npm run build:pages`, then
 
 ## Test status
 
-43 core tests, 49 API tests, 11 client tests, 9 PWA tests, 16 Google integration tests (against a mock Google server), an HTTP smoke test, and a Chromium test covering desktop, a 390px phone, and offline reload all pass. Not yet tested: a real Google account, and installing the PWA on a physical phone.
+45 core tests, 49 API tests, 11 client tests, 9 PWA tests, 16 Google integration tests (against a mock Google server), an HTTP smoke test, and a Chromium test covering desktop, a 390px phone, and offline reload all pass. Not yet tested: a real Google account, and installing the PWA on a physical phone.
 
 ## Privacy
 

@@ -4049,7 +4049,16 @@ var coerce = {
 var NEVER = INVALID;
 
 // lib/nlp.ts
-var blank = { title: "", recipient: "", date: "", time: "", location: "", color: "#6654d9", theme: "minimalis", body: "" };
+var blank = { title: "", recipient: "", date: "", time: "", location: "", color: "#6654d9", theme: "minimalis", body: "", purpose: "", tone: "" };
+var purposes = [["lamaran", /\b(?:lamaran|melamar|apply|cv|magang)\b/], ["izin", /\b(?:izin|ijin|cuti|berhalangan|tidak (?:bisa |dapat )?hadir|absen)\b/], ["maaf", /\b(?:maaf|telat|terlambat|keterlambatan)\b/], ["ucapan", /\b(?:selamat atas|ucapan selamat|congrats)\b/], ["terima_kasih", /\b(?:terima kasih|makasih|apresiasi)\b/], ["follow_up", /\b(?:follow ?up|tindak lanjut|menindaklanjuti)\b/], ["pembatalan", /\b(?:dibatalkan|batal|pembatalan)\b/], ["perubahan", /\b(?:diundur|dimajukan|perubahan jadwal|reschedule|jadwal ulang|dipindah\w*)\b/], ["tagihan", /\b(?:tagihan|penagihan|pembayaran|invoice)\b/], ["pengingat", /\b(?:pengingat|reminder|ingat\w*|deadline|tenggat|paling lambat)\b/], ["penawaran", /\b(?:penawaran|kerja ?sama|kolaborasi|partnership|sponsor\w*)\b/], ["undangan", /\b(?:undang\w*|invit\w*)\b/], ["permintaan", /\b(?:minta|permintaan|permohonan|request|tanda tangan|feedback|masukan|mohon kirim\w*)\b/], ["konfirmasi", /\bkonfirmasi\b/], ["laporan", /\b(?:laporan|rangkuman|ringkasan|hasil rapat|progres\w*)\b/], ["pengumuman", /\b(?:pengumuman|pemberitahuan|informasi\w*|kabar\w*|ngabarin|beri ?tahu)\b/]];
+function detectPurpose(text) {
+  const t = text.toLowerCase();
+  return purposes.find(([, re]) => re.test(t))?.[0] || "";
+}
+function detectTone(text) {
+  const t = text.toLowerCase();
+  return /\b(?:santai|casual|akrab|ringan|gaul)\b/.test(t) ? "santai" : /\b(?:formal|resmi|sopan|profesional|bapak|ibu|yth|dosen|klien|direktur|kepala)\b/.test(t) ? "formal" : "";
+}
 var blocks = model_default.blocks;
 var knownWords = new Set(model_default.known_words);
 function charWb(text, min, max) {
@@ -4239,6 +4248,13 @@ function analyze(text, context, now = /* @__PURE__ */ new Date()) {
   if (continuing && /\bhapus lokasi\b/.test(command)) e.location = "";
   if (editing && !context) ask("scope", "Buka draf yang ingin diubah terlebih dahulu, lalu tuliskan revisinya.");
   if (forbidden) actions = [];
+  if (!continuing) {
+    e.purpose = detectPurpose(unquoted);
+    e.tone = detectTone(unquoted);
+  } else {
+    const tone = /\blebih\s+(?:formal|resmi|sopan|profesional)\b/.test(unquoted) ? "formal" : /\blebih\s+(?:santai|akrab|ringan)\b/.test(unquoted) ? "santai" : "";
+    if (tone) e.tone = tone;
+  }
   const supported = actions.length > 0 && !forbidden;
   if (!supported && !editing) {
     actions = [];
@@ -4273,14 +4289,72 @@ var modelInfo = { version: model_default.version, algorithm: model_default.algor
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
+var DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+var MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+function longDate(iso, offsetDays = 0) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+  const d = /* @__PURE__ */ new Date(iso + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + offsetDays);
+  return `${DAYS[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+var GROUPS = { tim: "Tim", team: "Tim", hrd: "Tim HRD", hr: "Tim HR", admin: "Admin", panitia: "Panitia", keuangan: "Tim Keuangan", finance: "Tim Keuangan", marketing: "Tim Marketing", info: "Tim", cs: "Tim Layanan", support: "Tim Dukungan", klien: "Klien", dosen: "Dosen" };
+function recipientName(recipient) {
+  const all = recipient.split(",").map((r) => r.trim()).filter((r) => /@/.test(r));
+  if (all.length !== 1) return all.length > 1 ? "*" : "";
+  const local = all[0].split("@")[0].toLowerCase();
+  const parts = local.split(/[._\-+]+/).map((p) => p.replace(/\d+/g, "")).filter(Boolean);
+  if (!parts.length) return "";
+  if (GROUPS[parts[0]]) return parts.length > 1 && !GROUPS[parts[1]] ? `${GROUPS[parts[0]]} ${parts.slice(1).map(cap).join(" ")}` : GROUPS[parts[0]];
+  return parts.slice(0, 3).map(cap).join(" ");
+}
+var cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 function emailBody(e) {
   if (e.body) return e.body;
-  const schedule = [e.date ? `Tanggal: ${e.date}` : "", e.time ? `Waktu: ${e.time} WIB` : "", e.location ? `Lokasi: ${e.location}` : ""].filter(Boolean);
-  return `Halo,
+  const tone = e.tone || "", formal = tone === "formal", santai = tone === "santai";
+  const you = formal ? "Bapak/Ibu" : santai ? "kamu" : "Anda", You = you.charAt(0).toUpperCase() + you.slice(1);
+  const name = recipientName(e.recipient);
+  const team = name === "*" || /^(?:Tim|Panitia)\b/.test(name);
+  const greet = formal ? name === "*" ? "Yth. Bapak/Ibu sekalian," : name ? team ? `Yth. ${name},` : `Yth. Bapak/Ibu ${name},` : "Dengan hormat," : santai ? name === "*" ? "Hai semuanya!" : name ? `Hai ${team ? name : name.split(" ")[0]}!` : "Hai!" : name === "*" ? "Halo rekan-rekan," : name ? `Halo ${name},` : "Halo,";
+  const pleasant = formal ? "Semoga Bapak/Ibu senantiasa dalam keadaan sehat dan dimudahkan dalam segala aktivitas." : santai ? "Semoga harimu lancar dan menyenangkan ya." : "Semoga Anda dalam keadaan baik dan hari ini berjalan lancar.";
+  const date = longDate(e.date), time = e.time ? `${e.time.replace(":", ".")} WIB` : "", loc = e.location.trim();
+  const when = [date ? ` pada ${date}` : "", time ? ` pukul ${time}` : "", loc ? ` di ${loc}` : ""].join("");
+  const details = [date && `Hari, tanggal : ${date}`, time && `Waktu         : ${time} sampai selesai`, loc && `Tempat        : ${loc}`].filter(Boolean).join("\n");
+  const today = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+  const prev = e.date ? new Date((/* @__PURE__ */ new Date(e.date + "T00:00:00Z")).getTime() - 864e5).toISOString().slice(0, 10) : "";
+  const until = prev && prev > today ? ` paling lambat ${longDate(prev)}` : prev === today ? " hari ini" : "";
+  const purpose = e.purpose || (details ? "acara" : "umum");
+  const t = e.title.trim();
+  const T = (fallback) => t ? `"${t}"` : fallback;
+  const body = {
+    undangan: [`Melalui email ini, saya ingin mengundang ${you} untuk hadir dalam ${T("kegiatan kami")}${details ? " yang akan dilaksanakan pada:" : "."}`, details, `Kegiatan ini menjadi kesempatan bagi kita untuk menyamakan pemahaman, membahas perkembangan terbaru, dan menyepakati langkah selanjutnya bersama. Kehadiran dan masukan ${you} akan sangat berarti agar pembahasan berjalan efektif dan menghasilkan keputusan yang jelas.`, `Mohon konfirmasi kehadiran ${you} dengan membalas email ini${until}. Apabila ada materi atau pertanyaan yang ingin dibahas, silakan sampaikan lebih awal agar dapat kami siapkan dengan baik.`],
+    acara: [`Melalui email ini, saya ingin menyampaikan informasi mengenai ${T("kegiatan yang akan datang")} yang akan dilaksanakan pada:`, details, `Mohon ${you} dapat menyesuaikan jadwal dan hadir tepat waktu agar kegiatan dapat dimulai sesuai rencana. Jika ada bahan yang perlu dipersiapkan, saya akan mengirimkannya sebelum kegiatan berlangsung.`, `Apabila ${you} berhalangan hadir atau memiliki pertanyaan, silakan kabari saya dengan membalas email ini${until}.`],
+    pengingat: [`Saya ingin mengingatkan kembali mengenai ${T("hal yang telah kita sepakati sebelumnya")}${when}.`, `Agar semuanya berjalan lancar, mohon pastikan persiapan yang diperlukan sudah lengkap sebelum waktu tersebut. Jika ada kendala atau hal yang membutuhkan bantuan, jangan ragu untuk menghubungi saya lebih awal sehingga kita dapat mencari solusinya bersama.`, `Saya yakin dengan persiapan yang baik, semuanya akan berjalan sesuai harapan.`],
+    izin: [`Melalui email ini, saya bermaksud memohon izin karena tidak dapat mengikuti ${T(when ? "kegiatan" : "kegiatan tersebut")}${when}, dikarenakan ada keperluan yang tidak dapat saya tinggalkan.`, `Saya akan memastikan tanggung jawab saya tetap berjalan dengan baik, termasuk mempelajari materi atau hasil pembahasan yang terlewat dan menyelesaikan tugas yang menjadi bagian saya tepat waktu. Apabila diperlukan, saya bersedia berkoordinasi lebih lanjut agar ketidakhadiran ini tidak mengganggu kelancaran kegiatan.`, `Besar harapan saya ${you} dapat memaklumi keadaan ini.`],
+    maaf: [`Pertama-tama, saya ingin menyampaikan permohonan maaf yang tulus terkait ${T("keterlambatan saya")}.`, `Saya memahami bahwa hal ini dapat menimbulkan ketidaknyamanan dan mungkin memengaruhi rencana ${you}. Saat ini saya sedang menyelesaikannya dengan sebaik mungkin, dan saya akan memperbaiki cara saya mengatur waktu serta prioritas agar hal serupa tidak terulang.`, `Saya akan segera mengabari ${you} begitu semuanya siap. Sekali lagi, mohon maaf atas ketidaknyamanan ini.`],
+    terima_kasih: [`Saya ingin menyampaikan terima kasih yang sebesar-besarnya atas ${T("bantuan dan kerja sama yang telah diberikan")}.`, `Dukungan, waktu, dan kerja keras yang ${you} berikan sangat berarti dan membantu kami mencapai hasil yang baik. Kontribusi tersebut tidak hanya memperlancar pekerjaan, tetapi juga membangun semangat kerja sama yang positif di antara kita.`, `Semoga kita dapat terus bekerja sama dengan baik ke depannya. Jika ada hal yang bisa saya bantu sebagai balasannya, jangan sungkan untuk menyampaikannya.`],
+    ucapan: [`Saya ingin menyampaikan selamat yang setulus-tulusnya atas ${T("pencapaian yang telah diraih")}.`, `Pencapaian ini merupakan buah dari kerja keras, ketekunan, dan dedikasi yang luar biasa. Saya yakin keberhasilan ini akan menjadi langkah awal untuk pencapaian-pencapaian yang lebih besar lagi.`, `Semoga ${you} terus diberi semangat dan kesuksesan dalam setiap langkah berikutnya.`],
+    follow_up: [`Menindaklanjuti ${T("pembahasan kita sebelumnya")}, saya ingin memastikan perkembangan terbaru dari hal yang telah kita diskusikan.`, `Apakah ada informasi tambahan, dokumen, atau keputusan yang perlu saya siapkan dari sisi saya? Saya ingin memastikan setiap langkah berjalan sesuai rencana dan tidak ada hal penting yang terlewat.`, `Saya menantikan kabar dari ${you}. Bila lebih mudah dibahas secara langsung, saya juga bisa menyesuaikan waktu untuk diskusi singkat.`],
+    permintaan: [`Melalui email ini, saya ingin meminta bantuan ${you} terkait ${T("beberapa hal yang saya perlukan")}.`, `Informasi atau dokumen tersebut akan saya gunakan untuk melanjutkan pekerjaan yang sedang berjalan agar dapat selesai tepat waktu. Jika memungkinkan, mohon dapat dikirimkan${until || " dalam waktu dekat"}.`, `Apabila ada hal yang perlu saya lengkapi terlebih dahulu, atau ada kendala dalam proses penyiapannya, silakan beri tahu saya. Bantuan ${you} sangat berarti bagi saya.`],
+    tagihan: [`Melalui email ini, saya ingin menyampaikan informasi terkait ${T("tagihan yang telah jatuh tempo")}${when}.`, `Kami mohon kesediaan ${you} untuk melakukan penyelesaian sesuai ketentuan yang telah disepakati. Apabila pembayaran sudah dilakukan, mohon abaikan email ini atau kirimkan bukti pembayarannya kepada kami agar dapat segera kami catat.`, `Jika terdapat pertanyaan mengenai rincian tagihan, kami dengan senang hati akan membantu menjelaskannya.`],
+    perubahan: [`Melalui email ini, saya ingin memberitahukan adanya perubahan jadwal untuk ${T("kegiatan yang telah direncanakan")}.${details ? " Kegiatan tersebut kini akan dilaksanakan pada:" : ""}`, details, `Mohon maaf atas ketidaknyamanan yang mungkin timbul akibat perubahan ini. Kami berharap jadwal yang baru tetap memungkinkan ${you} untuk hadir.`, `Jika waktu tersebut berbenturan dengan agenda lain, silakan kabari kami${until} agar dapat dicarikan alternatif terbaik bersama.`],
+    pembatalan: [`Dengan berat hati, saya ingin memberitahukan bahwa ${T("kegiatan yang telah direncanakan")}${when} terpaksa dibatalkan.`, `Keputusan ini diambil setelah mempertimbangkan berbagai hal agar kegiatan dapat terlaksana dengan lebih baik di kesempatan berikutnya. Kami mohon maaf atas ketidaknyamanan yang ditimbulkan, terutama bagi ${you} yang telah meluangkan waktu dan melakukan persiapan.`, `Informasi mengenai jadwal pengganti akan kami sampaikan sesegera mungkin.`],
+    penawaran: [`Perkenalkan, saya menghubungi ${you} untuk menjajaki peluang kerja sama terkait ${T("program yang sedang kami kembangkan")}.`, `Kami melihat adanya kesamaan tujuan antara kedua pihak, sehingga kerja sama ini berpotensi memberikan manfaat yang saling menguntungkan, baik dari sisi jangkauan, kualitas program, maupun dampak yang dihasilkan.`, `Kami akan sangat senang apabila dapat mengatur waktu diskusi singkat untuk memaparkan gambaran kerja sama ini secara lebih rinci. Proposal lengkap dapat kami kirimkan sesuai kebutuhan ${you}.`],
+    lamaran: [`Melalui email ini, saya bermaksud mengajukan lamaran untuk ${T("posisi yang sedang dibuka")}.`, `Saya memiliki minat yang besar untuk berkontribusi dan berkembang bersama tim ${you}. Pengalaman dan keterampilan yang saya miliki, terutama dalam bekerja sama, belajar dengan cepat, dan menyelesaikan tugas secara bertanggung jawab, saya harap dapat menjadi nilai tambah.`, `Bersama email ini saya lampirkan CV dan dokumen pendukung sebagai bahan pertimbangan. Saya sangat berharap dapat diberikan kesempatan untuk mengikuti tahap seleksi berikutnya.`],
+    laporan: [`Bersama email ini, saya menyampaikan ${T("laporan terbaru")} sebagai gambaran perkembangan pekerjaan sejauh ini.`, `Secara umum, pekerjaan berjalan sesuai rencana. Rincian capaian, kendala yang dihadapi, serta langkah yang akan dilakukan berikutnya dapat ${you} lihat pada lampiran atau poin-poin yang akan saya lengkapi.`, `Saya terbuka terhadap masukan dan arahan dari ${you} agar hasil akhirnya semakin baik.`],
+    konfirmasi: [`Saya ingin mengonfirmasi ${T("informasi yang telah kita bahas")}${when}.`, `Mohon kesediaan ${you} untuk memastikan kembali bahwa informasi tersebut sudah sesuai. Apabila ada perubahan atau koreksi, silakan sampaikan agar dapat segera saya perbarui.`],
+    pengumuman: [`Melalui email ini, saya ingin menyampaikan informasi mengenai ${T("hal berikut")}${details ? ":" : "."}`, details, `Mohon informasi ini dapat diperhatikan dan, bila perlu, diteruskan kepada pihak yang berkepentingan agar semua mendapatkan informasi yang sama.`, `Jika ada pertanyaan atau hal yang kurang jelas, silakan hubungi saya dengan membalas email ini.`],
+    umum: [`Melalui email ini, saya ingin menyampaikan beberapa hal terkait ${T("pekerjaan kita")}${when}.`, `Saya berharap informasi ini dapat membantu kelancaran pekerjaan dan memastikan kita memiliki pemahaman yang sama. Apabila diperlukan penjelasan tambahan atau diskusi lebih lanjut, saya dengan senang hati akan menyediakan waktu.`, `Saya menantikan tanggapan ${you}.`]
+  };
+  const closing = formal ? `Atas perhatian dan kerja sama ${you}, saya ucapkan terima kasih.
 
-Berikut informasi mengenai ${e.title || "[subjek]"}.${schedule.length ? "\n\n" + schedule.join("\n") : ""}
+Hormat saya,
+[Nama Anda]` : santai ? "Makasih banyak ya!\n\nSalam,\n[Nama Anda]" : `Terima kasih atas perhatian ${you}.
 
-Terima kasih.`;
+Salam hangat,
+[Nama Anda]`;
+  let paragraphs = (body[purpose] || body.umum).filter(Boolean);
+  if (santai) paragraphs = paragraphs.map((x) => x.replace(/\bSaya\b/g, "Aku").replace(/\bsaya\b/g, "aku").replace(/\b(keterlambatan|cara|bagian|tugas|rencana) aku\b/g, "$1ku"));
+  return [greet, pleasant, ...paragraphs, closing].join("\n\n");
 }
 function luminance(hex) {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -4295,7 +4369,7 @@ function invitation(e) {
   const color = /^#[0-9a-f]{6}$/i.test(e.color) ? e.color : "#6654d9";
   const accent = readableAccent(color);
   const light = accent !== color;
-  return `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(e.title || "Undangan")}</title><body style="margin:0;background:#f5f4fa;font:16px/1.7 ${e.theme === "formal" ? "Georgia,serif" : "system-ui"};color:#242235;padding:32px"><main style="max-width:580px;margin:auto;background:white;border-radius:${e.theme === "minimalis" ? "20px" : "3px"};overflow:hidden;border:1px solid #e8e5f1"><div style="height:8px;background:${color}${light ? ";border-bottom:1px solid #e8e5f1" : ""}"></div><div style="padding:40px"><p style="letter-spacing:.02em;color:${accent};font-size:14px;font-weight:600">Anda diundang</p><h1 style="font-size:32px;line-height:1.2">${escapeHtml(e.title || "Judul acara")}</h1><p>${escapeHtml(e.body || "Kami mengundang Anda untuk hadir pada acara berikut.").replace(/\n/g, "<br>")}</p><div style="background:#f6f5fa;padding:20px;border-radius:12px"><p>\u{1F4C5} ${escapeHtml(e.date || "Tanggal belum diisi")}</p><p>\u25F7 ${escapeHtml(e.time || "Jam belum diisi")} WIB</p><p>\u2316 ${escapeHtml(e.location || "Lokasi belum diisi")}</p></div><p style="margin-top:28px;color:#797386;font-size:13px">Sampai bertemu di acara kami.</p></div></main></body></html>`;
+  return `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(e.title || "Undangan")}</title><body style="margin:0;background:#f5f4fa;font:16px/1.7 ${e.theme === "formal" ? "Georgia,serif" : "system-ui"};color:#242235;padding:32px"><main style="max-width:580px;margin:auto;background:white;border-radius:${e.theme === "minimalis" ? "20px" : "3px"};overflow:hidden;border:1px solid #e8e5f1"><div style="height:8px;background:${color}${light ? ";border-bottom:1px solid #e8e5f1" : ""}"></div><div style="padding:40px"><p style="letter-spacing:.02em;color:${accent};font-size:14px;font-weight:600">Anda diundang</p><h1 style="font-size:32px;line-height:1.2">${escapeHtml(e.title || "Judul acara")}</h1><p>${escapeHtml(e.body || `Dengan penuh sukacita, kami mengundang Anda untuk hadir dan menjadi bagian dari ${e.title || "acara kami"}. Kehadiran Anda akan sangat berarti dan melengkapi kebahagiaan momen ini bersama kami.`).replace(/\n/g, "<br>")}</p><div style="background:#f6f5fa;padding:20px;border-radius:12px"><p>\u{1F4C5} ${escapeHtml(longDate(e.date) || "Tanggal belum diisi")}</p><p>\u25F7 ${escapeHtml(e.time ? e.time.replace(":", ".") + " WIB" : "Jam belum diisi")}</p><p>\u2316 ${escapeHtml(e.location || "Lokasi belum diisi")}</p></div><p style="margin-top:28px;color:#797386;font-size:13px">Sampai bertemu di acara kami.</p></div></main></body></html>`;
 }
 var clean = (s) => s.replace(/[\r\n]/g, " ");
 var ical = (s) => s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r/g, "");
@@ -4321,7 +4395,7 @@ function emailFile(e) {
 }
 
 // lib/validation.ts
-var entitiesSchema = external_exports.object({ title: external_exports.string().max(180), recipient: external_exports.string().max(500), date: external_exports.string().refine((v) => !v || validDate(v)), time: external_exports.string().regex(/^$|^(?:[01]\d|2[0-3]):[0-5]\d$/), location: external_exports.string().max(300), color: external_exports.string().regex(/^#[a-fA-F0-9]{6}$/), theme: external_exports.enum(["minimalis", "formal", "sederhana"]), body: external_exports.string().max(6e3) });
+var entitiesSchema = external_exports.object({ title: external_exports.string().max(180), recipient: external_exports.string().max(500), date: external_exports.string().refine((v) => !v || validDate(v)), time: external_exports.string().regex(/^$|^(?:[01]\d|2[0-3]):[0-5]\d$/), location: external_exports.string().max(300), color: external_exports.string().regex(/^#[a-fA-F0-9]{6}$/), theme: external_exports.enum(["minimalis", "formal", "sederhana"]), body: external_exports.string().max(6e3), purpose: external_exports.string().max(40).default(""), tone: external_exports.enum(["", "formal", "santai"]).default("") });
 var actionsSchema = external_exports.array(external_exports.enum(["email", "calendar", "html_invitation"])).min(1).max(3).refine((a) => new Set(a).size === a.length);
 function approvalIssues(entities, actions) {
   const issues = [];
@@ -4343,12 +4417,15 @@ export {
   blank,
   calendar,
   classify,
+  detectPurpose,
+  detectTone,
   emailBody,
   emailFile,
   entitiesSchema,
   escapeHtml,
   expandSlang,
   invitation,
+  longDate,
   modelInfo,
   readableAccent,
   requiredFields,

@@ -1,5 +1,11 @@
 # Riwayat Versi Automia
 
+## 2.1 (9 Desember 2026)
+
+- Isi email disusun lengkap sesuai tujuan instruksi (undangan, pengingat, izin, permintaan maaf, terima kasih, follow-up, permintaan, tagihan, perubahan jadwal, pembatalan, penawaran, lamaran, laporan, konfirmasi, pengumuman) dan nadanya (formal, netral, santai): sapaan dengan nama penerima, beberapa paragraf, rincian acara dengan tanggal lengkap, ajakan konfirmasi, dan penutup. Nada bisa diubah dengan revisi, misalnya "buat emailnya lebih santai".
+- Undangan: label "Anda diundang" tidak lagi berhuruf kapital semua, warna terang (misalnya putih) tetap terbaca, tanggal ditulis lengkap, teks pembuka lebih hangat. Warna baru: putih, pink, kuning, abu.
+- README berbahasa Inggris dan versi web online di GitHub Pages.
+
 ## 2.0 (9 Desember 2026)
 
 **Model AI dilatih ulang**

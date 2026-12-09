@@ -2,10 +2,14 @@ import model from './model.json';
 import {z} from 'zod';
 export type Intent = 'email'|'calendar'|'html_invitation'|'edit_template'|'multiple_actions';
 export type Action = 'email'|'calendar'|'html_invitation';
-export type Entities = {title:string; recipient:string; date:string; time:string; location:string; color:string; theme:string; body:string};
+export type Entities = {title:string; recipient:string; date:string; time:string; location:string; color:string; theme:string; body:string; purpose?:string; tone?:string};
 export type Clarification = {field:keyof Entities|'actions'|'scope';question:string};
 export type Analysis = {intent:Intent;confidence:number; uncertain:boolean;isRevision:boolean;entities:Entities;actions:Action[];warnings:string[];scores:{intent:string;score:number}[];modelIntent?:Intent;status?:'ready'|'needs_details'|'needs_clarification'|'unsupported';summary?:string;clarifications?:Clarification[];plan?:{action:Action;label:string;ready:boolean;missing:(keyof Entities)[]}[];supported?:boolean};
-export const blank:Entities={title:'',recipient:'',date:'',time:'',location:'',color:'#6654d9',theme:'minimalis',body:''};
+export const blank:Entities={title:'',recipient:'',date:'',time:'',location:'',color:'#6654d9',theme:'minimalis',body:'',purpose:'',tone:''};
+// Tujuan dan nada email dibaca dari instruksi, lalu dipakai lib/artifacts.ts untuk menyusun isi email yang lengkap.
+const purposes:[string,RegExp][]=[['lamaran',/\b(?:lamaran|melamar|apply|cv|magang)\b/],['izin',/\b(?:izin|ijin|cuti|berhalangan|tidak (?:bisa |dapat )?hadir|absen)\b/],['maaf',/\b(?:maaf|telat|terlambat|keterlambatan)\b/],['ucapan',/\b(?:selamat atas|ucapan selamat|congrats)\b/],['terima_kasih',/\b(?:terima kasih|makasih|apresiasi)\b/],['follow_up',/\b(?:follow ?up|tindak lanjut|menindaklanjuti)\b/],['pembatalan',/\b(?:dibatalkan|batal|pembatalan)\b/],['perubahan',/\b(?:diundur|dimajukan|perubahan jadwal|reschedule|jadwal ulang|dipindah\w*)\b/],['tagihan',/\b(?:tagihan|penagihan|pembayaran|invoice)\b/],['pengingat',/\b(?:pengingat|reminder|ingat\w*|deadline|tenggat|paling lambat)\b/],['penawaran',/\b(?:penawaran|kerja ?sama|kolaborasi|partnership|sponsor\w*)\b/],['undangan',/\b(?:undang\w*|invit\w*)\b/],['permintaan',/\b(?:minta|permintaan|permohonan|request|tanda tangan|feedback|masukan|mohon kirim\w*)\b/],['konfirmasi',/\bkonfirmasi\b/],['laporan',/\b(?:laporan|rangkuman|ringkasan|hasil rapat|progres\w*)\b/],['pengumuman',/\b(?:pengumuman|pemberitahuan|informasi\w*|kabar\w*|ngabarin|beri ?tahu)\b/]];
+export function detectPurpose(text:string){const t=text.toLowerCase();return purposes.find(([,re])=>re.test(t))?.[0]||'';}
+export function detectTone(text:string){const t=text.toLowerCase();return /\b(?:santai|casual|akrab|ringan|gaul)\b/.test(t)?'santai':/\b(?:formal|resmi|sopan|profesional|bapak|ibu|yth|dosen|klien|direktur|kepala)\b/.test(t)?'formal':'';}
 // Fitur model v2: TF-IDF n-gram karakter dalam batas kata (char_wb) dan/atau n-gram kata, identik dengan scikit-learn.
 type Block={type:'word'|'char_wb';ngram:[number,number];vocabulary:Record<string,number>;idf:number[]};
 const blocks=(model as unknown as {blocks:Block[]}).blocks;
@@ -114,6 +118,7 @@ export function analyze(text:string, context?:{entities:Entities;actions:Action[
  if(continuing&&/\bhapus lokasi\b/.test(command))e.location='';
  if(editing&&!context)ask('scope','Buka draf yang ingin diubah terlebih dahulu, lalu tuliskan revisinya.');
  if(forbidden)actions=[];
+ if(!continuing){e.purpose=detectPurpose(unquoted);e.tone=detectTone(unquoted);}else{const tone=/\blebih\s+(?:formal|resmi|sopan|profesional)\b/.test(unquoted)?'formal':/\blebih\s+(?:santai|akrab|ringan)\b/.test(unquoted)?'santai':'';if(tone)e.tone=tone;}
  const supported=actions.length>0&&!forbidden;
  if(!supported&&!editing){actions=[];ask('actions','Automia bisa menyiapkan draf email, acara kalender, dan undangan digital. Hasil mana yang ingin dibuat?');}
  if(supported){
