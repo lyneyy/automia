@@ -20,7 +20,8 @@ const out = []; const push = (...x) => out.push(...x);
 push(new Paragraph({ style: 'Title', children: [new TextRun('AUTOMIA: SISTEM OTOMATISASI TUGAS ADMINISTRATIF BERBASIS INTENT CLASSIFICATION DAN ENTITY EXTRACTION UNTUK MENINGKATKAN PRODUKTIVITAS KERJA')] }),
   ctr('Evelyn Loveina, Peter Enriqe Herlambang, Naura Aisyah Rahmanita, Komang Widi Arsita Pratiwi, Sakhina Siam Mardhia', { after: 40 }),
   ctr('Computer Science: Software Engineering, BINUS University @Bekasi', { after: 40 }),
-  ctr('Penulis korespondensi: evelyn.loveina@binus.ac.id', { after: 240, run: { size: 22 } }),
+  ctr('Penulis korespondensi:', { after: 0, run: { size: 22 } }),
+  ctr('evelyn.loveina@binus.ac.id, peter.herlambang@binus.ac.id, naura.rahmanita@binus.ac.id, komang.pratiwi@binus.ac.id, sakhina.mardhia@binus.ac.id', { after: 240, run: { size: 22 } }),
 );
 
 // Abstrak
@@ -228,7 +229,7 @@ push(H1('KESIMPULAN DAN SARAN'),
   H2('Kesimpulan'),
   P(`Penelitian ini membangun Automia, sistem otomatisasi tugas administratif yang mengubah instruksi bahasa Indonesia menjadi draf email, acara kalender, dan undangan HTML. Model intent classification berbasis TF-IDF dan Logistic Regression yang dilatih mandiri mencapai accuracy ${dec(ev.test.accuracy)} dan macro F1 ${dec(ev.test.macro_f1)} pada data uji serta ${dec(ev.holdout.accuracy)} pada holdout, sehingga memenuhi target di atas 0,90. Pada kalimat bergaya bebas, accuracy masih ${dec(ev.challenge.accuracy)}, yang menunjukkan perlunya data dari pengguna nyata. Ekstraksi entitas berbasis aturan mencapai akurasi ${pct(en.holdout.overall.accuracy)} dengan presisi ${pct(en.holdout.overall.precision)}, melampaui target 85% dan 95%.`),
   P('Evaluasi sistem lengkap menunjukkan bahwa skor model perlu dipakai secara langsung dalam menentukan aksi, bukan hanya dicatat. Ambang kepercayaan dan mekanisme pratinjau (human-in-the-loop) menjadi pelindung utama sebelum tindakan dijalankan, sehingga kesalahan sistem tidak langsung berdampak pada data pengguna.'),
-  P(`Pengembangan versi 1.1 dan 1.2 menegaskan unique value proposition Automia: memahami bahasa Indonesia sehari-hari, menjalankan AI yang dilatih sendiri tanpa API, transparan terhadap keyakinan model, dan meneruskan hasil ke Gmail serta Google Calendar hanya setelah persetujuan, baik lewat tautan tanpa login maupun lewat akun Google yang terhubung dengan izin minimum. Pada kalimat santai baru, akurasi ekstraksi entitas naik dari ${pct(v10.holdout2.overall.accuracy)} menjadi ${pct(v11pre.holdout2.overall.accuracy)}.`),
+  P(`Pengembangan versi 1.1 dan 1.2 menegaskan unique value proposition Automia yaitu memahami bahasa Indonesia sehari-hari, menjalankan AI yang dilatih sendiri tanpa API, transparan terhadap keyakinan model, dan meneruskan hasil ke Gmail serta Google Calendar hanya setelah persetujuan, baik lewat tautan tanpa login maupun lewat akun Google yang terhubung dengan izin minimum. Pada kalimat santai baru, akurasi ekstraksi entitas naik dari ${pct(v10.holdout2.overall.accuracy)} menjadi ${pct(v11pre.holdout2.overall.accuracy)}.`),
   P(`Survei Data Gathering terhadap ${S.responden} responden memvalidasi kebutuhan akan Automia: sebagian besar responden mengerjakan tugas administratif setiap minggu, kesulitan utamanya adalah menyusun kalimat dan mengisi informasi berulang, dan fitur yang paling diprioritaskan adalah beberapa tindakan dalam satu instruksi serta revisi template. Responden juga menginginkan instruksi berbahasa sehari-hari dan pemeriksaan sebelum tindakan dijalankan, sesuai rancangan Automia. Uji pada ${U.dinilai} kalimat asli responden menghasilkan ketepatan jenis tugas ${pct(U.sistem_accuracy)} pada sistem lengkap, sangat baik untuk email dan jadwal tetapi masih lemah untuk revisi, sehingga kalimat responden menjadi bahan utama pengembangan berikutnya. Setelah kalimat tersebut dipakai untuk melatih ulang model (v2.0), akurasi cross-validation pada kalimat responden naik menjadi ${pct(E2.stage_b.dengan_data_responden.accuracy)}.`),
   P('Automia telah dideploy dan dapat diakses secara daring di https://lyneyy.github.io/automia/, dengan kode sumber, model, dan manual menjalankan aplikasi di https://github.com/lyneyy/automia.'),
   H2('Saran'),
@@ -236,18 +237,18 @@ push(H1('KESIMPULAN DAN SARAN'),
 );
 
 push(H2('Author Contributions Statement'),
-  P('**Evelyn Loveina:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing, Visualization, Supervision, Project administration.'),
-  P('**Peter Enriqe Herlambang:** Conceptualization, Investigation, Validation, Writing - Original Draft, Writing - Review & Editing.'),
-  P('**Naura Aisyah Rahmanita:** Conceptualization, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing.'),
-  P('**Komang Widi Arsita Pratiwi:** Conceptualization, Investigation, Resources, Writing - Original Draft, Writing - Review & Editing.'),
-  P('**Sakhina Siam Mardhia:** Conceptualization, Investigation, Visualization, Writing - Original Draft, Writing - Review & Editing.'),
+  P('**Evelyn Loveina:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing, Visualization, Project administration.'),
+  P('**Peter Enriqe Herlambang:** Conceptualization, Formal analysis, Writing - Original Draft, Writing - Review & Editing.'),
+  P('**Naura Aisyah Rahmanita:** Conceptualization, Investigation, Writing - Original Draft, Writing - Review & Editing.'),
+  P('**Komang Widi Arsita Pratiwi:** Conceptualization, Methodology, Writing - Original Draft, Writing - Review & Editing.'),
+  P('**Sakhina Siam Mardhia:** Conceptualization, Investigation, Writing - Original Draft, Writing - Review & Editing.'),
   H2('Data Availability'),
   P('Kode sumber aplikasi, skrip pelatihan, dataset sintetis (dataset v2, 1.620 kalimat), model terlatih (lib/model.json), hasil evaluasi, dan manual menjalankan aplikasi tersedia secara publik di repositori GitHub https://github.com/lyneyy/automia. Aplikasi yang telah dideploy dapat diakses di https://lyneyy.github.io/automia/. Kalimat instruksi responden yang dipakai untuk pelatihan tersedia dalam bentuk anonim (alamat email disamarkan) di berkas ai/responden.json. Jawaban survei mentah tidak dipublikasikan untuk melindungi privasi responden, tetapi ringkasannya tersedia di survey/ringkasan_survei.json dan dapat diminta kepada penulis korespondensi untuk keperluan akademik.'),
   H2('AI Acknowledgment'),
   P('Dalam penyusunan proyek ini, penulis menggunakan asisten AI generatif, yaitu Claude (Anthropic) dan Codex (OpenAI), untuk membantu penulisan dan perapian kode aplikasi, penyusunan skrip analisis data, perapian struktur dan bahasa laporan, serta penyusunan materi presentasi. Model AI inti Automia (intent classification dengan TF-IDF dan Logistic Regression) dilatih dan dievaluasi sendiri oleh penulis menggunakan scikit-learn, dan aplikasi tidak memanggil API AI eksternal mana pun. Seluruh keluaran asisten AI telah diperiksa, diuji, dan disunting oleh penulis, dan penulis bertanggung jawab penuh atas isi laporan ini.'),
 );
 
-push(H1('UCAPAN TERIMA KASIH'),
+push(H1('PENUTUP'),
   P('Penulis mengucapkan terima kasih kepada Tuhan Yang Maha Esa atas kelancaran pengerjaan penelitian ini, kepada Ms. Rani Puspita selaku Dosen Pembimbing yang telah memberikan bimbingan dan motivasi, kepada pimpinan dan staf Universitas Bina Nusantara @Bekasi atas dukungan yang diberikan, kepada seluruh responden survei, serta kepada teman-teman Program Studi Computer Science, Software Engineering yang saling mendukung. Penulis menyadari masih terdapat kekurangan dalam penelitian ini, sehingga kritik dan saran sangat diharapkan.'),
 );
 
@@ -268,7 +269,6 @@ const refs = [
   'Winata, G.I., Aji, A.F., Cahyawijaya, S., Mahendra, R., Koto, F., Romadhony, A., Kurniawan, K., Moeljadi, D., Prasojo, R.E., Fung, P., Baldwin, T., Lau, J.H., Sennrich, R. dan Ruder, S. 2023. NusaX: Multilingual parallel sentiment dataset for 10 Indonesian local languages. Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics. Mei 2023, Dubrovnik, Kroasia. pp. 815-834.',
   'Zhang, Z., Guo, B. dan Li, T. 2025. Privacy leakage overshadowed by views of AI: A study on human oversight of privacy in language model agent. arXiv preprint arXiv:2411.01344. URL: https://arxiv.org/abs/2411.01344. Diakses tanggal 20 Oktober 2026.',
 ];
-push(H1('DAFTAR PUSTAKA'), ...refs.map(r => new Paragraph({ children: C.runs(r), alignment: AlignmentType.LEFT, indent: { left: 567, hanging: 567 }, spacing: { after: 100, line: 280 } })),
-  spacer(), placeholder('[Lampiran 1 sampai 5 (biodata, kontribusi, surat pernyataan, cek similaritas) disalin dari draft proposal kelompok.]'));
+push(H1('DAFTAR PUSTAKA'), ...refs.map(r => new Paragraph({ children: C.runs(r), alignment: AlignmentType.LEFT, indent: { left: 567, hanging: 567 }, spacing: { after: 100, line: 280 } })));
 
 C.save(C.doc(out, 'Final Report Automia, Kelompok 9'), process.argv[2]);
