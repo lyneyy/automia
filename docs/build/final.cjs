@@ -224,12 +224,27 @@ push(H2('3. Analisis Data Gathering'),
 );
 
 // Kesimpulan
-push(H1('KESIMPULAN'),
+push(H1('KESIMPULAN DAN SARAN'),
+  H2('Kesimpulan'),
   P(`Penelitian ini membangun Automia, sistem otomatisasi tugas administratif yang mengubah instruksi bahasa Indonesia menjadi draf email, acara kalender, dan undangan HTML. Model intent classification berbasis TF-IDF dan Logistic Regression yang dilatih mandiri mencapai accuracy ${dec(ev.test.accuracy)} dan macro F1 ${dec(ev.test.macro_f1)} pada data uji serta ${dec(ev.holdout.accuracy)} pada holdout, sehingga memenuhi target di atas 0,90. Pada kalimat bergaya bebas, accuracy masih ${dec(ev.challenge.accuracy)}, yang menunjukkan perlunya data dari pengguna nyata. Ekstraksi entitas berbasis aturan mencapai akurasi ${pct(en.holdout.overall.accuracy)} dengan presisi ${pct(en.holdout.overall.precision)}, melampaui target 85% dan 95%.`),
   P('Evaluasi sistem lengkap menunjukkan bahwa skor model perlu dipakai secara langsung dalam menentukan aksi, bukan hanya dicatat. Ambang kepercayaan dan mekanisme pratinjau (human-in-the-loop) menjadi pelindung utama sebelum tindakan dijalankan, sehingga kesalahan sistem tidak langsung berdampak pada data pengguna.'),
   P(`Pengembangan versi 1.1 dan 1.2 menegaskan unique value proposition Automia: memahami bahasa Indonesia sehari-hari, menjalankan AI yang dilatih sendiri tanpa API, transparan terhadap keyakinan model, dan meneruskan hasil ke Gmail serta Google Calendar hanya setelah persetujuan, baik lewat tautan tanpa login maupun lewat akun Google yang terhubung dengan izin minimum. Pada kalimat santai baru, akurasi ekstraksi entitas naik dari ${pct(v10.holdout2.overall.accuracy)} menjadi ${pct(v11pre.holdout2.overall.accuracy)}.`),
   P(`Survei Data Gathering terhadap ${S.responden} responden memvalidasi kebutuhan akan Automia: sebagian besar responden mengerjakan tugas administratif setiap minggu, kesulitan utamanya adalah menyusun kalimat dan mengisi informasi berulang, dan fitur yang paling diprioritaskan adalah beberapa tindakan dalam satu instruksi serta revisi template. Responden juga menginginkan instruksi berbahasa sehari-hari dan pemeriksaan sebelum tindakan dijalankan, sesuai rancangan Automia. Uji pada ${U.dinilai} kalimat asli responden menghasilkan ketepatan jenis tugas ${pct(U.sistem_accuracy)} pada sistem lengkap, sangat baik untuk email dan jadwal tetapi masih lemah untuk revisi, sehingga kalimat responden menjadi bahan utama pengembangan berikutnya. Setelah kalimat tersebut dipakai untuk melatih ulang model (v2.0), akurasi cross-validation pada kalimat responden naik menjadi ${pct(E2.stage_b.dengan_data_responden.accuracy)}.`),
+  P('Automia telah dideploy dan dapat diakses secara daring di https://lyneyy.github.io/automia/, dengan kode sumber, model, dan manual menjalankan aplikasi di https://github.com/lyneyy/automia.'),
+  H2('Saran'),
   P('Pengembangan berikutnya meliputi pengumpulan lebih banyak kalimat pengguna nyata (terutama instruksi majemuk dan revisi), pilihan maksud yang dapat diklik saat model ragu, jam selesai dan pengingat acara, kelas khusus untuk permintaan di luar cakupan, perluasan kamus singkatan, serta pengujian integrasi Google dengan akun sungguhan dan verifikasi aplikasi OAuth agar dapat dipakai di luar anggota kelompok. Dengan demikian, Automia diharapkan menghemat waktu kerja secara aman dan mendukung pencapaian SDG 8 tentang pekerjaan layak dan pertumbuhan ekonomi.'),
+);
+
+push(H2('Author Contributions Statement'),
+  P('**Evelyn Loveina:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing, Visualization, Supervision, Project administration.'),
+  P('**Peter Enriqe Herlambang:** Conceptualization, Investigation, Validation, Writing - Original Draft, Writing - Review & Editing.'),
+  P('**Naura Aisyah Rahmanita:** Conceptualization, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing.'),
+  P('**Komang Widi Arsita Pratiwi:** Conceptualization, Investigation, Resources, Writing - Original Draft, Writing - Review & Editing.'),
+  P('**Sakhina Siam Mardhia:** Conceptualization, Investigation, Visualization, Writing - Original Draft, Writing - Review & Editing.'),
+  H2('Data Availability'),
+  P('Kode sumber aplikasi, skrip pelatihan, dataset sintetis (dataset v2, 1.620 kalimat), model terlatih (lib/model.json), hasil evaluasi, dan manual menjalankan aplikasi tersedia secara publik di repositori GitHub https://github.com/lyneyy/automia. Aplikasi yang telah dideploy dapat diakses di https://lyneyy.github.io/automia/. Kalimat instruksi responden yang dipakai untuk pelatihan tersedia dalam bentuk anonim (alamat email disamarkan) di berkas ai/responden.json. Jawaban survei mentah tidak dipublikasikan untuk melindungi privasi responden, tetapi ringkasannya tersedia di survey/ringkasan_survei.json dan dapat diminta kepada penulis korespondensi untuk keperluan akademik.'),
+  H2('AI Acknowledgment'),
+  P('Dalam penyusunan proyek ini, penulis menggunakan asisten AI generatif, yaitu Claude (Anthropic) dan Codex (OpenAI), untuk membantu penulisan dan perapian kode aplikasi, penyusunan skrip analisis data, perapian struktur dan bahasa laporan, serta penyusunan materi presentasi. Model AI inti Automia (intent classification dengan TF-IDF dan Logistic Regression) dilatih dan dievaluasi sendiri oleh penulis menggunakan scikit-learn, dan aplikasi tidak memanggil API AI eksternal mana pun. Seluruh keluaran asisten AI telah diperiksa, diuji, dan disunting oleh penulis, dan penulis bertanggung jawab penuh atas isi laporan ini.'),
 );
 
 push(H1('UCAPAN TERIMA KASIH'),
