@@ -11,7 +11,7 @@ Artificial Intelligence course project, Group 9, BINUS University @Bekasi. Align
 ## Features
 
 - One sentence becomes an email, a calendar event, and an HTML invitation; follow-up sentences revise the result.
-- Invitations can be sent through Gmail: as a styled HTML email from the connected local edition, or as a text version opened in Gmail from the web edition.
+- Invitations can be sent through Gmail: as a styled HTML email from the connected local edition, or, in the web edition, copied as a styled card and pasted into a Gmail draft that opens with the recipient and subject filled in.
 - Writes complete, context-aware emails: it detects the purpose (invitation, reminder, leave request, apology, thanks, follow-up, request, invoice, schedule change, cancellation, partnership offer, job application, report, confirmation, announcement) and the tone (formal, neutral, casual), then composes a greeting with the recipient's name, several paragraphs, event details with full dates, a call to action, and a sign-off. Ask for "lebih santai" or "lebih formal" to change the tone.
 - Understands everyday Indonesian and chat abbreviations (bsk, lsa, jm, pkl, tgl, tlg, jdwlin, rpt, and more).
 - A "What Automia caught" panel shows the task type predicted by the model, its confidence, and every extracted detail.

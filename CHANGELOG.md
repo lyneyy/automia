@@ -2,7 +2,7 @@
 
 ## 2.2 (17 Desember 2026)
 
-- Undangan bisa dikirim lewat Gmail. Di versi lokal yang terhubung ke Google, tombol "Kirim undangan lewat Gmail" mengirim undangan sebagai email bertampilan kartu (HTML) dengan cadangan teks biasa, setelah konfirmasi. Di versi web, tombol "Kirim undangan di Gmail" membuka Gmail berisi versi teks undangan; file .html bisa dilampirkan agar tampilan kartunya ikut.
+- Undangan bisa dikirim lewat Gmail. Di versi lokal yang terhubung ke Google, tombol "Kirim undangan lewat Gmail" mengirim undangan sebagai email bertampilan kartu (HTML) dengan cadangan teks biasa, setelah konfirmasi. Di versi web, tombol "Kirim undangan di Gmail" menyalin kartu undangan dalam bentuk HTML lalu membuka Gmail dengan penerima dan subjek terisi; pengguna tinggal menempelkan (Ctrl + V) di isi email. Jika browser menolak penyalinan, Gmail dibuka dengan versi teks.
 - Formulir undangan punya kolom "Penerima undangan (opsional)".
 - Pengujian Google bertambah menjadi 18 pemeriksaan.
 

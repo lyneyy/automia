@@ -4405,6 +4405,12 @@ function invitationEmailFile(e) {
   const b64 = (t) => (btoa(String.fromCharCode(...new TextEncoder().encode(t))).match(/.{1,76}/g) || [""]).join("\r\n");
   return [`To: ${clean(e.recipient)}`, `Subject: =?UTF-8?B?${title}?=`, "MIME-Version: 1.0", `Content-Type: multipart/alternative; boundary="${b}"`, "", `--${b}`, "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(invitationText(e)), `--${b}`, "Content-Type: text/html; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(invitation(e)), `--${b}--`, ""].join("\r\n");
 }
+function invitationEmailHtml(e) {
+  const doc = invitation(e);
+  const style = (doc.match(/<body style="([^"]*)"/) || [])[1] || "";
+  const main = (doc.match(/<main[\s\S]*<\/main>/) || [""])[0];
+  return `<div style="${style}">${main}</div>`;
+}
 
 // lib/validation.ts
 var entitiesSchema = external_exports.object({ title: external_exports.string().max(180), recipient: external_exports.string().max(500), date: external_exports.string().refine((v) => !v || validDate(v)), time: external_exports.string().regex(/^$|^(?:[01]\d|2[0-3]):[0-5]\d$/), location: external_exports.string().max(300), color: external_exports.string().regex(/^#[a-fA-F0-9]{6}$/), theme: external_exports.enum(["minimalis", "formal", "sederhana"]), body: external_exports.string().max(6e3), purpose: external_exports.string().max(40).default(""), tone: external_exports.enum(["", "formal", "santai"]).default("") });
@@ -4439,6 +4445,7 @@ export {
   expandSlang,
   invitation,
   invitationEmailFile,
+  invitationEmailHtml,
   invitationText,
   longDate,
   modelInfo,
