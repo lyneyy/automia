@@ -8,7 +8,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import path from 'node:path';
 import type {DatabaseSync} from 'node:sqlite';
 import type {Entities} from '../lib/nlp';
-import {emailFile} from '../lib/artifacts';
+import {emailFile,invitationEmailFile} from '../lib/artifacts';
 
 const env=process.env;
 const URLS={
@@ -125,17 +125,17 @@ export function createGoogle(db:DatabaseSync,secret:string,base:string,host:stri
  }
 
  /** Menjalankan satu tindakan untuk satu revisi draf yang sudah disetujui. Dipanggil ulang tidak mengirim dua kali. */
- async function perform(workflowId:string,revision:number,action:'gmail'|'calendar',entities:Entities){
+ async function perform(workflowId:string,revision:number,action:'gmail'|'calendar'|'gmail_invite',entities:Entities){
   const done=db.prepare("SELECT * FROM google_actions WHERE workflowId=? AND revision=? AND action=? AND status='done'").get(workflowId,revision,action) as {externalId:string;link:string}|undefined;
   if(done)return {action,externalId:done.externalId,link:done.link,replayed:true};
   const row=account();if(!row)throw new GoogleError(401,'Akun Google belum terhubung.');
-  if(!row.scope.includes(action==='gmail'?SCOPE_GMAIL:SCOPE_CALENDAR))throw new GoogleError(403,action==='gmail'?'Izin mengirim email belum diberikan. Hubungkan ulang dan centang izin Gmail.':'Izin Google Calendar belum diberikan. Hubungkan ulang dan centang izin Calendar.');
+  if(!row.scope.includes(action==='calendar'?SCOPE_CALENDAR:SCOPE_GMAIL))throw new GoogleError(403,action!=='calendar'?'Izin mengirim email belum diberikan. Hubungkan ulang dan centang izin Gmail.':'Izin Google Calendar belum diberikan. Hubungkan ulang dan centang izin Calendar.');
   try{db.prepare("INSERT INTO google_actions(workflowId,revision,action,status,createdAt) VALUES(?,?,?,'pending',?)").run(workflowId,revision,action,new Date().toISOString());}
   catch{throw new GoogleError(409,'Tindakan ini sedang diproses. Tunggu sebentar.');}
   try{
    const {token}=await accessToken();let externalId='',link='';
-   if(action==='gmail'){
-    const raw=emailFile(entities).split('\r\n').filter(line=>line!=='X-Unsent: 1').join('\r\n');
+   if(action==='gmail'||action==='gmail_invite'){
+    const raw=action==='gmail_invite'?invitationEmailFile(entities):emailFile(entities).split('\r\n').filter(line=>line!=='X-Unsent: 1').join('\r\n');
     const data=await callApi(URLS.gmail,token,{raw:b64url(Buffer.from(raw,'utf8'))});
     externalId=String(data.id||'');link=externalId?'https://mail.google.com/mail/u/0/#sent/'+externalId:'https://mail.google.com/mail/u/0/#sent';
    }else{

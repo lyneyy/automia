@@ -1,5 +1,11 @@
 # Riwayat Versi Automia
 
+## 2.2 (17 Desember 2026)
+
+- Undangan bisa dikirim lewat Gmail. Di versi lokal yang terhubung ke Google, tombol "Kirim undangan lewat Gmail" mengirim undangan sebagai email bertampilan kartu (HTML) dengan cadangan teks biasa, setelah konfirmasi. Di versi web, tombol "Kirim undangan di Gmail" membuka Gmail berisi versi teks undangan; file .html bisa dilampirkan agar tampilan kartunya ikut.
+- Formulir undangan punya kolom "Penerima undangan (opsional)".
+- Pengujian Google bertambah menjadi 18 pemeriksaan.
+
 ## 2.1 (9 Desember 2026)
 
 - Isi email disusun lengkap sesuai tujuan instruksi (undangan, pengingat, izin, permintaan maaf, terima kasih, follow-up, permintaan, tagihan, perubahan jadwal, pembatalan, penawaran, lamaran, laporan, konfirmasi, pengumuman) dan nadanya (formal, netral, santai): sapaan dengan nama penerima, beberapa paragraf, rincian acara dengan tanggal lengkap, ajakan konfirmasi, dan penutup. Nada bisa diubah dengan revisi, misalnya "buat emailnya lebih santai".

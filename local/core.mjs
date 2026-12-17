@@ -4393,6 +4393,18 @@ function emailFile(e) {
   const title = btoa(String.fromCharCode(...new TextEncoder().encode(clean(e.title))));
   return [`To: ${clean(e.recipient)}`, `Subject: =?UTF-8?B?${title}?=`, "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: 8bit", "X-Unsent: 1", "", emailBody(e).replace(/\r?\n/g, "\r\n")].join("\r\n");
 }
+function invitationText(e) {
+  const lines = [`Anda diundang: ${e.title || "Acara kami"}`, "", e.body || `Dengan penuh sukacita, kami mengundang Anda untuk hadir dan menjadi bagian dari ${e.title || "acara kami"}. Kehadiran Anda akan sangat berarti dan melengkapi kebahagiaan momen ini bersama kami.`, "", `Tanggal: ${longDate(e.date) || "akan dikabarkan"}`, `Jam: ${e.time ? e.time.replace(":", ".") + " WIB" : "akan dikabarkan"}`];
+  if (e.location) lines.push(`Lokasi: ${e.location}`);
+  lines.push("", "Sampai bertemu di acara kami.");
+  return lines.join("\n");
+}
+function invitationEmailFile(e) {
+  const title = btoa(String.fromCharCode(...new TextEncoder().encode(clean(e.title || "Undangan"))));
+  const b = "automia-" + Array.from(new TextEncoder().encode(e.title + e.date + e.time)).reduce((h, c) => h * 31 + c >>> 0, 7).toString(16);
+  const b64 = (t) => (btoa(String.fromCharCode(...new TextEncoder().encode(t))).match(/.{1,76}/g) || [""]).join("\r\n");
+  return [`To: ${clean(e.recipient)}`, `Subject: =?UTF-8?B?${title}?=`, "MIME-Version: 1.0", `Content-Type: multipart/alternative; boundary="${b}"`, "", `--${b}`, "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(invitationText(e)), `--${b}`, "Content-Type: text/html; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(invitation(e)), `--${b}--`, ""].join("\r\n");
+}
 
 // lib/validation.ts
 var entitiesSchema = external_exports.object({ title: external_exports.string().max(180), recipient: external_exports.string().max(500), date: external_exports.string().refine((v) => !v || validDate(v)), time: external_exports.string().regex(/^$|^(?:[01]\d|2[0-3]):[0-5]\d$/), location: external_exports.string().max(300), color: external_exports.string().regex(/^#[a-fA-F0-9]{6}$/), theme: external_exports.enum(["minimalis", "formal", "sederhana"]), body: external_exports.string().max(6e3), purpose: external_exports.string().max(40).default(""), tone: external_exports.enum(["", "formal", "santai"]).default("") });
@@ -4403,6 +4415,7 @@ function approvalIssues(entities, actions) {
   if (!entitiesSchema.safeParse(entities).success) issues.push("Periksa format tanggal, jam, warna, dan panjang isian.");
   if (!entities.title.trim()) issues.push("Judul atau subjek perlu diisi.");
   if (actions.includes("email") && (!entities.recipient.trim() || entities.recipient.split(",").some((r) => !external_exports.string().email().safeParse(r.trim()).success))) issues.push("Isi alamat email penerima yang valid, dipisahkan dengan koma jika lebih dari satu.");
+  else if (!actions.includes("email") && actions.includes("html_invitation") && entities.recipient.trim() && entities.recipient.split(",").some((r) => !external_exports.string().email().safeParse(r.trim()).success)) issues.push("Alamat email penerima undangan belum valid. Kosongkan atau perbaiki.");
   if (actions.some((a) => a === "calendar" || a === "html_invitation")) {
     if (!validDate(entities.date)) issues.push("Isi tanggal kegiatan yang valid.");
     if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(entities.time)) issues.push("Isi jam mulai kegiatan dalam WIB.");
@@ -4425,6 +4438,8 @@ export {
   escapeHtml,
   expandSlang,
   invitation,
+  invitationEmailFile,
+  invitationText,
   longDate,
   modelInfo,
   readableAccent,

@@ -5,7 +5,7 @@ import {mkdirSync,readFileSync,existsSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {z} from 'zod';
-import {analyze,modelInfo} from '../lib/nlp';
+import {analyze,modelInfo,validRecipients} from '../lib/nlp';
 import {entitiesSchema,actionsSchema,approvalIssues} from '../lib/validation';
 import {invitation,calendar,emailFile} from '../lib/artifacts';
 import {createGoogle,GoogleError} from './google';
@@ -23,7 +23,7 @@ if(!Number.isInteger(port)||port<1||port>65535)throw Error('PORT harus berupa an
 const host='127.0.0.1:'+port;
 class HttpError extends Error{constructor(public status:number,message:string){super(message);}}
 const google=createGoogle(db,secret,base,host);
-const googleActionSchema=z.object({action:z.enum(['gmail','calendar']),revision:z.number().int().positive()});
+const googleActionSchema=z.object({action:z.enum(['gmail','calendar','gmail_invite']),revision:z.number().int().positive()});
 const MAX_BODY=65536;
 async function body(req:IncomingMessage):Promise<unknown>{
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw new HttpError(415,'Kirim data dalam format JSON. Muat ulang aplikasi lalu coba lagi.');
@@ -129,8 +129,10 @@ const app=createServer(async(req,res)=>{
     if(row.revision!==input.revision)throw new HttpError(409,'Draf sudah berubah. Buka versi terbaru dari riwayat sebelum mengirim.');
     if(row.status!=='approved')throw new HttpError(409,'Setujui hasil terlebih dahulu sebelum mengirim ke Google.');
     const p=JSON.parse(row.payload as string);
-    if(!p.actions.includes(input.action==='gmail'?'email':'calendar'))throw new HttpError(400,'Draf ini tidak memuat '+(input.action==='gmail'?'email':'acara kalender')+'.');
-    const issues=approvalIssues(p.entities,[input.action==='gmail'?'email':'calendar']);if(issues.length)throw new HttpError(400,issues.join(' '));
+    const need=input.action==='gmail'?'email':input.action==='calendar'?'calendar':'html_invitation';
+    if(!p.actions.includes(need))throw new HttpError(400,'Draf ini tidak memuat '+(need==='email'?'email':need==='calendar'?'acara kalender':'undangan')+'.');
+    const issues=approvalIssues(p.entities,[need]);if(issues.length)throw new HttpError(400,issues.join(' '));
+    if(need==='html_invitation'&&!validRecipients(p.entities.recipient))throw new HttpError(400,'Isi alamat email penerima undangan yang valid, dipisahkan dengan koma jika lebih dari satu.');
     send(200,await google.perform(googleMatch[1],input.revision,input.action,p.entities));return;
    }
    const match=url.pathname.match(/^\/api\/workflows\/([a-f0-9-]{36})\/export$/);

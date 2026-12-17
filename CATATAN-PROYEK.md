@@ -48,7 +48,7 @@ Tenggat dari Ms. Rani Puspita: **26 November 2026 pukul 23.59**.
 | Holdout v1.1 (30 kalimat santai) | akurasi entitas 61,5% (v1.0) menjadi 95,4% (v1.1) |
 | Split acak biasa vs per templat | 100% vs 93,9%, bukti pentingnya mencegah kebocoran pola |
 | Kesalahan terbanyak | Calendar tertukar dengan Multiple Actions |
-| Tes perangkat lunak | 43 inti, 49 API, 11 klien, 9 PWA, 16 Google, uji browser termasuk offline: semua lulus |
+| Tes perangkat lunak | 45 inti, 49 API, 11 klien, 9 PWA, 18 Google, uji browser termasuk offline: semua lulus |
 | Model AI v2.0 | Akurasi kalimat asli responden 94,2% (cross-validation), holdout v1.0 100%, holdout v1.1 90,0% |
 
 ## Unique value proposition

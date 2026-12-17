@@ -4294,6 +4294,7 @@ function approvalIssues(entities, actions) {
   if (!entitiesSchema.safeParse(entities).success) issues.push("Periksa format tanggal, jam, warna, dan panjang isian.");
   if (!entities.title.trim()) issues.push("Judul atau subjek perlu diisi.");
   if (actions.includes("email") && (!entities.recipient.trim() || entities.recipient.split(",").some((r) => !external_exports.string().email().safeParse(r.trim()).success))) issues.push("Isi alamat email penerima yang valid, dipisahkan dengan koma jika lebih dari satu.");
+  else if (!actions.includes("email") && actions.includes("html_invitation") && entities.recipient.trim() && entities.recipient.split(",").some((r) => !external_exports.string().email().safeParse(r.trim()).success)) issues.push("Alamat email penerima undangan belum valid. Kosongkan atau perbaiki.");
   if (actions.some((a) => a === "calendar" || a === "html_invitation")) {
     if (!validDate(entities.date)) issues.push("Isi tanggal kegiatan yang valid.");
     if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(entities.time)) issues.push("Isi jam mulai kegiatan dalam WIB.");

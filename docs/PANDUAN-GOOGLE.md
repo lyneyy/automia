@@ -34,7 +34,7 @@ File ini berisi rahasia klien. Jangan dibagikan atau diunggah ke GitHub (sudah d
 ## 3. Mengirim
 
 1. Tulis instruksi, periksa hasil, centang pemeriksaan, lalu **Setujui dan simpan**.
-2. Tekan **Kirim lewat Gmail** atau **Simpan ke Google Calendar**.
+2. Tekan **Kirim lewat Gmail**, **Simpan ke Google Calendar**, atau **Kirim undangan lewat Gmail** (untuk undangan, isi dulu kolom **Penerima undangan**; undangan dikirim sebagai email bertampilan kartu).
 3. Automia menampilkan konfirmasi sekali lagi (penerima, judul, waktu). Tekan **Kirim sekarang** atau **Simpan acara**.
 4. Setelah berhasil, tombol berubah menjadi tautan ke email terkirim atau acara di kalender.
 
