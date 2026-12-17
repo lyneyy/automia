@@ -1,6 +1,6 @@
 /* Only the standalone browser edition may cache its public app shell. */
 const BROWSER_MODE=new URL(self.location.href).searchParams.get('mode')==='browser';
-const CACHE='automia-browser-edff4ff66354669c';
+const CACHE='automia-browser-c126c1b092f265c5';
 const ASSETS=['/automia/app.js','/automia/app.css','/automia/favicon.svg','/automia/manifest.webmanifest','/automia/icons/icon-192.png','/automia/icons/icon-512.png','/automia/icons/apple-touch-icon.png','/automia/offline.html','/automia/fonts/montserrat.woff'];
 const ALLOWED=new Set(ASSETS);
 const SHELL_MARKER='<meta name="automia-runtime" content="browser">';
